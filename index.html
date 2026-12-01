@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftMates | Kimberley & Northern Cape Rideshare</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --primary: #0d6e66;
+      --primary-dark: #09524c;
+      --primary-light: #e6f4f1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --danger: #dc2626;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 2rem; }
+    
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .brand-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
+    .brand-name { font-size: 1.7rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    header p { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 1rem; }
+    .mode-pill {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem;
+      background: #dcfce7; color: #166534;
+    }
+    .tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
+    .tab-btn {
+      flex: 1; padding: 0.7rem 0.5rem; border: none; border-radius: 8px;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer; background: var(--border); color: var(--text);
+    }
+    .tab-btn.active { background: var(--primary); color: white; }
+
+    .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
+    @media (max-width: 500px) { .filter-grid { grid-template-columns: 1fr; } }
+
+    select, input {
+      width: 100%; padding: 0.7rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; margin-top: 0.25rem; background: white;
+    }
+    label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-top: 0.75rem; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem; margin-bottom: 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .route-badge {
+      display: inline-block; background: var(--primary-light); color: var(--primary-dark);
+      font-weight: 700; font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 6px;
+    }
+    .price { float: right; font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+    .stops-tag {
+      display: inline-block; background: #f1f5f9; color: #334155;
+      font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 5px; margin-top: 0.45rem;
+    }
+    .details { margin: 0.6rem 0; font-size: 0.9rem; line-height: 1.55; }
+    .driver-info {
+      font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border);
+      padding-top: 0.5rem; margin-top: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem;
+    }
+    .verified { color: #0284c7; font-weight: 700; }
+    .unverified { color: #d97706; font-weight: 600; }
+
+    .action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn-wa {
+      flex: 2; text-align: center; background: var(--whatsapp); color: white; border: none;
+      padding: 0.65rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-wa:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-safety {
+      flex: 1; text-align: center; background: #f1f5f9; color: var(--text); border: 1px solid var(--border);
+      text-decoration: none; padding: 0.65rem 0.4rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-submit {
+      width: 100%; background: var(--primary); color: white; border: none;
+      padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem;
+    }
+    .btn-sm {
+      padding: 0.4rem 0.7rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.8rem; cursor: pointer;
+    }
+    .btn-approve { background: #0284c7; color: white; }
+    .btn-delete { background: var(--danger); color: white; }
+
+    .hidden { display: none !important; }
+    .notice { background: var(--warning-bg); color: var(--warning-text); padding: 0.75rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 0.85rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50;
+    }
+    .modal { background: white; border-radius: 12px; max-width: 420px; width: 100%; padding: 1.25rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-lockup">
+    <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+      <polygon points="50,6 94,50 50,94 6,50" fill="#0d6e66"/>
+      <polygon points="50,6 94,50 50,50" fill="#0f7c73"/>
+      <polygon points="50,50 94,50 50,94" fill="#09524c"/>
+      <path d="M26 70 C 42 62, 34 40, 82 28 C 46 44, 62 66, 44 88 Z" fill="#ffffff"/>
+      <path d="M36 78 C 48 64, 42 44, 72 31" stroke="#0d6e66" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">LiftMates</span>
+  </div>
+  <p>Safe, cost-sharing lifts across the Northern Cape, Free State & North West</p>
+</header>
+
+<div class="container">
+  <div id="db-status" class="mode-pill">Connecting to LiftMates Cloud...</div>
+
+  <div class="notice">
+    <strong>Safety First:</strong> Always confirm the vehicle registration plate before boarding and use the <em>"Share Trip"</em> button to send trip details to family on WhatsApp.
+  </div>
+
+  <div class="tabs">
+    <button id="tab-find" class="tab-btn active" onclick="switchTab('find')">Find a Lift</button>
+    <button id="tab-post" class="tab-btn" onclick="switchTab('post')">Offer a Lift</button>
+    <button id="tab-admin" class="tab-btn" onclick="switchTab('admin')">Admin</button>
+  </div>
+
+  <!-- 1. FIND A LIFT -->
+  <div id="find-section">
+    <div class="filter-grid">
+      <div>
+        <label for="route-filter">Main Corridor</label>
+        <select id="route-filter" onchange="renderRides()">
+          <option value="ALL">All Routes</option>
+          <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
+          <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
+          <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
+          <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
+          <option value="Kimberley → Vryburg">Kimberley → Vryburg</option>
+          <option value="Vryburg → Kimberley">Vryburg → Kimberley</option>
+          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
+          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
+        </select>
+      </div>
+      <div>
+        <label for="stop-search">Search Town / Stop Along Way</label>
+        <input type="text" id="stop-search" placeholder="e.g., Upington, Taung, Daniëlskuil" oninput="renderRides()" />
+      </div>
+    </div>
+    <div id="rides-list"></div>
+  </div>
+
+  <!-- 2. OFFER A LIFT -->
+  <div id="post-section" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;">Offer a Lift & Split Fuel</h3>
+      <form id="ride-form" onsubmit="addRide(event)">
+        <label>Main Route</label>
+        <select id="route" required>
+          <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
+          <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
+          <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
+          <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
+          <option value="Kimberley → Vryburg">Kimberley → Vryburg</option>
+          <option value="Vryburg → Kimberley">Vryburg → Kimberley</option>
+          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
+          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
+        </select>
+
+        <label>Intermediate Stops Along the Way (Optional)</label>
+        <input type="text" id="stops" placeholder="e.g., Barkly West, Daniëlskuil, Kathu" />
+
+        <label>Date & Departure Time</label>
+        <input type="text" id="datetime" placeholder="e.g., Friday, 5 Dec at 14:30" required />
+
+        <label>Pickup Spot</label>
+        <input type="text" id="pickup" placeholder="e.g., North Cape Mall / Engen N8" required />
+
+        <label>Fuel Share per Seat (ZAR)</label>
+        <input type="number" id="price" placeholder="e.g., 180" required />
+
+        <label>Available Seats</label>
+        <input type="number" id="seats" min="1" max="6" value="3" required />
+
+        <label>Driver Name</label>
+        <input type="text" id="driver" placeholder="e.g., Thabo M." required />
+
+        <label>Vehicle Model, Color & Registration Plate (For Safety)</label>
+        <input type="text" id="vehicle" placeholder="e.g., White VW Polo (CF 123-456)" required />
+
+        <label>WhatsApp Number (start with 27, no +)</label>
+        <input type="tel" id="phone" placeholder="e.g., 27821234567" required />
+
+        <button type="submit" id="submit-ride-btn" class="btn-submit">Publish Lift</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. ADMIN VERIFICATION TAB -->
+  <div id="admin-section" class="hidden">
+    <div id="admin-lock" class="card">
+      <h3 style="margin-top:0;">Admin Safety Control</h3>
