@@ -1,3 +1,11 @@
+Awesome—you are right inside the index.html editor in Chrome now!
+
+3 Quick Steps From Your Current Screen:
+
+1. Clear the old code: Tap anywhere inside that black code box, choose Select all on your phone's popup menu, and tap Backspace / Delete so the box is empty.
+2. Copy & Paste the new code: Use the ||| button at the bottom-left to switch to our chat, tap the Copy icon (two overlapping squares) at the top-right of the code block below, switch back to Chrome with ||| (your Chrome tab will stay right here now!), and tap Paste inside the empty box.
+3. Save: Scroll up to the top-right of GitHub and tap the green Commit changes button twice.
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,88 +30,38 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 2rem; }
-    
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 1rem;
-      text-align: center;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
+    header { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
     .brand-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
     .brand-name { font-size: 1.7rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
     header p { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
-
     .container { max-width: 680px; margin: 0 auto; padding: 1rem; }
-    .mode-pill {
-      display: inline-block; font-size: 0.75rem; font-weight: 600;
-      padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem;
-      background: #dcfce7; color: #166534;
-    }
+    .mode-pill { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; background: #e0f2fe; color: #0369a1; }
     .tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-    .tab-btn {
-      flex: 1; padding: 0.7rem 0.5rem; border: none; border-radius: 8px;
-      font-weight: 600; font-size: 0.9rem; cursor: pointer; background: var(--border); color: var(--text);
-    }
+    .tab-btn { flex: 1; padding: 0.7rem 0.5rem; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: var(--border); color: var(--text); }
     .tab-btn.active { background: var(--primary); color: white; }
-
     .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
     @media (max-width: 500px) { .filter-grid { grid-template-columns: 1fr; } }
-
-    select, input {
-      width: 100%; padding: 0.7rem; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.95rem; margin-top: 0.25rem; background: white;
-    }
+    select, input { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; margin-top: 0.25rem; background: white; }
     label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-top: 0.75rem; }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 1rem; margin-bottom: 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .route-badge {
-      display: inline-block; background: var(--primary-light); color: var(--primary-dark);
-      font-weight: 700; font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 6px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .route-badge { display: inline-block; background: var(--primary-light); color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 6px; }
     .price { float: right; font-weight: 700; font-size: 1.1rem; color: var(--primary); }
-    .stops-tag {
-      display: inline-block; background: #f1f5f9; color: #334155;
-      font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 5px; margin-top: 0.45rem;
-    }
+    .stops-tag { display: inline-block; background: #f1f5f9; color: #334155; font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 5px; margin-top: 0.45rem; }
     .details { margin: 0.6rem 0; font-size: 0.9rem; line-height: 1.55; }
-    .driver-info {
-      font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border);
-      padding-top: 0.5rem; margin-top: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem;
-    }
+    .driver-info { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; }
     .verified { color: #0284c7; font-weight: 700; }
     .unverified { color: #d97706; font-weight: 600; }
-
     .action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
-    .btn-wa {
-      flex: 2; text-align: center; background: var(--whatsapp); color: white; border: none;
-      padding: 0.65rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
-    }
+    .btn-wa { flex: 2; text-align: center; background: var(--whatsapp); color: white; border: none; padding: 0.65rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
     .btn-wa:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-safety {
-      flex: 1; text-align: center; background: #f1f5f9; color: var(--text); border: 1px solid var(--border);
-      text-decoration: none; padding: 0.65rem 0.4rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer;
-    }
-    .btn-submit {
-      width: 100%; background: var(--primary); color: white; border: none;
-      padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem;
-    }
-    .btn-sm {
-      padding: 0.4rem 0.7rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.8rem; cursor: pointer;
-    }
+    .btn-safety { flex: 1; text-align: center; background: #f1f5f9; color: var(--text); border: 1px solid var(--border); text-decoration: none; padding: 0.65rem 0.4rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
+    .btn-sm { padding: 0.4rem 0.7rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
     .btn-approve { background: #0284c7; color: white; }
     .btn-delete { background: var(--danger); color: white; }
-
     .hidden { display: none !important; }
     .notice { background: var(--warning-bg); color: var(--warning-text); padding: 0.75rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 0.85rem; }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-      display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
     .modal { background: white; border-radius: 12px; max-width: 420px; width: 100%; padding: 1.25rem; }
   </style>
 </head>
@@ -136,7 +94,6 @@
     <button id="tab-admin" class="tab-btn" onclick="switchTab('admin')">Admin</button>
   </div>
 
-  <!-- 1. FIND A LIFT -->
   <div id="find-section">
     <div class="filter-grid">
       <div>
@@ -161,7 +118,6 @@
     <div id="rides-list"></div>
   </div>
 
-  <!-- 2. OFFER A LIFT -->
   <div id="post-section" class="hidden">
     <div class="card">
       <h3 style="margin-top:0;">Offer a Lift & Split Fuel</h3>
@@ -207,7 +163,210 @@
     </div>
   </div>
 
-  <!-- 3. ADMIN VERIFICATION TAB -->
   <div id="admin-section" class="hidden">
     <div id="admin-lock" class="card">
       <h3 style="margin-top:0;">Admin Safety Control</h3>
+      <p style="font-size:0.88rem; color:var(--muted);">Enter Admin PIN to verify drivers or remove expired lifts. (Default PIN: <strong>1234</strong>)</p>
+      <input type="password" id="admin-pin" placeholder="Enter PIN" />
+      <button class="btn-submit" onclick="unlockAdmin()">Unlock Admin Panel</button>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+      <div class="card">
+Use code with caution.
+Manage & Verify Listed Rides
+Ask new drivers to WhatsApp a photo of their Driver's License and Car Disc before marking them Verified.
+Reserve Your Seat
+Your Full Name
+Your Phone Number
+Where are you getting off?
+Cancel
+Confirm & Open WhatsApp
+
+
+
+const SUPABASE_URL = "supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_2l-BMXYbpgUtVY0VTP_wZg_gzmsZpth";
+const ADMIN_PASSCODE = "1234";
+let db = null;
+let rides = [];
+async function initApp() {
+const statusEl = document.getElementById("db-status");
+try {
+if (!window.supabase) {
+statusEl.textContent = "Error: Supabase script blocked by network";
+statusEl.style.background = "#fee2e2";
+statusEl.style.color = "#991b1b";
+return;
+}
+db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+await loadRides();
+} catch (err) {
+statusEl.textContent = "Connection Error: " + err.message;
+statusEl.style.background = "#fee2e2";
+statusEl.style.color = "#991b1b";
+}
+}
+async function loadRides() {
+const statusEl = document.getElementById("db-status");
+const { data, error } = await db
+.from("rides")
+.select("*")
+.order("created_at", { ascending: false });
+if (error) {
+statusEl.textContent = "DB Error: " + error.message;
+statusEl.style.background = "#fee2e2";
+statusEl.style.color = "#991b1b";
+return;
+}
+statusEl.textContent = "Mode: Live Cloud Database Connected";
+statusEl.style.background = "#dcfce7";
+statusEl.style.color = "#166534";
+rides = data || [];
+renderRides();
+renderAdminRides();
+}
+function switchTab(tab) {
+["find", "post", "admin"].forEach(t => {
+document.getElementById(tab-${t}).classList.remove("active");
+document.getElementById(${t}-section).classList.add("hidden");
+});
+document.getElementById(tab-${tab}).classList.add("active");
+document.getElementById(${tab}-section).classList.remove("hidden");
+}
+function renderRides() {
+const routeFilter = document.getElementById("route-filter").value;
+const stopQuery = document.getElementById("stop-search").value.trim().toLowerCase();
+const list = document.getElementById("rides-list");
+list.innerHTML = "";
+const filtered = rides.filter(r => {
+const matchesRoute = routeFilter === "ALL" || r.route === routeFilter;
+const matchesStop = !stopQuery ||
+r.route.toLowerCase().includes(stopQuery) ||
+(r.stops && r.stops.toLowerCase().includes(stopQuery));
+return matchesRoute && matchesStop;
+});
+if (filtered.length === 0) {
+list.innerHTML = "No lifts listed yet. Tap Offer a Lift to post the first trip!";
+return;
+}
+filtered.forEach(ride => {
+const badge = ride.verified
+? <span class="verified">✔ ID & License Verified</span>
+: <span class="unverified">⚠ Pending Verification</span>;
+const stopsHtml = ride.stops
+? <div class="stops-tag"><strong>Via:</strong> ${ride.stops}</div>
+: "";
+const safetyText = encodeURIComponent(
+🛡️ LiftMates Trip Safety Share:\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}
+);
+const safetyLink = https://wa.me{safetyText};
+const isFull = Number(ride.seats) <= 0;
+list.innerHTML += <div class="card"> <span class="route-badge">${ride.route}</span> <span class="price">R${ride.price} / seat</span> <br/>${stopsHtml} <div class="details"> <strong>When:</strong> ${ride.datetime}<br/> <strong>Pickup:</strong> ${ride.pickup}<br/> <strong>Seats left:</strong> ${isFull ? "<span style='color:#dc2626;font-weight:700;'>FULL</span>" : ride.seats} </div> <div class="driver-info"> <span><strong>${ride.driver}</strong> • ${ride.vehicle}</span> ${badge} </div> <div class="action-row"> <button class="btn-wa" ${isFull ? "disabled" : ""} onclick="openBooking('${ride.id}')"> ${isFull ? "Ride Full" : "Book Seat & WhatsApp"} </button> <a href="${safetyLink}" target="_blank" class="btn-safety">Share Trip</a> </div> </div>;
+});
+}
+async function addRide(e) {
+e.preventDefault();
+const btn = document.getElementById("submit-ride-btn");
+btn.disabled = true;
+btn.textContent = "Publishing...";
+const newRide = {
+route: document.getElementById("route").value,
+stops: document.getElementById("stops").value.trim(),
+datetime: document.getElementById("datetime").value.trim(),
+pickup: document.getElementById("pickup").value.trim(),
+price: Number(document.getElementById("price").value),
+seats: Number(document.getElementById("seats").value),
+driver: document.getElementById("driver").value.trim(),
+vehicle: document.getElementById("vehicle").value.trim(),
+verified: false,
+phone: document.getElementById("phone").value.replace(/\D/g, "")
+};
+const { error } = await db.from("rides").insert([newRide]);
+btn.disabled = false;
+btn.textContent = "Publish Lift";
+if (error) {
+alert("Error saving ride: " + error.message);
+return;
+}
+document.getElementById("ride-form").reset();
+await loadRides();
+switchTab("find");
+}
+function openBooking(rideId) {
+const ride = rides.find(r => String(r.id) === String(rideId));
+if (!ride || ride.seats <= 0) return;
+document.getElementById("book-ride-id").value = ride.id;
+document.getElementById("modal-trip-summary").textContent = ${ride.route} • ${ride.datetime} (R${ride.price}/seat);
+document.getElementById("booking-modal").classList.remove("hidden");
+}
+function closeModal() {
+document.getElementById("booking-modal").classList.add("hidden");
+}
+async function confirmBooking(e) {
+e.preventDefault();
+const rideId = document.getElementById("book-ride-id").value;
+const pName = document.getElementById("passenger-name").value.trim();
+const pPhone = document.getElementById("passenger-phone").value.trim();
+const pDropoff = document.getElementById("passenger-dropoff").value.trim();
+const ride = rides.find(r => String(r.id) === String(rideId));
+if (!ride) return;
+const updatedSeats = Math.max(0, Number(ride.seats) - 1);
+await db.from("rides").update({ seats: updatedSeats }).eq("id", ride.id);
+await db.from("bookings").insert([{
+ride_id: ride.id,
+passenger_name: pName,
+passenger_phone: pPhone,
+dropoff: pDropoff
+}]);
+closeModal();
+await loadRides();
+const msg = encodeURIComponent(
+Hi ${ride.driver}, I just reserved 1 seat on LiftMates!\n +
+• Route: ${ride.route}\n +
+• When: ${ride.datetime}\n +
+• Passenger: ${pName} (${pPhone})\n +
+• Drop-off: ${pDropoff}\n +
+Please confirm pickup details!
+);
+window.open(https://wa.me{ride.phone}?text=${msg}, "_blank");
+}
+function unlockAdmin() {
+const pin = document.getElementById("admin-pin").value;
+if (pin === ADMIN_PASSCODE) {
+document.getElementById("admin-lock").classList.add("hidden");
+document.getElementById("admin-panel").classList.remove("hidden");
+renderAdminRides();
+} else {
+alert("Incorrect Admin PIN");
+}
+}
+function renderAdminRides() {
+const container = document.getElementById("admin-rides-list");
+if (!container) return;
+container.innerHTML = "";
+if (rides.length === 0) {
+container.innerHTML = "No rides listed yet.";
+return;
+}
+rides.forEach(ride => {
+container.innerHTML += <div style="border-bottom:1px solid var(--border); padding:0.75rem 0;"> <strong>${ride.route}</strong> (${ride.datetime})<br/> <span style="font-size:0.85rem; color:var(--muted);">${ride.driver} • ${ride.vehicle} • ${ride.phone}</span><br/> <div style="margin-top:0.5rem; display:flex; gap:0.5rem;"> <button class="btn-sm btn-approve" onclick="toggleVerify('${ride.id}', ${!ride.verified})"> ${ride.verified ? "Revoke Verification" : "Mark ID Verified"} </button> <button class="btn-sm btn-delete" onclick="deleteRide('${ride.id}')">Delete Ride</button> </div> </div>;
+});
+}
+async function toggleVerify(id, status) {
+await db.from("rides").update({ verified: status }).eq("id", id);
+await loadRides();
+}
+async function deleteRide(id) {
+await db.from("rides").delete().eq("id", id);
+await loadRides();
+}
+initApp();
+</script>
+</body>
+</html>
+  
+
+
+
+
