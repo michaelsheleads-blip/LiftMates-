@@ -39,7 +39,6 @@
     .pending { color:var(--warn); font-weight:700; }
     .badge-repeat { background:#e0f2fe; color:#0369a1; font-size:.75rem; padding:.15rem .45rem; border-radius:5px; font-weight:700; margin-left:.35rem; }
     footer { max-width:680px; margin:1.5rem auto 0; padding:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:.82rem; line-height:1.5; }
-    /* Modal for QR Codes & Templates */
     .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.65); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:50; }
     .modal { background:#fff; border-radius:14px; max-width:400px; width:100%; padding:1.25rem; text-align:center; box-shadow:0 20px 25px -5px rgba(0,0,0,.2); }
     #qr-container { display:flex; justify-content:center; margin:1rem auto; padding:.75rem; background:#fff; border:1px solid var(--border); border-radius:10px; width:fit-content; }
@@ -70,7 +69,6 @@
       <button class="tab" data-tab="admin">Admin</button>
     </nav>
 
-    <!-- FIND A LIFT -->
     <section id="find-section">
       <div class="filters">
         <div><label for="route-filter">Main corridor</label><select id="route-filter"></select></div>
@@ -79,7 +77,6 @@
       <div id="rides-list" aria-live="polite">Loading lifts…</div>
     </section>
 
-    <!-- OFFER A LIFT -->
     <section id="post-section" class="hidden">
       <div class="info-box">
         <strong>Two-Track Driver Verification:</strong><br>
@@ -101,7 +98,6 @@
       </form>
     </section>
 
-    <!-- ADMIN PANEL (SUPABASE AUTH) -->
     <section id="admin-section" class="hidden">
       <div id="admin-lock" class="card">
         <h2>Admin Safety Control</h2>
@@ -136,17 +132,19 @@
     <strong>Community &amp; Safety Disclaimer:</strong> LiftMates is an independent cost-sharing noticeboard connecting private motorists and passengers to split fuel costs. LiftMates does not operate vehicles, employ drivers, or guarantee bookings. Always meet at well-lit public locations, confirm the vehicle registration and driver identity before boarding, and agree on luggage and fuel-share terms upfront. In an emergency, contact <strong>SAPS (10111)</strong> or <strong>Emergency Services (112)</strong>.
   </footer>
 
-  <!-- QR CODE MODAL -->
   <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-title">
     <div class="modal">
       <h3 id="qr-title" style="margin-top:0;color:var(--primary);">QR Code</h3>
       <p id="qr-subtitle" class="muted"></p>
-<div id="qr-container"></div>
+      <div id="qr-container"></div>
+      <p id="qr-caption" class="muted" style="font-size:.8rem;word-break:break-word;"></p>
 Close
 
+
+
+      
 const SUPABASE_URL = "supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_2l-BMXYbpgUtVY0VTP_wZg_gzmsZpth";
-// REPLACE THIS WITH YOUR ADMIN WHATSAPP NUMBER (digits only, e.g., 27821234567)
+const SUPABASE_ANON_KEY = "sb_publishable_jEXK94ueCYxcVFhC6gz1og_wGczm6nH";
 const ADMIN_WHATSAPP = "27692700206";
 const ROUTES = [
 "Kimberley → Bloemfontein", "Bloemfontein → Kimberley",
@@ -181,7 +179,6 @@ select.append(option);
 });
 }
 }
-// QR Code Modal Helper
 function showQrModal(title, subtitle, qrText, caption) {
 $("qr-title").textContent = title;
 $("qr-subtitle").textContent = subtitle;
@@ -209,9 +206,9 @@ return;
 }
 try {
 db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+await loadRides();
 await syncAdminSession();
 db.auth.onAuthStateChange(() => syncAdminSession());
-await loadRides();
 } catch (error) {
 setStatus(Connection error: ${error.message});
 }
@@ -296,7 +293,6 @@ const vehicleInfo = $("vehicle").value.trim();
 const routeVal = $("route").value;
 const datetimeVal = $("datetime").value.trim();
 try {
-// Track 2 check: Is this phone already in verified_drivers?
 const { data: trusted } = await db
 .from("verified_drivers")
 .select("phone")
@@ -323,7 +319,6 @@ switchTab("find");
 if (isRepeatVerified) {
 alert("Welcome back! As a verified repeat driver, your lift is live with your ✔ Driver verified badge.");
 } else {
-// Track 1: First-time driver WhatsApp verification template
 const verifyTemplate = encodeURIComponent(
 Hi LiftMates Admin! I just posted my first lift on LiftMates.\n +
 • Name: ${driverName}\n +
@@ -359,7 +354,6 @@ container.innerHTML = rides.map(ride => {
 const phone = String(ride.phone || "").replace(/\D/g, "");
 const isTrustedRepeat = trustedPhones.has(phone);
 const isVerified = Boolean(ride.verified || isTrustedRepeat);
-// Pre-filled WhatsApp approval & polite rejection/re-upload templates for Admin
 const approveMsg = encodeURIComponent(
 Hi ${ride.driver}, your LiftMates driver profile and vehicle (${ride.vehicle}) are now ✔ VERIFIED! Your current and future lifts using this number will automatically display the Verified badge.
 );
@@ -373,12 +367,10 @@ function switchTab(tab) {
 document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.tab === tab));
 ["find", "post", "admin"].forEach(name => $(${name}-section).classList.toggle("hidden", name !== tab));
 }
-// Event Listeners
 document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => switchTab(button.dataset.tab)));
 $("route-filter").addEventListener("change", renderRides);
 $("stop-search").addEventListener("input", renderRides);
 $("ride-form").addEventListener("submit", addRide);
-// Share App QR Button
 $("share-app-qr-btn").addEventListener("click", () => {
 const appUrl = window.location.origin;
 showQrModal(
@@ -388,7 +380,6 @@ appUrl,
 appUrl
 );
 });
-// Trip QR Button on Ride Cards
 $("rides-list").addEventListener("click", event => {
 const qrBtn = event.target.closest("button[data-trip-qr]");
 if (!qrBtn) return;
@@ -406,7 +397,6 @@ $("close-qr-btn").addEventListener("click", () => $("qr-modal").classList.add("h
 $("qr-modal").addEventListener("click", event => {
 if (event.target === $("qr-modal")) $("qr-modal").classList.add("hidden");
 });
-// Supabase Auth Admin Login / Logout
 $("admin-login-form").addEventListener("submit", async event => {
 event.preventDefault();
 const btn = $("unlock-admin");
@@ -429,7 +419,6 @@ $("logout-admin").addEventListener("click", async () => {
 await db.auth.signOut();
 await syncAdminSession();
 });
-// Admin Verify / Revoke / Delete Actions
 $("admin-rides-list").addEventListener("click", async event => {
 const button = event.target.closest("button[data-action]");
 if (!button || !db) return;
@@ -465,19 +454,3 @@ await loadRides();
 });
 setupRoutes();
 initApp();
-
-
-
----
-
-### Summary of What Was Added
-1. **QR Codes (`Share App QR` & `Trip QR`):** Top button generates a scannable QR code for `vayavay.netlify.app`; every ride card has a **Trip QR** button for instant boarding verification.
-2. **Two-Track Verification & Auto-Verify:** First-time drivers get a 1-click WhatsApp verification template upon posting; once you click **Verify & Save Driver** in Admin, all their future rides auto-verify using `verified_drivers`.
-3. **1-Click Report Button:** Every ride card includes a **Report** button pre-filled with the Ride ID, driver, and vehicle details straight to your Admin WhatsApp.
-4. **Admin WhatsApp Action Templates:** Inside your Admin panel, each ride has 1-click **Send Approval WA** and **Request Re-upload WA** (polite rejection/re-upload) buttons.
-5. **Real Supabase Auth + RLS Policies:** Replaces the client-side PIN with encrypted email/password login so only you can approve drivers or delete lifts.
-6. **Notices & Disclaimers:** Includes the **Free Launch** pill, **07:00–21:00 overnight verification notice**, and **Community & Safety Disclaimer** footer.
-
-<FollowUp>
-Once you run the **SQL script** in Supabase, create your **Admin user**, and commit the updated **`index.html`** with your **Admin WhatsApp number**, let me know if you'd like help testing the login, QR popups, or first-time vs. repeat driver flow!
-</FollowUp>
