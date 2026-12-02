@@ -3,234 +3,481 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiftMates | Kimberley & Northern Cape Rideshare</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>LiftMates | Kimberley &amp; Northern Cape Rideshare</title>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
-    :root { --primary:#0d6e66; --dark:#09524c; --bg:#f8fafc; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --danger:#dc2626; }
+    :root { --primary:#0d6e66; --dark:#09524c; --bg:#f8fafc; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --danger:#dc2626; --warn:#b45309; }
     * { box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--text); padding-bottom:2rem; }
+    body { margin:0; background:var(--bg); color:var(--text); padding-bottom:3rem; }
     header { background:#fff; border-bottom:1px solid var(--border); padding:1rem; text-align:center; }
     h1 { margin:.25rem 0; color:var(--primary); }
     header p { margin:.25rem 0; color:var(--muted); }
+    .launch-pill { display:inline-block; background:#dcfce7; color:#166534; font-size:.82rem; font-weight:700; padding:.3rem .75rem; border-radius:999px; margin-top:.4rem; }
     main { max-width:680px; margin:auto; padding:1rem; }
-    .status,.notice,.card { border-radius:10px; padding:1rem; margin-bottom:1rem; }
-    .status { display:inline-block; background:#e0f2fe; color:#0369a1; font-weight:600; }
-    .notice { background:#fef3c7; color:#92400e; font-size:.9rem; }
-    .tabs,.actions { display:flex; gap:.5rem; }
-    button,a.button { cursor:pointer; border:0; border-radius:8px; padding:.7rem 1rem; font-weight:600; text-decoration:none; }
+    .top-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.75rem; }
+    .status { display:inline-block; background:#e0f2fe; color:#0369a1; font-weight:600; border-radius:10px; padding:.6rem .9rem; font-size:.9rem; }
+    .notice, .card { border-radius:10px; padding:1rem; margin-bottom:1rem; }
+    .notice { background:#fef3c7; color:#92400e; font-size:.9rem; line-height:1.45; }
+    .info-box { background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; border-radius:10px; padding:.85rem 1rem; font-size:.88rem; margin-bottom:1rem; line-height:1.45; }
+    .tabs, .actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+    button, a.button { cursor:pointer; border:0; border-radius:8px; padding:.65rem .95rem; font-weight:600; text-decoration:none; font-size:.92rem; display:inline-flex; align-items:center; justify-content:center; gap:.35rem; }
     .tab { flex:1; background:var(--border); color:var(--text); }
-    .tab.active,.primary { background:var(--primary); color:white; }
+    .tab.active, .primary { background:var(--primary); color:white; }
+    .secondary { background:#f1f5f9; color:var(--text); border:1px solid var(--border); }
+    .report-btn { background:#fff1f2; color:var(--danger); border:1px solid #fecdd3; }
+    .danger { background:var(--danger); color:#fff; }
     .card { background:white; border:1px solid var(--border); }
     .hidden { display:none !important; }
     label { display:block; margin:.75rem 0 .25rem; font-size:.85rem; font-weight:600; color:var(--muted); }
-    input,select { width:100%; padding:.7rem; border:1px solid var(--border); border-radius:8px; font-size:1rem; }
+    input, select { width:100%; padding:.7rem; border:1px solid var(--border); border-radius:8px; font-size:1rem; }
     .filters { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin:1rem 0; }
-    .route { color:var(--dark); background:#e6f4f1; padding:.25rem .5rem; border-radius:5px; font-weight:700; }
+    .route { color:var(--dark); background:#e6f4f1; padding:.25rem .5rem; border-radius:5px; font-weight:700; display:inline-block; }
     .price { float:right; color:var(--primary); font-weight:700; }
-    .muted { color:var(--muted); font-size:.9rem; }
+    .muted { color:var(--muted); font-size:.88rem; }
     .verified { color:#0284c7; font-weight:700; }
-    .pending { color:#b45309; font-weight:700; }
-    .danger { background:var(--danger); color:#fff; }
-    @media(max-width:500px) { .filters { grid-template-columns:1fr; } }
+    .pending { color:var(--warn); font-weight:700; }
+    .badge-repeat { background:#e0f2fe; color:#0369a1; font-size:.75rem; padding:.15rem .45rem; border-radius:5px; font-weight:700; margin-left:.35rem; }
+    footer { max-width:680px; margin:1.5rem auto 0; padding:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:.82rem; line-height:1.5; }
+    /* Modal for QR Codes & Templates */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.65); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:50; }
+    .modal { background:#fff; border-radius:14px; max-width:400px; width:100%; padding:1.25rem; text-align:center; box-shadow:0 20px 25px -5px rgba(0,0,0,.2); }
+    #qr-container { display:flex; justify-content:center; margin:1rem auto; padding:.75rem; background:#fff; border:1px solid var(--border); border-radius:10px; width:fit-content; }
+    @media(max-width:500px) { .filters { grid-template-columns:1fr; } .price { float:none; display:block; margin-top:.35rem; } }
   </style>
 </head>
 <body>
   <header>
     <h1>LiftMates</h1>
     <p>Safe, cost-sharing lifts across the Northern Cape, Free State &amp; North West</p>
+    <div class="launch-pill">🎉 Free Launch Period — R0 listing fees while we grow!</div>
   </header>
+
   <main>
-    <div id="db-status" class="status" role="status" aria-live="polite">Connecting to LiftMates Cloud...</div>
-    <div class="notice"><strong>Safety first:</strong> Confirm the vehicle registration before boarding and share trip details with someone you trust.</div>
+    <div class="top-bar">
+      <div id="db-status" class="status" role="status" aria-live="polite">Connecting to LiftMates Cloud...</div>
+      <button type="button" id="share-app-qr-btn" class="secondary">📱 Share App QR</button>
+    </div>
+
+    <div class="notice">
+      <strong>Safety first:</strong> Confirm the vehicle registration before boarding and tap <em>Share trip</em> to send trip details to someone you trust.<br>
+      <strong>Verification hours:</strong> First-time driver documents are reviewed daily between <strong>07:00 – 21:00</strong>. New lifts appear immediately while verification is pending.
+    </div>
+
     <nav class="tabs" aria-label="LiftMates sections">
       <button class="tab active" data-tab="find">Find a Lift</button>
       <button class="tab" data-tab="post">Offer a Lift</button>
       <button class="tab" data-tab="admin">Admin</button>
     </nav>
 
+    <!-- FIND A LIFT -->
     <section id="find-section">
       <div class="filters">
-        <div><label for="route-filter">Main corridor</label><select id="route-filter"><option value="ALL">All routes</option></select></div>
+        <div><label for="route-filter">Main corridor</label><select id="route-filter"></select></div>
         <div><label for="stop-search">Search route or stop</label><input id="stop-search" type="search" placeholder="e.g. Upington, Kathu" /></div>
       </div>
       <div id="rides-list" aria-live="polite">Loading lifts…</div>
     </section>
 
+    <!-- OFFER A LIFT -->
     <section id="post-section" class="hidden">
+      <div class="info-box">
+        <strong>Two-Track Driver Verification:</strong><br>
+        • <strong>First-time drivers:</strong> Your lift goes live immediately. After posting, send a photo of your <em>Driver's Licence card</em> and <em>Vehicle Licence Disc</em> to Admin on WhatsApp (reviewed 07:00–21:00).<br>
+        • <strong>Repeat verified drivers:</strong> Use the same WhatsApp number—your lifts receive the <strong>✔ Driver verified</strong> badge automatically!
+      </div>
       <form id="ride-form" class="card">
         <h2>Offer a lift</h2>
         <label for="route">Main route</label><select id="route" required></select>
-        <label for="stops">Intermediate stops (optional)</label><input id="stops" />
+        <label for="stops">Intermediate stops (optional)</label><input id="stops" placeholder="e.g. Barkley West, Kuruman" />
         <label for="datetime">Date and departure time</label><input id="datetime" placeholder="Friday, 5 Dec at 14:30" required />
-        <label for="pickup">Pickup spot</label><input id="pickup" required />
+        <label for="pickup">Pickup spot (use a public landmark)</label><input id="pickup" placeholder="e.g. Engen Garage, Du Toitspan Rd" required />
         <label for="price">Fuel share per seat (ZAR)</label><input id="price" type="number" min="0" required />
         <label for="seats">Available seats</label><input id="seats" type="number" min="1" max="6" value="3" required />
         <label for="driver">Driver name</label><input id="driver" required />
-        <label for="vehicle">Vehicle, colour and registration</label><input id="vehicle" required />
+        <label for="vehicle">Vehicle make, colour and registration</label><input id="vehicle" placeholder="e.g. White VW Polo – ABC 123 NC" required />
         <label for="phone">WhatsApp number (country code, digits only)</label><input id="phone" type="tel" placeholder="27821234567" required />
         <button id="submit-ride-btn" class="primary" type="submit" style="width:100%;margin-top:1rem">Publish lift</button>
       </form>
     </section>
 
+    <!-- ADMIN PANEL (SUPABASE AUTH) -->
     <section id="admin-section" class="hidden">
       <div id="admin-lock" class="card">
-        <h2>Admin safety control</h2>
-        <p class="muted">Enter the admin PIN to verify drivers or remove lifts.</p>
-        <label for="admin-pin">Admin PIN</label><input id="admin-pin" type="password" autocomplete="current-password" />
-        <button id="unlock-admin" class="primary" style="margin-top:.75rem">Unlock admin panel</button>
+        <h2>Admin Safety Control</h2>
+        <p class="muted">Sign in with your Supabase Admin email and password to verify drivers or remove lifts.</p>
+        <form id="admin-login-form">
+          <label for="admin-email">Admin Email</label>
+          <input id="admin-email" type="email" autocomplete="email" required />
+          <label for="admin-password">Admin Password</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required />
+          <button id="unlock-admin" class="primary" type="submit" style="margin-top:.85rem;width:100%">Sign in to Admin</button>
+        </form>
       </div>
-      <div id="admin-panel" class="hidden card"><h2>Manage listed lifts</h2><div id="admin-rides-list"></div></div>
+
+      <div id="admin-panel" class="hidden">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+          <div>
+            <strong>Admin Authenticated</strong>
+            <div id="admin-user-label" class="muted"></div>
+          </div>
+          <button id="logout-admin" type="button" class="secondary">Sign out</button>
+        </div>
+        <div class="card">
+          <h2>Manage Listed Lifts &amp; Driver Verification</h2>
+          <p class="muted">Approving a first-time driver saves their phone number so future rides auto-verify.</p>
+          <div id="admin-rides-list"></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script>
-    // Replace this with the Project URL shown in Supabase: Project Settings → API.
-    const SUPABASE_URL = "https://lfdjlmvbpckgquqlvbzs.supabase.co";
-    // A Supabase publishable/anon key is intended for browser use; protect data with RLS policies.
-    const SUPABASE_ANON_KEY = "sb_publishable_jEXK94ueCYxcVFhC6gz1og_wGczm6nH";
-    const ADMIN_PASSCODE = "Pacifica2009";
-    const ROUTES = [
-      "Kimberley → Bloemfontein", "Bloemfontein → Kimberley",
-      "Kimberley → Kuruman", "Kuruman → Kimberley",
-      "Kimberley → Vryburg", "Vryburg → Kimberley",
-      "Kimberley → Kakamas", "Kakamas → Kimberley"
-    ];
-    let db;
-    let rides = [];
-    const $ = id => document.getElementById(id);
-    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  <footer>
+    <strong>Community &amp; Safety Disclaimer:</strong> LiftMates is an independent cost-sharing noticeboard connecting private motorists and passengers to split fuel costs. LiftMates does not operate vehicles, employ drivers, or guarantee bookings. Always meet at well-lit public locations, confirm the vehicle registration and driver identity before boarding, and agree on luggage and fuel-share terms upfront. In an emergency, contact <strong>SAPS (10111)</strong> or <strong>Emergency Services (112)</strong>.
+  </footer>
 
-    function setStatus(message, ok = false) {
-      const status = $("db-status");
-      status.textContent = message;
-      status.style.background = ok ? "#dcfce7" : "#fee2e2";
-      status.style.color = ok ? "#166534" : "#991b1b";
-    }
+  <!-- QR CODE MODAL -->
+  <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal">
+      <h3 id="qr-title" style="margin-top:0;color:var(--primary);">QR Code</h3>
+      <p id="qr-subtitle" class="muted"></p>
+Use code with caution.
+Close
 
-    function setupRoutes() {
-      for (const id of ["route", "route-filter"]) {
-        const select = $(id);
-        ROUTES.forEach(route => {
-          const option = document.createElement("option");
-          option.value = route;
-          option.textContent = route;
-          select.append(option);
-        });
-        if (id === "route-filter") select.insertAdjacentHTML("afterbegin", '<option value="ALL">All routes</option>');
-      }
-    }
+const SUPABASE_URL = "supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_2l-BMXYbpgUtVY0VTP_wZg_gzmsZpth";
+// REPLACE THIS WITH YOUR ADMIN WHATSAPP NUMBER (digits only, e.g., 27821234567)
+const ADMIN_WHATSAPP = "27692700206";
+const ROUTES = [
+"Kimberley → Bloemfontein", "Bloemfontein → Kimberley",
+"Kimberley → Kuruman", "Kuruman → Kimberley",
+"Kimberley → Vryburg", "Vryburg → Kimberley",
+"Kimberley → Kakamas", "Kakamas → Kimberley",
+"Kimberley → Upington", "Upington → Kimberley"
+];
+let db;
+let rides = [];
+let trustedPhones = new Set();
+const $ = id => document.getElementById(id);
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&","<":"<",">":">",'"':""","'":"'"}[char]));
+function setStatus(message, ok = false) {
+const status = $("db-status");
+status.textContent = message;
+status.style.background = ok ? "#dcfce7" : "#fee2e2";
+status.style.color = ok ? "#166534" : "#991b1b";
+}
+function setupRoutes() {
+for (const id of ["route", "route-filter"]) {
+const select = $(id);
+select.innerHTML = "";
+if (id === "route-filter") {
+select.insertAdjacentHTML("beforeend", 'All routes');
+}
+ROUTES.forEach(route => {
+const option = document.createElement("option");
+option.value = route;
+option.textContent = route;
+select.append(option);
+});
+}
+}
+// QR Code Modal Helper
+function showQrModal(title, subtitle, qrText, caption) {
+$("qr-title").textContent = title;
+$("qr-subtitle").textContent = subtitle;
+$("qr-caption").textContent = caption;
+const container = $("qr-container");
+container.innerHTML = "";
+if (window.QRCode) {
+new QRCode(container, {
+text: qrText,
+width: 200,
+height: 200,
+colorDark: "#09524c",
+colorLight: "#ffffff",
+correctLevel: QRCode.CorrectLevel.M
+});
+} else {
+container.textContent = "QR library loading failed. Check internet connection.";
+}
+$("qr-modal").classList.remove("hidden");
+}
+async function initApp() {
+if (!window.supabase?.createClient) {
+setStatus("Error: Supabase client did not load. Check network access.");
+return;
+}
+try {
+db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+await syncAdminSession();
+db.auth.onAuthStateChange(() => syncAdminSession());
+await loadRides();
+} catch (error) {
+setStatus(Connection error: ${error.message});
+}
+}
+async function syncAdminSession() {
+const { data: { session } } = await db.auth.getSession();
+const loggedIn = Boolean(session?.user);
+$("admin-lock").classList.toggle("hidden", loggedIn);
+$("admin-panel").classList.toggle("hidden", !loggedIn);
+if (loggedIn) {
+$("admin-user-label").textContent = Signed in as ${session.user.email};
+renderAdminRides();
+}
+}
+async function loadRides() {
+const [ridesRes, driversRes] = await Promise.all([
+db.from("rides").select("*").order("created_at", { ascending: false }),
+db.from("verified_drivers").select("phone")
+]);
+if (ridesRes.error) {
+setStatus(Database error: ${ridesRes.error.message});
+$("rides-list").textContent = "Could not load lifts. Check the rides table and Supabase permissions.";
+return;
+}
+rides = ridesRes.data || [];
+trustedPhones = new Set((driversRes.data || []).map(d => d.phone));
+setStatus("Mode: Live Cloud Database Connected", true);
+renderRides();
+renderAdminRides();
+}
+function renderRides() {
+const route = $("route-filter").value;
+const query = $("stop-search").value.trim().toLowerCase();
+const found = rides.filter(ride =>
+(route === "ALL" || ride.route === route) &&
+(!query || ${ride.route} ${ride.stops || ""} ${ride.pickup || ""}.toLowerCase().includes(query))
+);
+const list = $("rides-list");
+if (!found.length) {
+list.textContent = "No lifts match your search yet.";
+return;
+}
+list.innerHTML = found.map(ride => {
+const phone = String(ride.phone || "").replace(/\D/g, "");
+const isTrustedRepeat = trustedPhones.has(phone);
+const isVerified = Boolean(ride.verified || isTrustedRepeat);
+const contactMsg = encodeURIComponent(
+Hi ${ride.driver}, I’m interested in your LiftMates ride: ${ride.route} on ${ride.datetime}.
+);
+const safetyMsg = encodeURIComponent(
+LiftMates Trip Share\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}\nListed on: ${window.location.origin}
+);
+const reportMsg = encodeURIComponent(
+Hi LiftMates Admin, I want to report an issue with a listed lift:\nRide ID: ${ride.id}\nRoute: ${ride.route}\nDriver: ${ride.driver} (${phone})\nVehicle: ${ride.vehicle}\nReason: 
+);
+return `
 
-    async function initApp() {
-      if (SUPABASE_URL.includes("YOUR_PROJECT_REF")) {
-        setStatus("Setup required: add your Supabase Project URL in index.html.");
-        $("rides-list").textContent = "Configure the Supabase Project URL to load lifts.";
-        return;
-      }
-      if (!window.supabase?.createClient) {
-        setStatus("Error: Supabase client did not load. Check your network or CDN access.");
-        $("rides-list").textContent = "The database client could not be loaded.";
-        return;
-      }
-      try {
-        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        await loadRides();
-      } catch (error) {
-        setStatus(`Connection error: ${error.message}`);
-      }
-    }
+${escapeHtml(ride.route)}
+R${escapeHtml(ride.price)} / seat
+${escapeHtml(ride.datetime)}
+${escapeHtml(ride.pickup)}
+\(escapeHtml(ride.seats)\){ride.stops ? <br><strong>Via:</strong> ${escapeHtml(ride.stops)} : ""}
+· ${escapeHtml(ride.vehicle)}
+${isTrustedRepeat ? 'Repeat Driver' : ""}
+Contact driver
+Share trip
+Trip QR
+Report
 
-    async function loadRides() {
-      const { data, error } = await db.from("rides").select("*").order("created_at", { ascending: false });
-      if (error) {
-        setStatus(`Database error: ${error.message}`);
-        $("rides-list").textContent = "Could not load lifts. Check the rides table and its Supabase permissions.";
-        return;
-      }
-      rides = data || [];
-      setStatus("Mode: Live Cloud Database Connected", true);
-      renderRides();
-      renderAdminRides();
-    }
 
-    function renderRides() {
-      const route = $("route-filter").value;
-      const query = $("stop-search").value.trim().toLowerCase();
-      const found = rides.filter(ride => (route === "ALL" || ride.route === route) &&
-        (!query || `${ride.route} ${ride.stops || ""}`.toLowerCase().includes(query)));
-      const list = $("rides-list");
-      if (!found.length) { list.textContent = "No lifts match your search yet."; return; }
-      list.innerHTML = found.map(ride => {
-        const phone = String(ride.phone || "").replace(/\D/g, "");
-        const message = encodeURIComponent(`Hi ${ride.driver}, I’m interested in your LiftMates ride: ${ride.route} on ${ride.datetime}.`);
-        const safety = encodeURIComponent(`LiftMates trip share\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}`);
-        return `<article class="card"><span class="route">${escapeHtml(ride.route)}</span><span class="price">R${escapeHtml(ride.price)} / seat</span>
-          <p><strong>When:</strong> ${escapeHtml(ride.datetime)}<br><strong>Pickup:</strong> ${escapeHtml(ride.pickup)}<br><strong>Seats:</strong> ${escapeHtml(ride.seats)}${ride.stops ? `<br><strong>Via:</strong> ${escapeHtml(ride.stops)}` : ""}</p>
-          <p><strong>${escapeHtml(ride.driver)}</strong> · ${escapeHtml(ride.vehicle)}<br><span class="${ride.verified ? "verified" : "pending"}">${ride.verified ? "✔ Driver verified" : "⚠ Verification pending"}</span></p>
-          <div class="actions"><a class="button primary" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${message}">Contact driver</a><a class="button" target="_blank" rel="noopener" href="https://wa.me/?text=${safety}">Share trip</a></div></article>`;
-      }).join("");
-    }
+`;
+}).join("");
+}
+async function addRide(event) {
+event.preventDefault();
+const button = $("submit-ride-btn");
+button.disabled = true;
+button.textContent = "Publishing…";
+const cleanPhone = $("phone").value.replace(/\D/g, "");
+const driverName = $("driver").value.trim();
+const vehicleInfo = $("vehicle").value.trim();
+const routeVal = $("route").value;
+const datetimeVal = $("datetime").value.trim();
+try {
+// Track 2 check: Is this phone already in verified_drivers?
+const { data: trusted } = await db
+.from("verified_drivers")
+.select("phone")
+.eq("phone", cleanPhone)
+.maybeSingle();
+const isRepeatVerified = Boolean(trusted);
+const ride = {
+route: routeVal,
+stops: $("stops").value.trim(),
+datetime: datetimeVal,
+pickup: $("pickup").value.trim(),
+price: Number($("price").value),
+seats: Number($("seats").value),
+driver: driverName,
+vehicle: vehicleInfo,
+verified: isRepeatVerified,
+phone: cleanPhone
+};
+const { error } = await db.from("rides").insert([ride]);
+if (error) throw error;
+$("ride-form").reset();
+await loadRides();
+switchTab("find");
+if (isRepeatVerified) {
+alert("Welcome back! As a verified repeat driver, your lift is live with your ✔ Driver verified badge.");
+} else {
+// Track 1: First-time driver WhatsApp verification template
+const verifyTemplate = encodeURIComponent(
+Hi LiftMates Admin! I just posted my first lift on LiftMates.\n +
+• Name: ${driverName}\n +
+• Route: ${routeVal} (${datetimeVal})\n +
+• Vehicle & Reg: ${vehicleInfo}\n\n +
+I am attaching clear photos of my:\n +
+1. Valid SA Driver's Licence card\n +
+2. Current Vehicle Licence Disc
+);
+if (confirm(
+"Your lift is now live (Verification pending)!\n\n" +
+"First-time drivers are reviewed daily between 07:00 – 21:00.\n" +
+"Tap OK to send your Driver's Licence & Vehicle Disc to Admin on WhatsApp now to get your ✔ Verified badge."
+)) {
+window.open(https://wa.me{ADMIN_WHATSAPP}?text=${verifyTemplate}, "_blank");
+}
+}
+} catch (error) {
+alert(Could not publish lift: ${error.message});
+} finally {
+button.disabled = false;
+button.textContent = "Publish lift";
+}
+}
+function renderAdminRides() {
+const container = $("admin-rides-list");
+if (!container) return;
+if (!rides.length) {
+container.textContent = "No lifts listed yet.";
+return;
+}
+container.innerHTML = rides.map(ride => {
+const phone = String(ride.phone || "").replace(/\D/g, "");
+const isTrustedRepeat = trustedPhones.has(phone);
+const isVerified = Boolean(ride.verified || isTrustedRepeat);
+// Pre-filled WhatsApp approval & polite rejection/re-upload templates for Admin
+const approveMsg = encodeURIComponent(
+Hi ${ride.driver}, your LiftMates driver profile and vehicle (${ride.vehicle}) are now ✔ VERIFIED! Your current and future lifts using this number will automatically display the Verified badge.
+);
+const rejectMsg = encodeURIComponent(
+Hi ${ride.driver}, thanks for submitting your documents to LiftMates. We couldn't complete your verification yet because one of the photos was unclear, expired, or didn't match the registration (${ride.vehicle}) listed on your lift.\n\nPlease reply with a clear, well-lit photo of:\n1. Your valid SA Driver's Licence card (showing expiry date & code)\n2. Your current Vehicle Licence Disc (showing registration & expiry date)\n\nOnce received, we'll activate your ✔ Verified badge right away!
+);
+return <div class="card"> <strong>${escapeHtml(ride.route)}</strong> · ${escapeHtml(ride.datetime)}<br> <span class="muted">${escapeHtml(ride.driver)} · ${escapeHtml(ride.vehicle)} · WhatsApp: ${escapeHtml(phone)}</span><br> <span class="${isVerified ? "verified" : "pending"}">${isVerified ? "✔ Verified Driver" : "⚠ First-Time / Pending"}</span> <div class="actions" style="margin-top:.65rem"> <button type="button" class="primary" data-action="verify" data-id="${escapeHtml(ride.id)}" data-verified="${!isVerified}"> ${isVerified ? "Revoke verification" : "Verify & Save Driver"} </button> <a class="button secondary" target="_blank" rel="noopener" href="https://wa.me{phone}?text=${approveMsg}">Send Approval WA</a> <a class="button secondary" target="_blank" rel="noopener" href="https://wa.me{phone}?text=${rejectMsg}">Request Re-upload WA</a> <button type="button" class="danger" data-action="delete" data-id="${escapeHtml(ride.id)}">Delete</button> </div> </div>;
+}).join("");
+}
+function switchTab(tab) {
+document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.tab === tab));
+["find", "post", "admin"].forEach(name => $(${name}-section).classList.toggle("hidden", name !== tab));
+}
+// Event Listeners
+document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => switchTab(button.dataset.tab)));
+$("route-filter").addEventListener("change", renderRides);
+$("stop-search").addEventListener("input", renderRides);
+$("ride-form").addEventListener("submit", addRide);
+// Share App QR Button
+$("share-app-qr-btn").addEventListener("click", () => {
+const appUrl = window.location.origin;
+showQrModal(
+"Share LiftMates",
+"Scan this QR code with any phone camera to open LiftMates.",
+appUrl,
+appUrl
+);
+});
+// Trip QR Button on Ride Cards
+$("rides-list").addEventListener("click", event => {
+const qrBtn = event.target.closest("button[data-trip-qr]");
+if (!qrBtn) return;
+const ride = rides.find(r => String(r.id) === String(qrBtn.dataset.tripQr));
+if (!ride) return;
+const tripSummary = LiftMates Trip\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}\nLink: ${window.location.origin};
+showQrModal(
+"Trip Boarding QR",
+"Scan to save or verify trip details before boarding.",
+tripSummary,
+${ride.route} · ${ride.driver} (${ride.vehicle})
+);
+});
+$("close-qr-btn").addEventListener("click", () => $("qr-modal").classList.add("hidden"));
+$("qr-modal").addEventListener("click", event => {
+if (event.target === $("qr-modal")) $("qr-modal").classList.add("hidden");
+});
+// Supabase Auth Admin Login / Logout
+$("admin-login-form").addEventListener("submit", async event => {
+event.preventDefault();
+const btn = $("unlock-admin");
+btn.disabled = true;
+btn.textContent = "Signing in…";
+const { error } = await db.auth.signInWithPassword({
+email: $("admin-email").value.trim(),
+password: $("admin-password").value
+});
+btn.disabled = false;
+btn.textContent = "Sign in to Admin";
+if (error) {
+alert(Admin login failed: ${error.message});
+} else {
+$("admin-login-form").reset();
+await syncAdminSession();
+}
+});
+$("logout-admin").addEventListener("click", async () => {
+await db.auth.signOut();
+await syncAdminSession();
+});
+// Admin Verify / Revoke / Delete Actions
+$("admin-rides-list").addEventListener("click", async event => {
+const button = event.target.closest("button[data-action]");
+if (!button || !db) return;
+const id = button.dataset.id;
+const action = button.dataset.action;
+const targetRide = rides.find(r => String(r.id) === String(id));
+if (!targetRide) return;
+if (action === "verify") {
+const shouldVerify = button.dataset.verified === "true";
+const cleanPhone = String(targetRide.phone || "").replace(/\D/g, "");
+if (shouldVerify) {
+const { error: driverErr } = await db.from("verified_drivers").upsert({
+phone: cleanPhone,
+driver_name: targetRide.driver,
+vehicle: targetRide.vehicle
+});
+if (driverErr) { alert(Could not save verified driver: ${driverErr.message}); return; }
+const { error: rideErr } = await db.from("rides").update({ verified: true }).eq("phone", cleanPhone);
+if (rideErr) { alert(Could not update rides: ${rideErr.message}); return; }
+} else {
+await db.from("verified_drivers").delete().eq("phone", cleanPhone);
+await db.from("rides").update({ verified: false }).eq("phone", cleanPhone);
+}
+await loadRides();
+return;
+}
+if (action === "delete") {
+if (!confirm(Delete this lift (${targetRide.route})?)) return;
+const { error } = await db.from("rides").delete().eq("id", id);
+if (error) { alert(Delete failed: ${error.message}); return; }
+await loadRides();
+}
+});
+setupRoutes();
+initApp();
 
-    async function addRide(event) {
-      event.preventDefault();
-      const button = $("submit-ride-btn");
-      button.disabled = true;
-      button.textContent = "Publishing…";
-      const ride = {
-        route: $("route").value, stops: $("stops").value.trim(), datetime: $("datetime").value.trim(),
-        pickup: $("pickup").value.trim(), price: Number($("price").value), seats: Number($("seats").value),
-        driver: $("driver").value.trim(), vehicle: $("vehicle").value.trim(), verified: false,
-        phone: $("phone").value.replace(/\D/g, "")
-      };
-      try {
-        const { error } = await db.from("rides").insert([ride]);
-        if (error) throw error;
-        $("ride-form").reset();
-        await loadRides();
-        switchTab("find");
-      } catch (error) {
-        alert(`Could not publish lift: ${error.message}`);
-      } finally {
-        button.disabled = false;
-        button.textContent = "Publish lift";
-      }
-    }
 
-    function renderAdminRides() {
-      const container = $("admin-rides-list");
-      if (!container) return;
-      if (!rides.length) { container.textContent = "No lifts listed yet."; return; }
-      container.innerHTML = rides.map(ride => `<div class="card"><strong>${escapeHtml(ride.route)}</strong> · ${escapeHtml(ride.datetime)}<div class="actions" style="margin-top:.5rem"><button data-action="verify" data-id="${escapeHtml(ride.id)}" data-verified="${!ride.verified}">${ride.verified ? "Revoke verification" : "Mark verified"}</button><button class="danger" data-action="delete" data-id="${escapeHtml(ride.id)}">Delete</button></div></div>`).join("");
-    }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.tab === tab));
-      ["find", "post", "admin"].forEach(name => $(`${name}-section`).classList.toggle("hidden", name !== tab));
-    }
+---
 
-    document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => switchTab(button.dataset.tab)));
-    $("route-filter").addEventListener("change", renderRides);
-    $("stop-search").addEventListener("input", renderRides);
-    $("ride-form").addEventListener("submit", addRide);
-    $("unlock-admin").addEventListener("click", () => {
-      if ($("admin-pin").value !== ADMIN_PASSCODE) { alert("Incorrect Admin PIN"); return; }
-      $("admin-lock").classList.add("hidden");
-      $("admin-panel").classList.remove("hidden");
-      renderAdminRides();
-    });
-    $("admin-rides-list").addEventListener("click", async event => {
-      const button = event.target.closest("button[data-action]");
-      if (!button || !db) return;
-      const id = button.dataset.id;
-      const action = button.dataset.action;
-      const result = action === "verify"
-        ? await db.from("rides").update({ verified: button.dataset.verified === "true" }).eq("id", id)
-        : await db.from("rides").delete().eq("id", id);
-      if (result.error) { alert(`Admin action failed: ${result.error.message}`); return; }
-      await loadRides();
-    });
+### Summary of What Was Added
+1. **QR Codes (`Share App QR` & `Trip QR`):** Top button generates a scannable QR code for `vayavay.netlify.app`; every ride card has a **Trip QR** button for instant boarding verification.
+2. **Two-Track Verification & Auto-Verify:** First-time drivers get a 1-click WhatsApp verification template upon posting; once you click **Verify & Save Driver** in Admin, all their future rides auto-verify using `verified_drivers`.
+3. **1-Click Report Button:** Every ride card includes a **Report** button pre-filled with the Ride ID, driver, and vehicle details straight to your Admin WhatsApp.
+4. **Admin WhatsApp Action Templates:** Inside your Admin panel, each ride has 1-click **Send Approval WA** and **Request Re-upload WA** (polite rejection/re-upload) buttons.
+5. **Real Supabase Auth + RLS Policies:** Replaces the client-side PIN with encrypted email/password login so only you can approve drivers or delete lifts.
+6. **Notices & Disclaimers:** Includes the **Free Launch** pill, **07:00–21:00 overnight verification notice**, and **Community & Safety Disclaimer** footer.
 
-    setupRoutes();
-    initApp();
-  </script>
-</body>
-</html>
+<FollowUp>
+Once you run the **SQL script** in Supabase, create your **Admin user**, and commit the updated **`index.html`** with your **Admin WhatsApp number**, let me know if you'd like help testing the login, QR popups, or first-time vs. repeat driver flow!
+</FollowUp>
