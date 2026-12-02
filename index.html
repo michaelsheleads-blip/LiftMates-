@@ -4,361 +4,233 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LiftMates | Kimberley & Northern Cape Rideshare</title>
-  <script src="https://jsdelivr.net"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --primary: #0d6e66;
-      --primary-dark: #09524c;
-      --primary-light: #e6f4f1;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --whatsapp: #16a34a;
-      --danger: #dc2626;
-      --warning-bg: #fef3c7;
-      --warning-text: #92400e;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 2rem; }
-    header { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
-    .brand-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
-    .brand-name { font-size: 1.7rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
-    header p { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
-    .container { max-width: 680px; margin: 0 auto; padding: 1rem; }
-    .mode-pill { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; background: #e0f2fe; color: #0369a1; }
-    .tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-    .tab-btn { flex: 1; padding: 0.7rem 0.5rem; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: var(--border); color: var(--text); }
-    .tab-btn.active { background: var(--primary); color: white; }
-    .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
-    @media (max-width: 500px) { .filter-grid { grid-template-columns: 1fr; } }
-    select, input { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; margin-top: 0.25rem; background: white; }
-    label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-top: 0.75rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .route-badge { display: inline-block; background: var(--primary-light); color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 6px; }
-    .price { float: right; font-weight: 700; font-size: 1.1rem; color: var(--primary); }
-    .stops-tag { display: inline-block; background: #f1f5f9; color: #334155; font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 5px; margin-top: 0.45rem; }
-    .details { margin: 0.6rem 0; font-size: 0.9rem; line-height: 1.55; }
-    .driver-info { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; }
-    .verified { color: #0284c7; font-weight: 700; }
-    .unverified { color: #d97706; font-weight: 600; }
-    .action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
-    .btn-wa { flex: 2; text-align: center; background: var(--whatsapp); color: white; border: none; padding: 0.65rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
-    .btn-wa:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-safety { flex: 1; text-align: center; background: #f1f5f9; color: var(--text); border: 1px solid var(--border); text-decoration: none; padding: 0.65rem 0.4rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
-    .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
-    .btn-sm { padding: 0.4rem 0.7rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
-    .btn-approve { background: #0284c7; color: white; }
-    .btn-delete { background: var(--danger); color: white; }
-    .hidden { display: none !important; }
-    .notice { background: var(--warning-bg); color: var(--warning-text); padding: 0.75rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 0.85rem; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
-    .modal { background: white; border-radius: 12px; max-width: 420px; width: 100%; padding: 1.25rem; }
+    :root { --primary:#0d6e66; --dark:#09524c; --bg:#f8fafc; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --danger:#dc2626; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding-bottom:2rem; }
+    header { background:#fff; border-bottom:1px solid var(--border); padding:1rem; text-align:center; }
+    h1 { margin:.25rem 0; color:var(--primary); }
+    header p { margin:.25rem 0; color:var(--muted); }
+    main { max-width:680px; margin:auto; padding:1rem; }
+    .status,.notice,.card { border-radius:10px; padding:1rem; margin-bottom:1rem; }
+    .status { display:inline-block; background:#e0f2fe; color:#0369a1; font-weight:600; }
+    .notice { background:#fef3c7; color:#92400e; font-size:.9rem; }
+    .tabs,.actions { display:flex; gap:.5rem; }
+    button,a.button { cursor:pointer; border:0; border-radius:8px; padding:.7rem 1rem; font-weight:600; text-decoration:none; }
+    .tab { flex:1; background:var(--border); color:var(--text); }
+    .tab.active,.primary { background:var(--primary); color:white; }
+    .card { background:white; border:1px solid var(--border); }
+    .hidden { display:none !important; }
+    label { display:block; margin:.75rem 0 .25rem; font-size:.85rem; font-weight:600; color:var(--muted); }
+    input,select { width:100%; padding:.7rem; border:1px solid var(--border); border-radius:8px; font-size:1rem; }
+    .filters { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin:1rem 0; }
+    .route { color:var(--dark); background:#e6f4f1; padding:.25rem .5rem; border-radius:5px; font-weight:700; }
+    .price { float:right; color:var(--primary); font-weight:700; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    .verified { color:#0284c7; font-weight:700; }
+    .pending { color:#b45309; font-weight:700; }
+    .danger { background:var(--danger); color:#fff; }
+    @media(max-width:500px) { .filters { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
+  <header>
+    <h1>LiftMates</h1>
+    <p>Safe, cost-sharing lifts across the Northern Cape, Free State &amp; North West</p>
+  </header>
+  <main>
+    <div id="db-status" class="status" role="status" aria-live="polite">Connecting to LiftMates Cloud...</div>
+    <div class="notice"><strong>Safety first:</strong> Confirm the vehicle registration before boarding and share trip details with someone you trust.</div>
+    <nav class="tabs" aria-label="LiftMates sections">
+      <button class="tab active" data-tab="find">Find a Lift</button>
+      <button class="tab" data-tab="post">Offer a Lift</button>
+      <button class="tab" data-tab="admin">Admin</button>
+    </nav>
 
-<header>
-  <div class="brand-lockup">
-    <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
-      <polygon points="50,6 94,50 50,94 6,50" fill="#0d6e66"/>
-      <polygon points="50,6 94,50 50,50" fill="#0f7c73"/>
-      <polygon points="50,50 94,50 50,94" fill="#09524c"/>
-      <path d="M26 70 C 42 62, 34 40, 82 28 C 46 44, 62 66, 44 88 Z" fill="#ffffff"/>
-      <path d="M36 78 C 48 64, 42 44, 72 31" stroke="#0d6e66" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
-    </svg>
-    <span class="brand-name">LiftMates</span>
-  </div>
-  <p>Safe, cost-sharing lifts across the Northern Cape, Free State & North West</p>
-</header>
-
-<div class="container">
-  <div id="db-status" class="mode-pill">Connecting to LiftMates Cloud...</div>
-
-  <div class="notice">
-    <strong>Safety First:</strong> Always confirm the vehicle registration plate before boarding and use the <em>"Share Trip"</em> button to send trip details to family on WhatsApp.
-  </div>
-
-  <div class="tabs">
-    <button id="tab-find" class="tab-btn active" onclick="switchTab('find')">Find a Lift</button>
-    <button id="tab-post" class="tab-btn" onclick="switchTab('post')">Offer a Lift</button>
-    <button id="tab-admin" class="tab-btn" onclick="switchTab('admin')">Admin</button>
-  </div>
-
-  <div id="find-section">
-    <div class="filter-grid">
-      <div>
-        <label for="route-filter">Main Corridor</label>
-        <select id="route-filter" onchange="renderRides()">
-          <option value="ALL">All Routes</option>
-          <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
-          <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
-          <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
-          <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
-          <option value="Kimberley → Vryburg">Kimberley → Vryburg</option>
-          <option value="Vryburg → Kimberley">Vryburg → Kimberley</option>
-          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
-          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
-        </select>
+    <section id="find-section">
+      <div class="filters">
+        <div><label for="route-filter">Main corridor</label><select id="route-filter"><option value="ALL">All routes</option></select></div>
+        <div><label for="stop-search">Search route or stop</label><input id="stop-search" type="search" placeholder="e.g. Upington, Kathu" /></div>
       </div>
-      <div>
-        <label for="stop-search">Search Town / Stop Along Way</label>
-        <input type="text" id="stop-search" placeholder="e.g., Upington, Taung, Daniëlskuil" oninput="renderRides()" />
-      </div>
-    </div>
-    <div id="rides-list"></div>
-  </div>
+      <div id="rides-list" aria-live="polite">Loading lifts…</div>
+    </section>
 
-  <div id="post-section" class="hidden">
-    <div class="card">
-      <h3 style="margin-top:0;">Offer a Lift & Split Fuel</h3>
-      <form id="ride-form" onsubmit="addRide(event)">
-        <label>Main Route</label>
-        <select id="route" required>
-          <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
-          <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
-          <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
-          <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
-          <option value="Kimberley → Vryburg">Kimberley → Vryburg</option>
-          <option value="Vryburg → Kimberley">Vryburg → Kimberley</option>
-          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
-          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
-        </select>
-
-        <label>Intermediate Stops Along the Way (Optional)</label>
-        <input type="text" id="stops" placeholder="e.g., Barkly West, Daniëlskuil, Kathu" />
-
-        <label>Date & Departure Time</label>
-        <input type="text" id="datetime" placeholder="e.g., Friday, 5 Dec at 14:30" required />
-
-        <label>Pickup Spot</label>
-        <input type="text" id="pickup" placeholder="e.g., North Cape Mall / Engen N8" required />
-
-        <label>Fuel Share per Seat (ZAR)</label>
-        <input type="number" id="price" placeholder="e.g., 180" required />
-
-        <label>Available Seats</label>
-        <input type="number" id="seats" min="1" max="6" value="3" required />
-
-        <label>Driver Name</label>
-        <input type="text" id="driver" placeholder="e.g., Thabo M." required />
-
-        <label>Vehicle Model, Color & Registration Plate (For Safety)</label>
-        <input type="text" id="vehicle" placeholder="e.g., White VW Polo (CF 123-456)" required />
-
-        <label>WhatsApp Number (start with 27, no +)</label>
-        <input type="tel" id="phone" placeholder="e.g., 27821234567" required />
-
-        <button type="submit" id="submit-ride-btn" class="btn-submit">Publish Lift</button>
+    <section id="post-section" class="hidden">
+      <form id="ride-form" class="card">
+        <h2>Offer a lift</h2>
+        <label for="route">Main route</label><select id="route" required></select>
+        <label for="stops">Intermediate stops (optional)</label><input id="stops" />
+        <label for="datetime">Date and departure time</label><input id="datetime" placeholder="Friday, 5 Dec at 14:30" required />
+        <label for="pickup">Pickup spot</label><input id="pickup" required />
+        <label for="price">Fuel share per seat (ZAR)</label><input id="price" type="number" min="0" required />
+        <label for="seats">Available seats</label><input id="seats" type="number" min="1" max="6" value="3" required />
+        <label for="driver">Driver name</label><input id="driver" required />
+        <label for="vehicle">Vehicle, colour and registration</label><input id="vehicle" required />
+        <label for="phone">WhatsApp number (country code, digits only)</label><input id="phone" type="tel" placeholder="27821234567" required />
+        <button id="submit-ride-btn" class="primary" type="submit" style="width:100%;margin-top:1rem">Publish lift</button>
       </form>
-    </div>
-  </div>
+    </section>
 
-  <div id="admin-section" class="hidden">
-    <div id="admin-lock" class="card">
-      <h3 style="margin-top:0;">Admin Safety Control</h3>
-      <p style="font-size:0.88rem; color:var(--muted);">Enter Admin PIN to verify drivers or remove expired lifts. (Default PIN: <strong>1234</strong>)</p>
-      <input type="password" id="admin-pin" placeholder="Enter PIN" />
-      <button class="btn-submit" onclick="unlockAdmin()">Unlock Admin Panel</button>
-    </div>
+    <section id="admin-section" class="hidden">
+      <div id="admin-lock" class="card">
+        <h2>Admin safety control</h2>
+        <p class="muted">Enter the admin PIN to verify drivers or remove lifts.</p>
+        <label for="admin-pin">Admin PIN</label><input id="admin-pin" type="password" autocomplete="current-password" />
+        <button id="unlock-admin" class="primary" style="margin-top:.75rem">Unlock admin panel</button>
+      </div>
+      <div id="admin-panel" class="hidden card"><h2>Manage listed lifts</h2><div id="admin-rides-list"></div></div>
+    </section>
+  </main>
 
-    <div id="admin-panel" class="hidden">
-      <div class="card">
-Use code with caution.
-Manage & Verify Listed Rides
-Ask new drivers to WhatsApp a photo of their Driver's License and Car Disc before marking them Verified.
-Reserve Your Seat
-Your Full Name
-Your Phone Number
-Where are you getting off?
-Cancel
-Confirm & Open WhatsApp
+  <script>
+    // Replace this with the Project URL shown in Supabase: Project Settings → API.
+    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+    // A Supabase publishable/anon key is intended for browser use; protect data with RLS policies.
+    const SUPABASE_ANON_KEY = "sb_publishable_2l-BMXYbpgUtVY0VTP_wZg_gzmsZpth";
+    const ADMIN_PASSCODE = "1234";
+    const ROUTES = [
+      "Kimberley → Bloemfontein", "Bloemfontein → Kimberley",
+      "Kimberley → Kuruman", "Kuruman → Kimberley",
+      "Kimberley → Vryburg", "Vryburg → Kimberley",
+      "Kimberley → Kakamas", "Kakamas → Kimberley"
+    ];
+    let db;
+    let rides = [];
+    const $ = id => document.getElementById(id);
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
+    function setStatus(message, ok = false) {
+      const status = $("db-status");
+      status.textContent = message;
+      status.style.background = ok ? "#dcfce7" : "#fee2e2";
+      status.style.color = ok ? "#166534" : "#991b1b";
+    }
 
+    function setupRoutes() {
+      for (const id of ["route", "route-filter"]) {
+        const select = $(id);
+        ROUTES.forEach(route => {
+          const option = document.createElement("option");
+          option.value = route;
+          option.textContent = route;
+          select.append(option);
+        });
+        if (id === "route-filter") select.insertAdjacentHTML("afterbegin", '<option value="ALL">All routes</option>');
+      }
+    }
 
-const SUPABASE_URL = "supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_2l-BMXYbpgUtVY0VTP_wZg_gzmsZpth";
-const ADMIN_PASSCODE = "1234";
-let db = null;
-let rides = [];
-async function initApp() {
-const statusEl = document.getElementById("db-status");
-try {
-if (!window.supabase) {
-statusEl.textContent = "Error: Supabase script blocked by network";
-statusEl.style.background = "#fee2e2";
-statusEl.style.color = "#991b1b";
-return;
-}
-db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-await loadRides();
-} catch (err) {
-statusEl.textContent = "Connection Error: " + err.message;
-statusEl.style.background = "#fee2e2";
-statusEl.style.color = "#991b1b";
-}
-}
-async function loadRides() {
-const statusEl = document.getElementById("db-status");
-const { data, error } = await db
-.from("rides")
-.select("*")
-.order("created_at", { ascending: false });
-if (error) {
-statusEl.textContent = "DB Error: " + error.message;
-statusEl.style.background = "#fee2e2";
-statusEl.style.color = "#991b1b";
-return;
-}
-statusEl.textContent = "Mode: Live Cloud Database Connected";
-statusEl.style.background = "#dcfce7";
-statusEl.style.color = "#166534";
-rides = data || [];
-renderRides();
-renderAdminRides();
-}
-function switchTab(tab) {
-["find", "post", "admin"].forEach(t => {
-document.getElementById(tab-${t}).classList.remove("active");
-document.getElementById(${t}-section).classList.add("hidden");
-});
-document.getElementById(tab-${tab}).classList.add("active");
-document.getElementById(${tab}-section).classList.remove("hidden");
-}
-function renderRides() {
-const routeFilter = document.getElementById("route-filter").value;
-const stopQuery = document.getElementById("stop-search").value.trim().toLowerCase();
-const list = document.getElementById("rides-list");
-list.innerHTML = "";
-const filtered = rides.filter(r => {
-const matchesRoute = routeFilter === "ALL" || r.route === routeFilter;
-const matchesStop = !stopQuery ||
-r.route.toLowerCase().includes(stopQuery) ||
-(r.stops && r.stops.toLowerCase().includes(stopQuery));
-return matchesRoute && matchesStop;
-});
-if (filtered.length === 0) {
-list.innerHTML = "No lifts listed yet. Tap Offer a Lift to post the first trip!";
-return;
-}
-filtered.forEach(ride => {
-const badge = ride.verified
-? <span class="verified">✔ ID & License Verified</span>
-: <span class="unverified">⚠ Pending Verification</span>;
-const stopsHtml = ride.stops
-? <div class="stops-tag"><strong>Via:</strong> ${ride.stops}</div>
-: "";
-const safetyText = encodeURIComponent(
-🛡️ LiftMates Trip Safety Share:\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}
-);
-const safetyLink = https://wa.me{safetyText};
-const isFull = Number(ride.seats) <= 0;
-list.innerHTML += <div class="card"> <span class="route-badge">${ride.route}</span> <span class="price">R${ride.price} / seat</span> <br/>${stopsHtml} <div class="details"> <strong>When:</strong> ${ride.datetime}<br/> <strong>Pickup:</strong> ${ride.pickup}<br/> <strong>Seats left:</strong> ${isFull ? "<span style='color:#dc2626;font-weight:700;'>FULL</span>" : ride.seats} </div> <div class="driver-info"> <span><strong>${ride.driver}</strong> • ${ride.vehicle}</span> ${badge} </div> <div class="action-row"> <button class="btn-wa" ${isFull ? "disabled" : ""} onclick="openBooking('${ride.id}')"> ${isFull ? "Ride Full" : "Book Seat & WhatsApp"} </button> <a href="${safetyLink}" target="_blank" class="btn-safety">Share Trip</a> </div> </div>;
-});
-}
-async function addRide(e) {
-e.preventDefault();
-const btn = document.getElementById("submit-ride-btn");
-btn.disabled = true;
-btn.textContent = "Publishing...";
-const newRide = {
-route: document.getElementById("route").value,
-stops: document.getElementById("stops").value.trim(),
-datetime: document.getElementById("datetime").value.trim(),
-pickup: document.getElementById("pickup").value.trim(),
-price: Number(document.getElementById("price").value),
-seats: Number(document.getElementById("seats").value),
-driver: document.getElementById("driver").value.trim(),
-vehicle: document.getElementById("vehicle").value.trim(),
-verified: false,
-phone: document.getElementById("phone").value.replace(/\D/g, "")
-};
-const { error } = await db.from("rides").insert([newRide]);
-btn.disabled = false;
-btn.textContent = "Publish Lift";
-if (error) {
-alert("Error saving ride: " + error.message);
-return;
-}
-document.getElementById("ride-form").reset();
-await loadRides();
-switchTab("find");
-}
-function openBooking(rideId) {
-const ride = rides.find(r => String(r.id) === String(rideId));
-if (!ride || ride.seats <= 0) return;
-document.getElementById("book-ride-id").value = ride.id;
-document.getElementById("modal-trip-summary").textContent = ${ride.route} • ${ride.datetime} (R${ride.price}/seat);
-document.getElementById("booking-modal").classList.remove("hidden");
-}
-function closeModal() {
-document.getElementById("booking-modal").classList.add("hidden");
-}
-async function confirmBooking(e) {
-e.preventDefault();
-const rideId = document.getElementById("book-ride-id").value;
-const pName = document.getElementById("passenger-name").value.trim();
-const pPhone = document.getElementById("passenger-phone").value.trim();
-const pDropoff = document.getElementById("passenger-dropoff").value.trim();
-const ride = rides.find(r => String(r.id) === String(rideId));
-if (!ride) return;
-const updatedSeats = Math.max(0, Number(ride.seats) - 1);
-await db.from("rides").update({ seats: updatedSeats }).eq("id", ride.id);
-await db.from("bookings").insert([{
-ride_id: ride.id,
-passenger_name: pName,
-passenger_phone: pPhone,
-dropoff: pDropoff
-}]);
-closeModal();
-await loadRides();
-const msg = encodeURIComponent(
-Hi ${ride.driver}, I just reserved 1 seat on LiftMates!\n +
-• Route: ${ride.route}\n +
-• When: ${ride.datetime}\n +
-• Passenger: ${pName} (${pPhone})\n +
-• Drop-off: ${pDropoff}\n +
-Please confirm pickup details!
-);
-window.open(https://wa.me{ride.phone}?text=${msg}, "_blank");
-}
-function unlockAdmin() {
-const pin = document.getElementById("admin-pin").value;
-if (pin === ADMIN_PASSCODE) {
-document.getElementById("admin-lock").classList.add("hidden");
-document.getElementById("admin-panel").classList.remove("hidden");
-renderAdminRides();
-} else {
-alert("Incorrect Admin PIN");
-}
-}
-function renderAdminRides() {
-const container = document.getElementById("admin-rides-list");
-if (!container) return;
-container.innerHTML = "";
-if (rides.length === 0) {
-container.innerHTML = "No rides listed yet.";
-return;
-}
-rides.forEach(ride => {
-container.innerHTML += <div style="border-bottom:1px solid var(--border); padding:0.75rem 0;"> <strong>${ride.route}</strong> (${ride.datetime})<br/> <span style="font-size:0.85rem; color:var(--muted);">${ride.driver} • ${ride.vehicle} • ${ride.phone}</span><br/> <div style="margin-top:0.5rem; display:flex; gap:0.5rem;"> <button class="btn-sm btn-approve" onclick="toggleVerify('${ride.id}', ${!ride.verified})"> ${ride.verified ? "Revoke Verification" : "Mark ID Verified"} </button> <button class="btn-sm btn-delete" onclick="deleteRide('${ride.id}')">Delete Ride</button> </div> </div>;
-});
-}
-async function toggleVerify(id, status) {
-await db.from("rides").update({ verified: status }).eq("id", id);
-await loadRides();
-}
-async function deleteRide(id) {
-await db.from("rides").delete().eq("id", id);
-await loadRides();
-}
-initApp();
-</script>
+    async function initApp() {
+      if (SUPABASE_URL.includes("YOUR_PROJECT_REF")) {
+        setStatus("Setup required: add your Supabase Project URL in index.html.");
+        $("rides-list").textContent = "Configure the Supabase Project URL to load lifts.";
+        return;
+      }
+      if (!window.supabase?.createClient) {
+        setStatus("Error: Supabase client did not load. Check your network or CDN access.");
+        $("rides-list").textContent = "The database client could not be loaded.";
+        return;
+      }
+      try {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        await loadRides();
+      } catch (error) {
+        setStatus(`Connection error: ${error.message}`);
+      }
+    }
+
+    async function loadRides() {
+      const { data, error } = await db.from("rides").select("*").order("created_at", { ascending: false });
+      if (error) {
+        setStatus(`Database error: ${error.message}`);
+        $("rides-list").textContent = "Could not load lifts. Check the rides table and its Supabase permissions.";
+        return;
+      }
+      rides = data || [];
+      setStatus("Mode: Live Cloud Database Connected", true);
+      renderRides();
+      renderAdminRides();
+    }
+
+    function renderRides() {
+      const route = $("route-filter").value;
+      const query = $("stop-search").value.trim().toLowerCase();
+      const found = rides.filter(ride => (route === "ALL" || ride.route === route) &&
+        (!query || `${ride.route} ${ride.stops || ""}`.toLowerCase().includes(query)));
+      const list = $("rides-list");
+      if (!found.length) { list.textContent = "No lifts match your search yet."; return; }
+      list.innerHTML = found.map(ride => {
+        const phone = String(ride.phone || "").replace(/\D/g, "");
+        const message = encodeURIComponent(`Hi ${ride.driver}, I’m interested in your LiftMates ride: ${ride.route} on ${ride.datetime}.`);
+        const safety = encodeURIComponent(`LiftMates trip share\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}`);
+        return `<article class="card"><span class="route">${escapeHtml(ride.route)}</span><span class="price">R${escapeHtml(ride.price)} / seat</span>
+          <p><strong>When:</strong> ${escapeHtml(ride.datetime)}<br><strong>Pickup:</strong> ${escapeHtml(ride.pickup)}<br><strong>Seats:</strong> ${escapeHtml(ride.seats)}${ride.stops ? `<br><strong>Via:</strong> ${escapeHtml(ride.stops)}` : ""}</p>
+          <p><strong>${escapeHtml(ride.driver)}</strong> · ${escapeHtml(ride.vehicle)}<br><span class="${ride.verified ? "verified" : "pending"}">${ride.verified ? "✔ Driver verified" : "⚠ Verification pending"}</span></p>
+          <div class="actions"><a class="button primary" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${message}">Contact driver</a><a class="button" target="_blank" rel="noopener" href="https://wa.me/?text=${safety}">Share trip</a></div></article>`;
+      }).join("");
+    }
+
+    async function addRide(event) {
+      event.preventDefault();
+      const button = $("submit-ride-btn");
+      button.disabled = true;
+      button.textContent = "Publishing…";
+      const ride = {
+        route: $("route").value, stops: $("stops").value.trim(), datetime: $("datetime").value.trim(),
+        pickup: $("pickup").value.trim(), price: Number($("price").value), seats: Number($("seats").value),
+        driver: $("driver").value.trim(), vehicle: $("vehicle").value.trim(), verified: false,
+        phone: $("phone").value.replace(/\D/g, "")
+      };
+      try {
+        const { error } = await db.from("rides").insert([ride]);
+        if (error) throw error;
+        $("ride-form").reset();
+        await loadRides();
+        switchTab("find");
+      } catch (error) {
+        alert(`Could not publish lift: ${error.message}`);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Publish lift";
+      }
+    }
+
+    function renderAdminRides() {
+      const container = $("admin-rides-list");
+      if (!container) return;
+      if (!rides.length) { container.textContent = "No lifts listed yet."; return; }
+      container.innerHTML = rides.map(ride => `<div class="card"><strong>${escapeHtml(ride.route)}</strong> · ${escapeHtml(ride.datetime)}<div class="actions" style="margin-top:.5rem"><button data-action="verify" data-id="${escapeHtml(ride.id)}" data-verified="${!ride.verified}">${ride.verified ? "Revoke verification" : "Mark verified"}</button><button class="danger" data-action="delete" data-id="${escapeHtml(ride.id)}">Delete</button></div></div>`).join("");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.tab === tab));
+      ["find", "post", "admin"].forEach(name => $(`${name}-section`).classList.toggle("hidden", name !== tab));
+    }
+
+    document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => switchTab(button.dataset.tab)));
+    $("route-filter").addEventListener("change", renderRides);
+    $("stop-search").addEventListener("input", renderRides);
+    $("ride-form").addEventListener("submit", addRide);
+    $("unlock-admin").addEventListener("click", () => {
+      if ($("admin-pin").value !== ADMIN_PASSCODE) { alert("Incorrect Admin PIN"); return; }
+      $("admin-lock").classList.add("hidden");
+      $("admin-panel").classList.remove("hidden");
+      renderAdminRides();
+    });
+    $("admin-rides-list").addEventListener("click", async event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button || !db) return;
+      const id = button.dataset.id;
+      const action = button.dataset.action;
+      const result = action === "verify"
+        ? await db.from("rides").update({ verified: button.dataset.verified === "true" }).eq("id", id)
+        : await db.from("rides").delete().eq("id", id);
+      if (result.error) { alert(`Admin action failed: ${result.error.message}`); return; }
+      await loadRides();
+    });
+
+    setupRoutes();
+    initApp();
+  </script>
 </body>
 </html>
-  
-
-
-
-
