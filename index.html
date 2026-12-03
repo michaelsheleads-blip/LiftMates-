@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LiftMates | Kimberley &amp; Northern Cape Rideshare</title>
-   <script src="https://unpkg.com"></script>
-   <script src="https://unpkg.com"></script>
+  <script src="https://cloudflare.com" defer></script>
+  <script src="https://cloudflare.com" defer></script>
   <style>
     :root { --primary:#0d6e66; --dark:#09524c; --bg:#f8fafc; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --danger:#dc2626; --warn:#b45309; }
     * { box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
@@ -140,9 +140,6 @@
       <p id="qr-caption" class="muted" style="font-size:.8rem;word-break:break-word;"></p>
 Close
 
-
-
-      
 const SUPABASE_URL = "supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_jEXK94ueCYxcVFhC6gz1og_wGczm6nH";
 const ADMIN_WHATSAPP = "27692700206";
@@ -156,28 +153,34 @@ const ROUTES = [
 let db;
 let rides = [];
 let trustedPhones = new Set();
-const $ = id => document.getElementById(id);
-const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&","<":"<",">":">",'"':""","'":"'"}[char]));
-function setStatus(message, ok = false) {
+function $(id) {
+return document.getElementById(id);
+}
+function escapeHtml(value) {
+return String(value == null ? "" : value).replace(/[&<>"']/g, function(char) {
+return { "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[char];
+});
+}
+function setStatus(message, ok) {
 const status = $("db-status");
 status.textContent = message;
 status.style.background = ok ? "#dcfce7" : "#fee2e2";
 status.style.color = ok ? "#166534" : "#991b1b";
 }
 function setupRoutes() {
-for (const id of ["route", "route-filter"]) {
+["route", "route-filter"].forEach(function(id) {
 const select = $(id);
 select.innerHTML = "";
 if (id === "route-filter") {
 select.insertAdjacentHTML("beforeend", 'All routes');
 }
-ROUTES.forEach(route => {
+ROUTES.forEach(function(route) {
 const option = document.createElement("option");
 option.value = route;
 option.textContent = route;
 select.append(option);
 });
-}
+});
 }
 function showQrModal(title, subtitle, qrText, caption) {
 $("qr-title").textContent = title;
@@ -195,46 +198,51 @@ colorLight: "#ffffff",
 correctLevel: QRCode.CorrectLevel.M
 });
 } else {
-container.textContent = "QR library loading failed. Check internet connection.";
+container.textContent = "QR library did not load. Check your internet connection.";
 }
 $("qr-modal").classList.remove("hidden");
 }
 async function initApp() {
-if (!window.supabase?.createClient) {
-setStatus("Error: Supabase client did not load. Check network access.");
+if (!window.supabase || !window.supabase.createClient) {
+setStatus("Error: Supabase script blocked or timed out on your network.", false);
 return;
 }
 try {
 db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 await loadRides();
 await syncAdminSession();
-db.auth.onAuthStateChange(() => syncAdminSession());
+db.auth.onAuthStateChange(function() {
+syncAdminSession();
+});
 } catch (error) {
-setStatus(Connection error: ${error.message});
+setStatus("Connection error: " + error.message, false);
 }
 }
 async function syncAdminSession() {
-const { data: { session } } = await db.auth.getSession();
-const loggedIn = Boolean(session?.user);
+const res = await db.auth.getSession();
+const session = res.data ? res.data.session : null;
+const loggedIn = Boolean(session && session.user);
 $("admin-lock").classList.toggle("hidden", loggedIn);
 $("admin-panel").classList.toggle("hidden", !loggedIn);
 if (loggedIn) {
-$("admin-user-label").textContent = Signed in as ${session.user.email};
+$("admin-user-label").textContent = "Signed in as " + session.user.email;
 renderAdminRides();
 }
 }
 async function loadRides() {
-const [ridesRes, driversRes] = await Promise.all([
+const results = await Promise.all([
 db.from("rides").select("*").order("created_at", { ascending: false }),
 db.from("verified_drivers").select("phone")
 ]);
+const ridesRes = results[0];
+const driversRes = results[1];
 if (ridesRes.error) {
-setStatus(Database error: ${ridesRes.error.message});
+setStatus("Database error: " + ridesRes.error.message, false);
 $("rides-list").textContent = "Could not load lifts. Check the rides table and Supabase permissions.";
 return;
 }
 rides = ridesRes.data || [];
-trustedPhones = new Set((driversRes.data || []).map(d => d.phone));
+trustedPhones = new Set((driversRes.data || []).map(function(d) { return d.phone; }));
 setStatus("Mode: Live Cloud Database Connected", true);
 renderRides();
 renderAdminRides();
@@ -242,44 +250,59 @@ renderAdminRides();
 function renderRides() {
 const route = $("route-filter").value;
 const query = $("stop-search").value.trim().toLowerCase();
-const found = rides.filter(ride =>
-(route === "ALL" || ride.route === route) &&
-(!query || ${ride.route} ${ride.stops || ""} ${ride.pickup || ""}.toLowerCase().includes(query))
-);
+const found = rides.filter(function(ride) {
+const searchTarget = (ride.route + " " + (ride.stops || "") + " " + (ride.pickup || "")).toLowerCase();
+return (route === "ALL" || ride.route === route) && (!query || searchTarget.indexOf(query) !== -1);
+});
 const list = $("rides-list");
 if (!found.length) {
 list.textContent = "No lifts match your search yet.";
 return;
 }
-list.innerHTML = found.map(ride => {
+list.innerHTML = found.map(function(ride) {
 const phone = String(ride.phone || "").replace(/\D/g, "");
 const isTrustedRepeat = trustedPhones.has(phone);
 const isVerified = Boolean(ride.verified || isTrustedRepeat);
 const contactMsg = encodeURIComponent(
-Hi ${ride.driver}, I’m interested in your LiftMates ride: ${ride.route} on ${ride.datetime}.
+"Hi " + ride.driver + ", I’m interested in your LiftMates ride: " + ride.route + " on " + ride.datetime + "."
 );
 const safetyMsg = encodeURIComponent(
-LiftMates Trip Share\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}\nListed on: ${window.location.origin}
+"LiftMates Trip Share\nRoute: " + ride.route + "\nWhen: " + ride.datetime + "\nPickup: " + ride.pickup + "\nDriver: " + ride.driver + "\nVehicle: " + ride.vehicle + "\nListed on: " + window.location.origin
 );
 const reportMsg = encodeURIComponent(
-Hi LiftMates Admin, I want to report an issue with a listed lift:\nRide ID: ${ride.id}\nRoute: ${ride.route}\nDriver: ${ride.driver} (${phone})\nVehicle: ${ride.vehicle}\nReason: 
+"Hi LiftMates Admin, I want to report an issue with a listed lift:\nRide ID: " + ride.id + "\nRoute: " + ride.route + "\nDriver: " + ride.driver + " (" + phone + ")\nVehicle: " + ride.vehicle + "\nReason: "
 );
-return `
-
-${escapeHtml(ride.route)}
-R${escapeHtml(ride.price)} / seat
-${escapeHtml(ride.datetime)}
-${escapeHtml(ride.pickup)}
-\(escapeHtml(ride.seats)\){ride.stops ? <br><strong>Via:</strong> ${escapeHtml(ride.stops)} : ""}
-· ${escapeHtml(ride.vehicle)}
-${isTrustedRepeat ? 'Repeat Driver' : ""}
-Contact driver
-Share trip
-Trip QR
-Report
-
-
-`;
+const stopsHtml = ride.stops ? "
+Via: " + escapeHtml(ride.stops) : "";
+const badgeClass = isVerified ? "verified" : "pending";
+const badgeText = isVerified ? "✔ Driver verified" : "⚠ Verification pending";
+const repeatBadge = isTrustedRepeat ? 'Repeat Driver' : "";
+return (
+'' +
+'' + escapeHtml(ride.route) + '' +
+'R' + escapeHtml(ride.price) + ' / seat' +
+'' +
+'When: ' + escapeHtml(ride.datetime) + '
+' +
+'Pickup: ' + escapeHtml(ride.pickup) + '
+' +
+'Seats: ' + escapeHtml(ride.seats) +
+stopsHtml +
+'' +
+'' +
+'' + escapeHtml(ride.driver) + ' · ' + escapeHtml(ride.vehicle) + '
+' +
+'' + badgeText + '' +
+repeatBadge +
+'' +
+'' +
+'Contact driver' +
+'Share trip' +
+'Trip QR' +
+'Report' +
+'' +
+''
+);
 }).join("");
 }
 async function addRide(event) {
@@ -293,12 +316,12 @@ const vehicleInfo = $("vehicle").value.trim();
 const routeVal = $("route").value;
 const datetimeVal = $("datetime").value.trim();
 try {
-const { data: trusted } = await db
+const res = await db
 .from("verified_drivers")
 .select("phone")
 .eq("phone", cleanPhone)
 .maybeSingle();
-const isRepeatVerified = Boolean(trusted);
+const isRepeatVerified = Boolean(res.data);
 const ride = {
 route: routeVal,
 stops: $("stops").value.trim(),
@@ -311,8 +334,8 @@ vehicle: vehicleInfo,
 verified: isRepeatVerified,
 phone: cleanPhone
 };
-const { error } = await db.from("rides").insert([ride]);
-if (error) throw error;
+const insertRes = await db.from("rides").insert([ride]);
+if (insertRes.error) throw insertRes.error;
 $("ride-form").reset();
 await loadRides();
 switchTab("find");
@@ -320,24 +343,24 @@ if (isRepeatVerified) {
 alert("Welcome back! As a verified repeat driver, your lift is live with your ✔ Driver verified badge.");
 } else {
 const verifyTemplate = encodeURIComponent(
-Hi LiftMates Admin! I just posted my first lift on LiftMates.\n +
-• Name: ${driverName}\n +
-• Route: ${routeVal} (${datetimeVal})\n +
-• Vehicle & Reg: ${vehicleInfo}\n\n +
-I am attaching clear photos of my:\n +
-1. Valid SA Driver's Licence card\n +
-2. Current Vehicle Licence Disc
+"Hi LiftMates Admin! I just posted my first lift on LiftMates.\n" +
+"• Name: " + driverName + "\n" +
+"• Route: " + routeVal + " (" + datetimeVal + ")\n" +
+"• Vehicle & Reg: " + vehicleInfo + "\n\n" +
+"I am attaching clear photos of my:\n" +
+"1. Valid SA Driver's Licence card\n" +
+"2. Current Vehicle Licence Disc"
 );
 if (confirm(
 "Your lift is now live (Verification pending)!\n\n" +
 "First-time drivers are reviewed daily between 07:00 – 21:00.\n" +
 "Tap OK to send your Driver's Licence & Vehicle Disc to Admin on WhatsApp now to get your ✔ Verified badge."
 )) {
-window.open(https://wa.me{ADMIN_WHATSAPP}?text=${verifyTemplate}, "_blank");
+window.open("wa.me" + ADMIN_WHATSAPP + "?text=" + verifyTemplate, "_blank");
 }
 }
 } catch (error) {
-alert(Could not publish lift: ${error.message});
+alert("Could not publish lift: " + error.message);
 } finally {
 button.disabled = false;
 button.textContent = "Publish lift";
@@ -350,28 +373,54 @@ if (!rides.length) {
 container.textContent = "No lifts listed yet.";
 return;
 }
-container.innerHTML = rides.map(ride => {
+container.innerHTML = rides.map(function(ride) {
 const phone = String(ride.phone || "").replace(/\D/g, "");
 const isTrustedRepeat = trustedPhones.has(phone);
 const isVerified = Boolean(ride.verified || isTrustedRepeat);
 const approveMsg = encodeURIComponent(
-Hi ${ride.driver}, your LiftMates driver profile and vehicle (${ride.vehicle}) are now ✔ VERIFIED! Your current and future lifts using this number will automatically display the Verified badge.
+"Hi " + ride.driver + ", your LiftMates driver profile and vehicle (" + ride.vehicle + ") are now ✔ VERIFIED! Your current and future lifts using this number will automatically display the Verified badge."
 );
 const rejectMsg = encodeURIComponent(
-Hi ${ride.driver}, thanks for submitting your documents to LiftMates. We couldn't complete your verification yet because one of the photos was unclear, expired, or didn't match the registration (${ride.vehicle}) listed on your lift.\n\nPlease reply with a clear, well-lit photo of:\n1. Your valid SA Driver's Licence card (showing expiry date & code)\n2. Your current Vehicle Licence Disc (showing registration & expiry date)\n\nOnce received, we'll activate your ✔ Verified badge right away!
+"Hi " + ride.driver + ", thanks for submitting your documents to LiftMates. We couldn't complete your verification yet because one of the photos was unclear, expired, or didn't match the registration (" + ride.vehicle + ") listed on your lift.\n\nPlease reply with a clear, well-lit photo of:\n1. Your valid SA Driver's Licence card (showing expiry date & code)\n2. Your current Vehicle Licence Disc (showing registration & expiry date)\n\nOnce received, we'll activate your ✔ Verified badge right away!"
 );
-return <div class="card"> <strong>${escapeHtml(ride.route)}</strong> · ${escapeHtml(ride.datetime)}<br> <span class="muted">${escapeHtml(ride.driver)} · ${escapeHtml(ride.vehicle)} · WhatsApp: ${escapeHtml(phone)}</span><br> <span class="${isVerified ? "verified" : "pending"}">${isVerified ? "✔ Verified Driver" : "⚠ First-Time / Pending"}</span> <div class="actions" style="margin-top:.65rem"> <button type="button" class="primary" data-action="verify" data-id="${escapeHtml(ride.id)}" data-verified="${!isVerified}"> ${isVerified ? "Revoke verification" : "Verify & Save Driver"} </button> <a class="button secondary" target="_blank" rel="noopener" href="https://wa.me{phone}?text=${approveMsg}">Send Approval WA</a> <a class="button secondary" target="_blank" rel="noopener" href="https://wa.me{phone}?text=${rejectMsg}">Request Re-upload WA</a> <button type="button" class="danger" data-action="delete" data-id="${escapeHtml(ride.id)}">Delete</button> </div> </div>;
+const badgeClass = isVerified ? "verified" : "pending";
+const badgeText = isVerified ? "✔ Verified Driver" : "⚠ First-Time / Pending";
+const btnLabel = isVerified ? "Revoke verification" : "Verify & Save Driver";
+return (
+'' +
+'' + escapeHtml(ride.route) + ' · ' + escapeHtml(ride.datetime) + '
+' +
+'' + escapeHtml(ride.driver) + ' · ' + escapeHtml(ride.vehicle) + ' · WhatsApp: ' + escapeHtml(phone) + '
+' +
+'' + badgeText + '' +
+'' +
+'' + btnLabel + '' +
+'Send Approval WA' +
+'Request Re-upload WA' +
+'Delete' +
+'' +
+''
+);
 }).join("");
 }
 function switchTab(tab) {
-document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.tab === tab));
-["find", "post", "admin"].forEach(name => $(${name}-section).classList.toggle("hidden", name !== tab));
+document.querySelectorAll(".tab").forEach(function(button) {
+button.classList.toggle("active", button.dataset.tab === tab);
+});
+["find", "post", "admin"].forEach(function(name) {
+$(name + "-section").classList.toggle("hidden", name !== tab);
+});
 }
-document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => switchTab(button.dataset.tab)));
+window.addEventListener("DOMContentLoaded", function() {
+document.querySelectorAll(".tab").forEach(function(button) {
+button.addEventListener("click", function() {
+switchTab(button.dataset.tab);
+});
+});
 $("route-filter").addEventListener("change", renderRides);
 $("stop-search").addEventListener("input", renderRides);
 $("ride-form").addEventListener("submit", addRide);
-$("share-app-qr-btn").addEventListener("click", () => {
+$("share-app-qr-btn").addEventListener("click", function() {
 const appUrl = window.location.origin;
 showQrModal(
 "Share LiftMates",
@@ -380,64 +429,72 @@ appUrl,
 appUrl
 );
 });
-$("rides-list").addEventListener("click", event => {
+$("rides-list").addEventListener("click", function(event) {
 const qrBtn = event.target.closest("button[data-trip-qr]");
 if (!qrBtn) return;
-const ride = rides.find(r => String(r.id) === String(qrBtn.dataset.tripQr));
+const ride = rides.find(function(r) { return String(r.id) === String(qrBtn.dataset.tripQr); });
 if (!ride) return;
-const tripSummary = LiftMates Trip\nRoute: ${ride.route}\nWhen: ${ride.datetime}\nPickup: ${ride.pickup}\nDriver: ${ride.driver}\nVehicle: ${ride.vehicle}\nLink: ${window.location.origin};
+const tripSummary = "LiftMates Trip\nRoute: " + ride.route + "\nWhen: " + ride.datetime + "\nPickup: " + ride.pickup + "\nDriver: " + ride.driver + "\nVehicle: " + ride.vehicle + "\nLink: " + window.location.origin;
 showQrModal(
 "Trip Boarding QR",
 "Scan to save or verify trip details before boarding.",
 tripSummary,
-${ride.route} · ${ride.driver} (${ride.vehicle})
+ride.route + " · " + ride.driver + " (" + ride.vehicle + ")"
 );
 });
-$("close-qr-btn").addEventListener("click", () => $("qr-modal").classList.add("hidden"));
-$("qr-modal").addEventListener("click", event => {
+$("close-qr-btn").addEventListener("click", function() {
+$("qr-modal").classList.add("hidden");
+});
+$("qr-modal").addEventListener("click", function(event) {
 if (event.target === $("qr-modal")) $("qr-modal").classList.add("hidden");
 });
-$("admin-login-form").addEventListener("submit", async event => {
+$("admin-login-form").addEventListener("submit", async function(event) {
 event.preventDefault();
 const btn = $("unlock-admin");
 btn.disabled = true;
 btn.textContent = "Signing in…";
-const { error } = await db.auth.signInWithPassword({
+const authRes = await db.auth.signInWithPassword({
 email: $("admin-email").value.trim(),
 password: $("admin-password").value
 });
 btn.disabled = false;
 btn.textContent = "Sign in to Admin";
-if (error) {
-alert(Admin login failed: ${error.message});
+if (authRes.error) {
+alert("Admin login failed: " + authRes.error.message);
 } else {
 $("admin-login-form").reset();
 await syncAdminSession();
 }
 });
-$("logout-admin").addEventListener("click", async () => {
+$("logout-admin").addEventListener("click", async function() {
 await db.auth.signOut();
 await syncAdminSession();
 });
-$("admin-rides-list").addEventListener("click", async event => {
+$("admin-rides-list").addEventListener("click", async function(event) {
 const button = event.target.closest("button[data-action]");
 if (!button || !db) return;
 const id = button.dataset.id;
 const action = button.dataset.action;
-const targetRide = rides.find(r => String(r.id) === String(id));
+const targetRide = rides.find(function(r) { return String(r.id) === String(id); });
 if (!targetRide) return;
 if (action === "verify") {
 const shouldVerify = button.dataset.verified === "true";
 const cleanPhone = String(targetRide.phone || "").replace(/\D/g, "");
 if (shouldVerify) {
-const { error: driverErr } = await db.from("verified_drivers").upsert({
+const driverRes = await db.from("verified_drivers").upsert({
 phone: cleanPhone,
 driver_name: targetRide.driver,
 vehicle: targetRide.vehicle
 });
-if (driverErr) { alert(Could not save verified driver: ${driverErr.message}); return; }
-const { error: rideErr } = await db.from("rides").update({ verified: true }).eq("phone", cleanPhone);
-if (rideErr) { alert(Could not update rides: ${rideErr.message}); return; }
+if (driverRes.error) {
+alert("Could not save verified driver: " + driverRes.error.message);
+return;
+}
+const rideRes = await db.from("rides").update({ verified: true }).eq("phone", cleanPhone);
+if (rideRes.error) {
+alert("Could not update rides: " + rideRes.error.message);
+return;
+}
 } else {
 await db.from("verified_drivers").delete().eq("phone", cleanPhone);
 await db.from("rides").update({ verified: false }).eq("phone", cleanPhone);
@@ -446,11 +503,21 @@ await loadRides();
 return;
 }
 if (action === "delete") {
-if (!confirm(Delete this lift (${targetRide.route})?)) return;
-const { error } = await db.from("rides").delete().eq("id", id);
-if (error) { alert(Delete failed: ${error.message}); return; }
+if (!confirm("Delete this lift (" + targetRide.route + ")?")) return;
+const delRes = await db.from("rides").delete().eq("id", id);
+if (delRes.error) {
+alert("Delete failed: " + delRes.error.message);
+return;
+}
 await loadRides();
 }
 });
 setupRoutes();
 initApp();
+});
+      setupRoutes();
+      initApp();
+    });
+  </script>
+</body>
+</html>
