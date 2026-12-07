@@ -312,12 +312,9 @@ dropoff: pDropoff
 }]);
 closeModal();
 await loadRides();
-const msg = encodeURIComponent(
-Hi ${ride.driver}, I just reserved 1 seat on LiftMates!\n +
-• Route: ${ride.route}\n +
-• When: ${ride.datetime}\n +
-• Passenger: ${pName} (${pPhone})\n +
-• Drop-off: ${pDropoff}\n +
+const msg = encodeURIComponent("Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + " (" + pPhone + "), Drop-off: " + pDropoff);
+
+
 Please confirm pickup details!
 );
 window.open(https://wa.me{ride.phone}?text=${msg}, "_blank");
