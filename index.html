@@ -225,7 +225,7 @@ document.getElementById(${t}-section).classList.add("hidden");
 document.getElementById(tab-${tab}).classList.add("active");
 document.getElementById(${tab}-section).classList.remove("hidden");
 }
-function renderRides() {
+unction renderRides() {
 const routeFilter = document.getElementById("route-filter").value;
 const stopQuery = document.getElementById("stop-search").value.trim().toLowerCase();
 const list = document.getElementById("rides-list");
@@ -294,62 +294,119 @@ document.getElementById("booking-modal").classList.remove("hidden");
 function closeModal() {
 document.getElementById("booking-modal").classList.add("hidden");
 }
-async function confirmBooking(e) {
-e.preventDefault();
-const rideId = document.getElementById("book-ride-id").value;
-const pName = document.getElementById("passenger-name").value.trim();
-const pPhone = document.getElementById("passenger-phone").value.trim();
-const pDropoff = document.getElementById("passenger-dropoff").value.trim();
-const ride = rides.find(r => String(r.id) === String(rideId));
-if (!ride) return;
-const updatedSeats = Math.max(0, Number(ride.seats) - 1);
-await db.from("rides").update({ seats: updatedSeats }).eq("id", ride.id);
-await db.from("bookings").insert([{
-ride_id: ride.id,
-passenger_name: pName,
-passenger_phone: pPhone,
-dropoff: pDropoff
-}]);
-closeModal();
-await loadRides();
-const msg = encodeURIComponent("Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + " (" + pPhone + "), Drop-off: " + pDropoff);
+  function renderRides() {
+    const routeFilter = document.getElementById("route-filter").value;
+    const stopQuery = document.getElementById("stop-search").value.trim().toLowerCase();
+    const list = document.getElementById("rides-list");
+    list.innerHTML = "";
+    const filtered = rides.filter(function(r) {
+      const matchesRoute = routeFilter === "ALL" || r.route === routeFilter;
+      const matchesStop = !stopQuery || r.route.toLowerCase().indexOf(stopQuery) !== -1 || (r.stops && r.stops.toLowerCase().indexOf(stopQuery) !== -1);
+      return matchesRoute && matchesStop;
+    });
+    if (filtered.length === 0) {
+      list.innerHTML = '<p style="color:#64748b; text-align:center; padding:1.5rem 0;">No lifts listed yet. Tap <strong>Offer a Lift</strong> to post the first trip!</p>';
+      return;
+    }
+    filtered.forEach(function(ride) {
+      const badge = ride.verified ? '<span class="verified">✔ ID &amp; License Verified</span>' : '<span class="unverified">⚠ Pending Verification</span>';
+      const stopsHtml = ride.stops ? '<div class="stops-tag"><strong>Via:</strong> ' + ride.stops + '</div>' : '';
+      const rawSafety = "LiftMates Trip Safety Share:\nRoute: " + ride.route + "\nWhen: " + ride.datetime + "\nPickup: " + ride.pickup + "\nDriver: " + ride.driver + "\nVehicle: " + ride.vehicle;
+      const safetyLink = "https://wa.me" + encodeURIComponent(rawSafety);
+      const isFull = Number(ride.seats) <= 0;
+      list.innerHTML += '<div class="card"><span class="route-badge">' + ride.route + '</span> <span class="price">R' + ride.price + ' / seat</span><br/>' + stopsHtml + '<div class="details"><strong>When:</strong> ' + ride.datetime + '<br/><strong>Pickup:</strong> ' + ride.pickup + '<br/><strong>Seats left:</strong> ' + (isFull ? '<span style="color:#dc2626;font-weight:700;">FULL</span>' : ride.seats) + '</div><div class="driver-info"><span><strong>' + ride.driver + '</strong> • ' + ride.vehicle + '</span> ' + badge + '</div><div class="action-row"><button class="btn-wa" ' + (isFull ? "disabled" : "") + ' onclick="openBooking(\'' + ride.id + '\')">' + (isFull ? "Ride Full" : "Book Seat &amp; WhatsApp") + '</button> <a href="' + safetyLink + '" target="_blank" class="btn-safety">Share Trip</a></div></div>';
+    });
+  }
+
+  async function addRide(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submit-ride-btn");
+    btn.disabled = true;
+    btn.textContent = "Publishing...";
+    let cleanPhone = document.getElementById("phone").value.replace(/\D/g, "");
+    if (cleanPhone.startsWith("0")) cleanPhone = "27" + cleanPhone.slice(1);
+    const { error } = await db.from("rides").insert([{
+      route: document.getElementById("route").value,
+      stops: document.getElementById("stops").value.trim(),
+      datetime: document.getElementById("datetime").value.trim(),
+      pickup: document.getElementById("pickup").value.trim(),
+      price: Number(document.getElementById("price").value),
+      seats: Number(document.getElementById("seats").value),
+      driver: document.getElementById("driver").value.trim(),
+      vehicle: document.getElementById("vehicle").value.trim(),
+      verified: false,
+      phone: cleanPhone
+    }]);
+    btn.disabled = false;
+    btn.textContent = "Publish Lift";
+    if (error) { alert("Error saving ride: " + error.message); return; }
+    document.getElementById("ride-form").reset();
+    await loadRides();
+    switchTab("find");
+  }
+
+  function openBooking(rideId) {
+    const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
+    if (!ride || ride.seats <= 0) return;
+    document.getElementById("book-ride-id").value = ride.id;
+    document.getElementById("modal-trip-summary").textContent = ride.route + " • " + ride.datetime + " (R" + ride.price + "/seat)";
+    document.getElementById("booking-modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("booking-modal").classList.add("hidden");
+  }
+
+  async function confirmBooking(e) {
+    e.preventDefault();
+    const rideId = document.getElementById("book-ride-id").value;
+    const pName = document.getElementById("passenger-name").value.trim();
+    const pPhone = document.getElementById("passenger-phone").value.trim();
+    const pDropoff = document.getElementById("passenger-dropoff").value.trim();
+    const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
+    if (!ride) return;
+    const pickupPin = Math.floor(1000 + Math.random() * 9000).toString();
+    await db.from("rides").update({ seats: Math.max(0, Number(ride.seats) - 1) }).eq("id", ride.id);
+    await db.from("bookings").insert([{ ride_id: ride.id, passenger_name: pName, passenger_phone: pPhone, dropoff: pDropoff, pickup_pin: pickupPin }]);
+    closeModal();
+    await loadRides();
+    alert("Seat Reserved! Your 4-Digit Boarding PIN is: " + pickupPin + "\nGive this PIN to " + ride.driver + " ONLY when you get into the car.");
+    const rawMsg = "Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + " (" + pPhone + "), Drop-off: " + pDropoff + ". Please confirm pickup details!";
+    window.open("https://wa.me" + ride.phone + "?text=" + encodeURIComponent(rawMsg), "_blank");
+  }
+
+  function unlockAdmin() {
+    if (document.getElementById("admin-pin").value === ADMIN_PASSCODE) {
+      document.getElementById("admin-lock").classList.add("hidden");
+      document.getElementById("admin-panel").classList.remove("hidden");
+      renderAdminRides();
+    } else { alert("Incorrect Admin PIN"); }
+  }
+
+  function renderAdminRides() {
+    const container = document.getElementById("admin-rides-list");
+    if (!container) return;
+    container.innerHTML = rides.length === 0 ? "No rides listed yet." : "";
+    rides.forEach(function(ride) {
+      container.innerHTML += '<div style="border-bottom:1px solid var(--border); padding:0.75rem 0;"><strong>' + ride.route + '</strong> (' + ride.datetime + ')<br/><span style="font-size:0.85rem; color:var(--muted);">' + ride.driver + ' • ' + ride.vehicle + ' • ' + ride.phone + '</span><br/><div style="margin-top:0.5rem; display:flex; gap:0.5rem;"><button class="btn-sm btn-approve" onclick="toggleVerify(\'' + ride.id + '\', ' + (!ride.verified) + ')">' + (ride.verified ? "Revoke Verification" : "Mark ID Verified") + '</button> <button class="btn-sm btn-delete" onclick="deleteRide(\'' + ride.id + '\')">Delete Ride</button></div></div>';
+    });
+  }
+
+  async function toggleVerify(id, status) {
+    await db.from("rides").update({ verified: status }).eq("id", id);
+    await loadRides();
+  }
+
+  async function deleteRide(id) {
+    await db.from("rides").delete().eq("id", id);
+    await loadRides();
+  }
+
+  initApp();
+</script>
+</body>
+</html>
 
 
-Please confirm pickup details!
-);
-window.open(`https://wa.me{ride.phone}?text=${msg}`, "_blank");
-
-}
-function unlockAdmin() {
-const pin = document.getElementById("admin-pin").value;
-if (pin === ADMIN_PASSCODE) {
-document.getElementById("admin-lock").classList.add("hidden");
-document.getElementById("admin-panel").classList.remove("hidden");
-renderAdminRides();
-} else {
-alert("Incorrect Admin PIN");
-}
-}
-function renderAdminRides() {
-const container = document.getElementById("admin-rides-list");
-if (!container) return;
-container.innerHTML = "";
-if (rides.length === 0) {
-container.innerHTML = "No rides listed yet.";
-return;
-}
-rides.forEach(ride => {
-container.innerHTML += <div style="border-bottom:1px solid var(--border); padding:0.75rem 0;"> <strong>${ride.route}</strong> (${ride.datetime})<br/> <span style="font-size:0.85rem; color:var(--muted);">${ride.driver} • ${ride.vehicle} • ${ride.phone}</span><br/> <div style="margin-top:0.5rem; display:flex; gap:0.5rem;"> <button class="btn-sm btn-approve" onclick="toggleVerify('${ride.id}', ${!ride.verified})"> ${ride.verified ? "Revoke Verification" : "Mark ID Verified"} </button> <button class="btn-sm btn-delete" onclick="deleteRide('${ride.id}')">Delete Ride</button> </div> </div>;
-});
-}
-async function toggleVerify(id, status) {
-await db.from("rides").update({ verified: status }).eq("id", id);
-await loadRides();
-}
-async function deleteRide(id) {
-await db.from("rides").delete().eq("id", id);
-await loadRides();
-}
-initApp();
 
 
