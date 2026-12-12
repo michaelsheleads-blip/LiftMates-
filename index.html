@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LiftMates | Kimberley &amp; Northern Cape Rideshare</title>
-  <script src="https://jsdelivr.net"></script>
+  <script>
+  var sb = document.createElement("script");
+  sb.src = "https://" + "cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js";
+  sb.onload = function() { initApp(); };
+  document.head.appendChild(sb);
+</script>
   <style>
     :root {
       --primary: #0d6e66; --primary-dark: #09524c; --primary-light: #e6f4f1;
@@ -244,7 +249,7 @@ function renderRides() {
     const badge = ride.verified ? "<span class='verified'>✔ ID &amp; License Verified</span>" : "<span class='unverified'>⚠ Pending Verification</span>";
     const stopsHtml = ride.stops ? "<div class='stops-tag'><strong>Via:</strong> " + ride.stops + "</div>" : "";
     const msg = "LiftMates Trip Share:\nRoute: " + ride.route + "\nWhen: " + ride.datetime + "\nPickup: " + ride.pickup + "\nDriver: " + ride.driver + "\nVehicle: " + ride.vehicle;
-    const safetyLink = "https://wa.me/?text=" + encodeURIComponent(msg);
+    const safetyLink = "https://" + "wa.me/?text=" + encodeURIComponent(msg);
     const isFull = Number(ride.seats) <= 0;
     list.innerHTML += "<div class='card'><span class='route-badge'>" + ride.route + "</span> <span class='price'>R" + ride.price + " / seat</span><br/>" + stopsHtml + "<div class='details'><strong>When:</strong> " + ride.datetime + "<br/><strong>Pickup:</strong> " + ride.pickup + "<br/><strong>Seats left:</strong> " + (isFull ? "FULL" : ride.seats) + "</div><div class='driver-info'><span><strong>" + ride.driver + "</strong> • " + ride.vehicle + "</span> " + badge + "</div><div class='action-row'><button class='btn-wa' " + (isFull ? "disabled" : "") + " onclick=\"openBooking('" + ride.id + "')\">" + (isFull ? "Ride Full" : "Book Seat &amp; WhatsApp") + "</button> <a href='" + safetyLink + "' target='_blank' class='btn-safety'>Share Trip</a></div></div>";
   });
@@ -300,7 +305,7 @@ async function confirmBooking(e) {
   await loadRides();
   alert("Seat Reserved! Your 4-Digit Boarding PIN is: " + pin + "\nGive this PIN to " + ride.driver + " ONLY when you get into the car.");
   const msg = "Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + " (" + pPhone + "), Drop-off: " + pDropoff;
-  window.open("https://wa.me/" + ride.phone + "?text=" + encodeURIComponent(msg), "_blank");
+  window.open("https://" + "wa.me/" + ride.phone + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
 function unlockAdmin() {
