@@ -1,24 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">  
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiftMates | Kimberley & Northern Cape Rideshare</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>LiftMates | Kimberley &amp; Northern Cape Rideshare</title>
+  <script src="https://jsdelivr.net"></script>
   <style>
     :root {
-      --primary: #0d6e66;
-      --primary-dark: #09524c;
-      --primary-light: #e6f4f1;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --whatsapp: #16a34a;
-      --danger: #dc2626;
-      --warning-bg: #fef3c7;
-      --warning-text: #92400e;
+      --primary: #0d6e66; --primary-dark: #09524c; --primary-light: #e6f4f1;
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --whatsapp: #16a34a; --danger: #dc2626;
+      --warning-bg: #fef3c7; --warning-text: #92400e;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 2rem; }
@@ -58,10 +50,9 @@
   </style>
 </head>
 <body>
-
 <header>
   <div class="brand-lockup">
-    <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+    <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
       <polygon points="50,6 94,50 50,94 6,50" fill="#0d6e66"/>
       <polygon points="50,6 94,50 50,50" fill="#0f7c73"/>
       <polygon points="50,50 94,50 50,94" fill="#09524c"/>
@@ -70,16 +61,11 @@
     </svg>
     <span class="brand-name">LiftMates</span>
   </div>
-  <p>Safe, cost-sharing lifts across the Northern Cape, Free State & North West</p>
+  <p>Safe, cost-sharing lifts across the Northern Cape, Free State &amp; North West</p>
 </header>
-
 <div class="container">
   <div id="db-status" class="mode-pill">Connecting to LiftMates Cloud...</div>
-
-  <div class="notice">
-    <strong>Safety First:</strong> Always confirm the vehicle registration plate before boarding and use the <em>"Share Trip"</em> button to send trip details to family on WhatsApp.
-  </div>
-
+  <div class="notice"><strong>Safety First:</strong> Always confirm the vehicle registration plate before boarding and use <em>"Share Trip"</em> to send details to family on WhatsApp.</div>
   <div class="tabs">
     <button id="tab-find" class="tab-btn active" onclick="switchTab('find')">Find a Lift</button>
     <button id="tab-post" class="tab-btn" onclick="switchTab('post')">Offer a Lift</button>
@@ -96,15 +82,19 @@
           <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
           <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
           <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
-          <option value="Kimberley → Vryburg">Kimberley → Vryburg</option>
-          <option value="Vryburg → Kimberley">Vryburg → Kimberley</option>
+          <option value="Kimberley → Prieska">Kimberley → Prieska</option>
+          <option value="Prieska → Kimberley">Prieska → Kimberley</option>
+          <option value="Kimberley → De Aar">Kimberley → De Aar</option>
+          <option value="De Aar → Kimberley">De Aar → Kimberley</option>
+          <option value="Kimberley → Mahikeng">Kimberley → Mahikeng</option>
+          <option value="Mahikeng → Kimberley">Mahikeng → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
         </select>
       </div>
       <div>
         <label for="stop-search">Search Town / Stop Along Way</label>
-        <input type="text" id="stop-search" placeholder="e.g., Upington, Taung, Daniëlskuil" oninput="renderRides()" />
+        <input type="text" id="stop-search" placeholder="e.g., Upington, Vryburg, Hopetown" oninput="renderRides()" />
       </div>
     </div>
     <div id="rides-list"></div>
@@ -112,112 +102,123 @@
 
   <div id="post-section" class="hidden">
     <div class="card">
-      <h3 style="margin-top:0;">Offer a Lift & Split Fuel</h3>
+      <h3 style="margin-top:0;">Offer a Lift &amp; Split Fuel</h3>
       <form id="ride-form" onsubmit="addRide(event)">
         <label>Main Route</label>
-        <select id="route" required>
+        <select id="route" onchange="updateLegalCap()" required>
           <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
           <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
           <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
           <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
-          <option value="Kimberley → Vryburg">Kimberley → Vryburg</option>
-          <option value="Vryburg → Kimberley">Vryburg → Kimberley</option>
+          <option value="Kimberley → Prieska">Kimberley → Prieska</option>
+          <option value="Prieska → Kimberley">Prieska → Kimberley</option>
+          <option value="Kimberley → De Aar">Kimberley → De Aar</option>
+          <option value="De Aar → Kimberley">De Aar → Kimberley</option>
+          <option value="Kimberley → Mahikeng">Kimberley → Mahikeng</option>
+          <option value="Mahikeng → Kimberley">Mahikeng → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
         </select>
-
         <label>Intermediate Stops Along the Way (Optional)</label>
-        <input type="text" id="stops" placeholder="e.g., Barkly West, Daniëlskuil, Kathu" />
-
-        <label>Date & Departure Time</label>
-        <input type="text" id="datetime" placeholder="e.g., Friday, 5 Dec at 14:30" required />
-
+        <input type="text" id="stops" placeholder="e.g., Barkly West, Danielskuil, Upington" />
+        <label>Date &amp; Departure Time</label>
+        <input type="text" id="datetime" placeholder="e.g., Friday at 14:30" required />
         <label>Pickup Spot</label>
         <input type="text" id="pickup" placeholder="e.g., North Cape Mall / Engen N8" required />
-
-        <label>Fuel Share per Seat (ZAR)</label>
-        <input type="number" id="price" placeholder="e.g., 180" required />
-
+        <label id="price-label">Fuel Share per Seat (ZAR — Max R145)</label>
+        <input type="number" id="price" max="145" value="130" required />
         <label>Available Seats</label>
         <input type="number" id="seats" min="1" max="6" value="3" required />
-
         <label>Driver Name</label>
         <input type="text" id="driver" placeholder="e.g., Thabo M." required />
-
-        <label>Vehicle Model, Color & Registration Plate (For Safety)</label>
+        <label>Vehicle Model, Color &amp; Registration Plate</label>
         <input type="text" id="vehicle" placeholder="e.g., White VW Polo (CF 123-456)" required />
-
         <label>WhatsApp Number (start with 27, no +)</label>
         <input type="tel" id="phone" placeholder="e.g., 27821234567" required />
-
         <button type="submit" id="submit-ride-btn" class="btn-submit">Publish Lift</button>
       </form>
     </div>
   </div>
-
   <div id="admin-section" class="hidden">
     <div id="admin-lock" class="card">
       <h3 style="margin-top:0;">Admin Safety Control</h3>
-      <p style="font-size:0.88rem; color:var(--muted);">Enter Admin PIN to verify drivers or remove expired lifts. (Default PIN: <strong>1234</strong>)</p>
+      <p style="font-size:0.88rem; color:var(--muted);">Enter Admin PIN to verify drivers or remove expired lifts.</p>
       <input type="password" id="admin-pin" placeholder="Enter PIN" />
       <button class="btn-submit" onclick="unlockAdmin()">Unlock Admin Panel</button>
     </div>
-
-   <div id="admin-panel" class="hidden">
+    <div id="admin-panel" class="hidden">
       <div class="card">
-Manage & Verify Listed Rides
-Ask new drivers to WhatsApp a photo of their Driver's License and Car Disc before marking them Verified.
-Reserve Your Seat
-Your Full Name
-Your Phone Number
-Where are you getting off?
-Cancel
-Confirm & Open WhatsApp
+        <h3 style="margin-top:0;">Manage &amp; Verify Listed Rides</h3>
+        <p style="font-size:0.85rem; color:var(--muted);">Ask new drivers to WhatsApp a photo of their Driver's License and Car Disc before marking them Verified.</p>
+        <div id="admin-rides-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
+<div id="booking-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3 style="margin-top:0;">Reserve Your Seat</h3>
+    <p id="modal-trip-summary" style="font-size:0.9rem; color:var(--muted);"></p>
+    <form onsubmit="confirmBooking(event)">
+      <input type="hidden" id="book-ride-id" />
+      <label>Your Full Name</label>
+      <input type="text" id="passenger-name" required />
+      <label>Your Phone Number</label>
+      <input type="tel" id="passenger-phone" required />
+      <label>Where are you getting off?</label>
+      <input type="text" id="passenger-dropoff" placeholder="e.g., Bloemfontein / Upington" required />
+      <div class="action-row">
+        <button type="button" class="btn-safety" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn-wa">Confirm &amp; Open WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <script>
 const SUPABASE_URL = "https://lfdjlmvbpckgquqlvbzs.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_2l-BMXYbpgUtVY0VTP_wZg_gzmsZpth";
 const ADMIN_PASSCODE = "Pacifica2009";
-let db = null;
-let rides = [];
+const ROUTE_CAPS = {
+  "Kimberley → Bloemfontein": 145, "Bloemfontein → Kimberley": 145,
+  "Kimberley → Kuruman": 210, "Kuruman → Kimberley": 210,
+  "Kimberley → Prieska": 210, "Prieska → Kimberley": 210,
+  "Kimberley → De Aar": 270, "De Aar → Kimberley": 270,
+  "Kimberley → Mahikeng": 320, "Mahikeng → Kimberley": 320,
+  "Kimberley → Kakamas": 430, "Kakamas → Kimberley": 430
+};
+let db = null, rides = [];
+
+function updateLegalCap() {
+  const r = document.getElementById("route").value;
+  const cap = ROUTE_CAPS[r] || 250;
+  document.getElementById("price").max = cap;
+  document.getElementById("price").value = Math.round(cap * 0.9);
+  document.getElementById("price-label").textContent = "Fuel Share per Seat (ZAR — Legal Max R" + cap + ")";
+}
+
 async function initApp() {
-const statusEl = document.getElementById("db-status");
-try {
-if (!window.supabase) {
-statusEl.textContent = "Error: Supabase script blocked by network";
-statusEl.style.background = "#fee2e2";
-statusEl.style.color = "#991b1b";
-return;
+  const statusEl = document.getElementById("db-status");
+  try {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    await loadRides();
+  } catch (err) {
+    statusEl.textContent = "Error: " + err.message;
+  }
 }
-db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-await loadRides();
-} catch (err) {
-statusEl.textContent = "Connection Error: " + err.message;
-statusEl.style.background = "#fee2e2";
-statusEl.style.color = "#991b1b";
-}
-}
+
 async function loadRides() {
-const statusEl = document.getElementById("db-status");
-const { data, error } = await db
-.from("rides")
-.select("*")
-.order("created_at", { ascending: false });
-if (error) {
-statusEl.textContent = "DB Error: " + error.message;
-statusEl.style.background = "#fee2e2";
-statusEl.style.color = "#991b1b";
-return;
+  const statusEl = document.getElementById("db-status");
+  const { data, error } = await db.from("rides").select("*").order("created_at", { ascending: false });
+  if (error) { statusEl.textContent = "DB Error: " + error.message; return; }
+  statusEl.textContent = "Mode: Live Cloud Database Connected";
+  statusEl.style.background = "#dcfce7";
+  statusEl.style.color = "#166534";
+  rides = data || [];
+  renderRides();
+  renderAdminRides();
 }
-statusEl.textContent = "Mode: Live Cloud Database Connected";
-statusEl.style.background = "#dcfce7";
-statusEl.style.color = "#166534";
-rides = data || [];
-renderRides();
-renderAdminRides();
-}
-  
 function switchTab(tab) {
   ["find", "post", "admin"].forEach(function(t) {
     document.getElementById("tab-" + t).classList.remove("active");
@@ -228,141 +229,101 @@ function switchTab(tab) {
 }
 
 function renderRides() {
-  const routeFilter = document.getElementById("route-filter").value;
-  const stopQuery = document.getElementById("stop-search").value.trim().toLowerCase();
+  const rf = document.getElementById("route-filter").value;
+  const sq = document.getElementById("stop-search").value.trim().toLowerCase();
   const list = document.getElementById("rides-list");
   list.innerHTML = "";
   const filtered = rides.filter(function(r) {
-    const okRoute = routeFilter === "ALL" || r.route === routeFilter;
-    const okStop = !stopQuery || r.route.toLowerCase().indexOf(stopQuery) !== -1 || (r.stops && r.stops.toLowerCase().indexOf(stopQuery) !== -1);
-    return okRoute && okStop;
+    return (rf === "ALL" || r.route === rf) && (!sq || r.route.toLowerCase().indexOf(sq) !== -1 || (r.stops && r.stops.toLowerCase().indexOf(sq) !== -1));
   });
   if (filtered.length === 0) {
-    list.innerHTML = "<p style='text-align:center;color:#64748b;'>No lifts listed yet. Tap Offer a Lift to post the first trip!</p>";
+    list.innerHTML = "<p style='text-align:center;color:#64748b;padding:1rem;'>No lifts listed yet. Tap Offer a Lift to post the first trip!</p>";
     return;
   }
   filtered.forEach(function(ride) {
-    const badge = ride.verified ? "<span class='verified'>✔ ID & License Verified</span>" : "<span class='unverified'>⚠ Pending Verification</span>";
+    const badge = ride.verified ? "<span class='verified'>✔ ID &amp; License Verified</span>" : "<span class='unverified'>⚠ Pending Verification</span>";
     const stopsHtml = ride.stops ? "<div class='stops-tag'><strong>Via:</strong> " + ride.stops + "</div>" : "";
     const msg = "LiftMates Trip Share:\nRoute: " + ride.route + "\nWhen: " + ride.datetime + "\nPickup: " + ride.pickup + "\nDriver: " + ride.driver + "\nVehicle: " + ride.vehicle;
-    const safetyLink = "https://wa.me" + encodeURIComponent(msg);
+    const safetyLink = "https://wa.me/?text=" + encodeURIComponent(msg);
     const isFull = Number(ride.seats) <= 0;
-    list.innerHTML += "<div class='card'><span class='route-badge'>" + ride.route + "</span> <span class='price'>R" + ride.price + " / seat</span><br/>" + stopsHtml + "<div class='details'><strong>When:</strong> " + ride.datetime + "<br/><strong>Pickup:</strong> " + ride.pickup + "<br/><strong>Seats left:</strong> " + (isFull ? "FULL" : ride.seats) + "</div><div class='driver-info'><span><strong>" + ride.driver + "</strong> • " + ride.vehicle + "</span> " + badge + "</div><div class='action-row'><button class='btn-wa' " + (isFull ? "disabled" : "") + " onclick=\"openBooking('" + ride.id + "')\">" + (isFull ? "Ride Full" : "Book Seat & WhatsApp") + "</button> <a href='" + safetyLink + "' target='_blank' class='btn-safety'>Share Trip</a></div></div>";
+    list.innerHTML += "<div class='card'><span class='route-badge'>" + ride.route + "</span> <span class='price'>R" + ride.price + " / seat</span><br/>" + stopsHtml + "<div class='details'><strong>When:</strong> " + ride.datetime + "<br/><strong>Pickup:</strong> " + ride.pickup + "<br/><strong>Seats left:</strong> " + (isFull ? "FULL" : ride.seats) + "</div><div class='driver-info'><span><strong>" + ride.driver + "</strong> • " + ride.vehicle + "</span> " + badge + "</div><div class='action-row'><button class='btn-wa' " + (isFull ? "disabled" : "") + " onclick=\"openBooking('" + ride.id + "')\">" + (isFull ? "Ride Full" : "Book Seat &amp; WhatsApp") + "</button> <a href='" + safetyLink + "' target='_blank' class='btn-safety'>Share Trip</a></div></div>";
   });
 }
 
 async function addRide(e) {
-e.preventDefault();
-const btn = document.getElementById("submit-ride-btn");
-btn.disabled = true;
-btn.textContent = "Publishing...";
-const newRide = {
-route: document.getElementById("route").value,
-stops: document.getElementById("stops").value.trim(),
-datetime: document.getElementById("datetime").value.trim(),
-pickup: document.getElementById("pickup").value.trim(),
-price: Number(document.getElementById("price").value),
-seats: Number(document.getElementById("seats").value),
-driver: document.getElementById("driver").value.trim(),
-vehicle: document.getElementById("vehicle").value.trim(),
-verified: false,
-phone: document.getElementById("phone").value.replace(/\D/g, "")
-};
-const { error } = await db.from("rides").insert([newRide]);
-btn.disabled = false;
-btn.textContent = "Publish Lift";
-if (error) {
-alert("Error saving ride: " + error.message);
-return;
+  e.preventDefault();
+  const routeVal = document.getElementById("route").value;
+  const priceVal = Number(document.getElementById("price").value);
+  const cap = ROUTE_CAPS[routeVal] || 300;
+  if (priceVal > cap) { alert("Legal Limit: Max fuel split for " + routeVal + " is R" + cap); return; }
+  const btn = document.getElementById("submit-ride-btn");
+  btn.disabled = true;
+  let phone = document.getElementById("phone").value.replace(/\D/g, "");
+  if (phone.startsWith("0")) phone = "27" + phone.slice(1);
+  const { error } = await db.from("rides").insert([{
+    route: routeVal, stops: document.getElementById("stops").value.trim(),
+    datetime: document.getElementById("datetime").value.trim(), pickup: document.getElementById("pickup").value.trim(),
+    price: priceVal, seats: Number(document.getElementById("seats").value),
+    driver: document.getElementById("driver").value.trim(), vehicle: document.getElementById("vehicle").value.trim(),
+    verified: false, phone: phone
+  }]);
+  btn.disabled = false;
+  if (error) { alert("Error: " + error.message); return; }
+  document.getElementById("ride-form").reset();
+  updateLegalCap();
+  await loadRides();
+  switchTab("find");
 }
-document.getElementById("ride-form").reset();
-await loadRides();
-switchTab("find");
-}
+
 function openBooking(rideId) {
-const ride = rides.find(r => String(r.id) === String(rideId));
-if (!ride || ride.seats <= 0) return;
-document.getElementById("book-ride-id").value = ride.id;
-document.getElementById("modal-trip-summary").textContent = ${ride.route} • ${ride.datetime} (R${ride.price}/seat);
-document.getElementById("booking-modal").classList.remove("hidden");
+  const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
+  if (!ride || ride.seats <= 0) return;
+  document.getElementById("book-ride-id").value = ride.id;
+  document.getElementById("modal-trip-summary").textContent = ride.route + " • " + ride.datetime + " (R" + ride.price + "/seat)";
+  document.getElementById("booking-modal").classList.remove("hidden");
 }
-function closeModal() {
-document.getElementById("booking-modal").classList.add("hidden");
+
+function closeModal() { document.getElementById("booking-modal").classList.add("hidden"); }
+
+async function confirmBooking(e) {
+  e.preventDefault();
+  const rideId = document.getElementById("book-ride-id").value;
+  const pName = document.getElementById("passenger-name").value.trim();
+  const pPhone = document.getElementById("passenger-phone").value.trim();
+  const pDropoff = document.getElementById("passenger-dropoff").value.trim();
+  const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
+  if (!ride) return;
+  const pin = Math.floor(1000 + Math.random() * 9000).toString();
+  await db.from("rides").update({ seats: Math.max(0, Number(ride.seats) - 1) }).eq("id", ride.id);
+  await db.from("bookings").insert([{ ride_id: ride.id, passenger_name: pName, passenger_phone: pPhone, dropoff: pDropoff, pickup_pin: pin }]);
+  closeModal();
+  await loadRides();
+  alert("Seat Reserved! Your 4-Digit Boarding PIN is: " + pin + "\nGive this PIN to " + ride.driver + " ONLY when you get into the car.");
+  const msg = "Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + " (" + pPhone + "), Drop-off: " + pDropoff;
+  window.open("https://wa.me/" + ride.phone + "?text=" + encodeURIComponent(msg), "_blank");
 }
-  function renderRides() {
-    const routeFilter = document.getElementById("route-filter").value;
-    const stopQuery = document.getElementById("stop-search").value.trim().toLowerCase();
-    const list = document.getElementById("rides-list");
-    list.innerHTML = "";
-    const filtered = rides.filter(function(r) {
-      const matchesRoute = routeFilter === "ALL" || r.route === routeFilter;
-      const matchesStop = !stopQuery || r.route.toLowerCase().indexOf(stopQuery) !== -1 || (r.stops && r.stops.toLowerCase().indexOf(stopQuery) !== -1);
-      return matchesRoute && matchesStop;
-    });
-    if (filtered.length === 0) {
-      list.innerHTML = '<p style="color:#64748b; text-align:center; padding:1.5rem 0;">No lifts listed yet. Tap <strong>Offer a Lift</strong> to post the first trip!</p>';
-      return;
-    }
-    filtered.forEach(function(ride) {
-      const badge = ride.verified ? '<span class="verified">✔ ID &amp; License Verified</span>' : '<span class="unverified">⚠ Pending Verification</span>';
-      const stopsHtml = ride.stops ? '<div class="stops-tag"><strong>Via:</strong> ' + ride.stops + '</div>' : '';
-      const rawSafety = "LiftMates Trip Safety Share:\nRoute: " + ride.route + "\nWhen: " + ride.datetime + "\nPickup: " + ride.pickup + "\nDriver: " + ride.driver + "\nVehicle: " + ride.vehicle;
-      const safetyLink = "https://wa.me" + encodeURIComponent(rawSafety);
-      const isFull = Number(ride.seats) <= 0;
-      list.innerHTML += '<div class="card"><span class="route-badge">' + ride.route + '</span> <span class="price">R' + ride.price + ' / seat</span><br/>' + stopsHtml + '<div class="details"><strong>When:</strong> ' + ride.datetime + '<br/><strong>Pickup:</strong> ' + ride.pickup + '<br/><strong>Seats left:</strong> ' + (isFull ? '<span style="color:#dc2626;font-weight:700;">FULL</span>' : ride.seats) + '</div><div class="driver-info"><span><strong>' + ride.driver + '</strong> • ' + ride.vehicle + '</span> ' + badge + '</div><div class="action-row"><button class="btn-wa" ' + (isFull ? "disabled" : "") + ' onclick="openBooking(\'' + ride.id + '\')">' + (isFull ? "Ride Full" : "Book Seat &amp; WhatsApp") + '</button> <a href="' + safetyLink + '" target="_blank" class="btn-safety">Share Trip</a></div></div>';
-    });
-  }
 
-  async function addRide(e) {
-    e.preventDefault();
-    const btn = document.getElementById("submit-ride-btn");
-    btn.disabled = true;
-    btn.textContent = "Publishing...";
-    let cleanPhone = document.getElementById("phone").value.replace(/\D/g, "");
-    if (cleanPhone.startsWith("0")) cleanPhone = "27" + cleanPhone.slice(1);
-    const { error } = await db.from("rides").insert([{
-      route: document.getElementById("route").value,
-      stops: document.getElementById("stops").value.trim(),
-      datetime: document.getElementById("datetime").value.trim(),
-      pickup: document.getElementById("pickup").value.trim(),
-      price: Number(document.getElementById("price").value),
-      seats: Number(document.getElementById("seats").value),
-      driver: document.getElementById("driver").value.trim(),
-      vehicle: document.getElementById("vehicle").value.trim(),
-      verified: false,
-      phone: cleanPhone
-    }]);
-    btn.disabled = false;
-    btn.textContent = "Publish Lift";
-    if (error) { alert("Error saving ride: " + error.message); return; }
-    document.getElementById("ride-form").reset();
-    await loadRides();
-    switchTab("find");
-  }
+function unlockAdmin() {
+  if (document.getElementById("admin-pin").value === ADMIN_PASSCODE) {
+    document.getElementById("admin-lock").classList.add("hidden");
+    document.getElementById("admin-panel").classList.remove("hidden");
+    renderAdminRides();
+  } else { alert("Incorrect Admin PIN"); }
+}
 
-  function openBooking(rideId) {
-    const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
-    if (!ride || ride.seats <= 0) return;
-    document.getElementById("book-ride-id").value = ride.id;
-    document.getElementById("modal-trip-summary").textContent = ride.route + " • " + ride.datetime + " (R" + ride.price + "/seat)";
-    document.getElementById("booking-modal").classList.remove("hidden");
-  }
+function renderAdminRides() {
+  const c = document.getElementById("admin-rides-list");
+  if (!c) return;
+  c.innerHTML = rides.length === 0 ? "No rides listed yet." : "";
+  rides.forEach(function(r) {
+    c.innerHTML += "<div style='border-bottom:1px solid #e2e8f0;padding:0.75rem 0;'><strong>" + r.route + "</strong> (" + r.datetime + ")<br/><span>" + r.driver + " • " + r.vehicle + "</span><br/><button class='btn-sm btn-approve' onclick=\"toggleVerify('" + r.id + "', " + (!r.verified) + ")\">" + (r.verified ? "Revoke" : "Mark Verified") + "</button> <button class='btn-sm btn-delete' onclick=\"deleteRide('" + r.id + "')\">Delete</button></div>";
+  });
+}
 
-  function closeModal() {
-    document.getElementById("booking-modal").classList.add("hidden");
-  }
+async function toggleVerify(id, s) { await db.from("rides").update({ verified: s }).eq("id", id); await loadRides(); }
+async function deleteRide(id) { await db.from("rides").delete().eq("id", id); await loadRides(); }
 
-  async function confirmBooking(e) {
-    e.preventDefault();
-    const rideId = document.getElementById("book-ride-id").value;
-    const pName = document.getElementById("passenger-name").value.trim();
-    const pPhone = document.getElementById("passenger-phone").value.trim();
-    const pDropoff = document.getElementById("passenger-dropoff").value.trim();
-    const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
-    
-
-  initApp();
+initApp();
 </script>
 </body>
 </html>
-      
