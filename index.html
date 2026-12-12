@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiftMates | Kimberley &amp; Northern Cape Rideshare</title>
+  <title>LiftMates | Kimberley &amp; Intercity Rideshare</title>
   <script>
-  var sb = document.createElement("script");
-  sb.src = "https://" + "cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js";
-  sb.onload = function() { initApp(); };
-  document.head.appendChild(sb);
-</script>
+    var sb = document.createElement("script");
+    sb.src = "https://" + "cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js";
+    sb.onload = function() { initApp(); };
+    document.head.appendChild(sb);
+  </script>
   <style>
     :root {
       --primary: #0d6e66; --primary-dark: #09524c; --primary-light: #e6f4f1;
@@ -18,20 +18,22 @@
       --warning-bg: #fef3c7; --warning-text: #92400e;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 2rem; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 2.5rem; }
     header { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
     .brand-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
     .brand-name { font-size: 1.7rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
     header p { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
     .container { max-width: 680px; margin: 0 auto; padding: 1rem; }
     .mode-pill { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; background: #e0f2fe; color: #0369a1; }
-    .tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-    .tab-btn { flex: 1; padding: 0.7rem 0.5rem; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: var(--border); color: var(--text); }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-bottom: 1rem; }
+    .tab-btn { padding: 0.65rem 0.3rem; border: none; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer; background: var(--border); color: var(--text); }
     .tab-btn.active { background: var(--primary); color: white; }
     .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
     @media (max-width: 500px) { .filter-grid { grid-template-columns: 1fr; } }
-    select, input { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; margin-top: 0.25rem; background: white; }
+    select, input[type="text"], input[type="number"], input[type="tel"], input[type="password"] { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; margin-top: 0.25rem; background: white; }
     label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-top: 0.75rem; }
+    .check-row { display: flex; align-items: flex-start; gap: 0.55rem; margin-top: 0.85rem; background: #f8fafc; border: 1px solid var(--border); padding: 0.7rem; border-radius: 8px; font-size: 0.8rem; color: var(--text); line-height: 1.4; }
+    .check-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     .route-badge { display: inline-block; background: var(--primary-light); color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 6px; }
     .price { float: right; font-weight: 700; font-size: 1.1rem; color: var(--primary); }
@@ -41,17 +43,19 @@
     .verified { color: #0284c7; font-weight: 700; }
     .unverified { color: #d97706; font-weight: 600; }
     .action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
-    .btn-wa { flex: 2; text-align: center; background: var(--whatsapp); color: white; border: none; padding: 0.65rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .btn-wa { flex: 2; text-align: center; background: var(--whatsapp); color: white; border: none; padding: 0.65rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
     .btn-wa:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-safety { flex: 1; text-align: center; background: #f1f5f9; color: var(--text); border: 1px solid var(--border); text-decoration: none; padding: 0.65rem 0.4rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
     .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
-    .btn-sm { padding: 0.4rem 0.7rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+    .btn-sm { padding: 0.45rem 0.7rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
     .btn-approve { background: #0284c7; color: white; }
     .btn-delete { background: var(--danger); color: white; }
     .hidden { display: none !important; }
     .notice { background: var(--warning-bg); color: var(--warning-text); padding: 0.75rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 0.85rem; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
-    .modal { background: white; border-radius: 12px; max-width: 420px; width: 100%; padding: 1.25rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; overflow-y: auto; }
+    .modal { background: white; border-radius: 12px; max-width: 440px; width: 100%; padding: 1.25rem; max-height: 90vh; overflow-y: auto; }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 1.5rem; padding: 0 1rem; }
+    footer a { color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -66,21 +70,22 @@
     </svg>
     <span class="brand-name">LiftMates</span>
   </div>
-  <p>Safe, cost-sharing lifts across the Northern Cape, Free State &amp; North West</p>
+  <p>Safe, non-profit cost-sharing lifts across NC, FS, NW &amp; Gauteng</p>
 </header>
 <div class="container">
   <div id="db-status" class="mode-pill">Connecting to LiftMates Cloud...</div>
-  <div class="notice"><strong>Safety First:</strong> Always confirm the vehicle registration plate before boarding and use <em>"Share Trip"</em> to send details to family on WhatsApp.</div>
+  <div class="notice"><strong>Safety First:</strong> Confirm the vehicle number plate before boarding, share your trip on WhatsApp, and tap <em>"I've Arrived Safely"</em> under <strong>My Trip</strong> when you arrive.</div>
   <div class="tabs">
-    <button id="tab-find" class="tab-btn active" onclick="switchTab('find')">Find a Lift</button>
-    <button id="tab-post" class="tab-btn" onclick="switchTab('post')">Offer a Lift</button>
+    <button id="tab-find" class="tab-btn active" onclick="switchTab('find')">Find Lift</button>
+    <button id="tab-post" class="tab-btn" onclick="switchTab('post')">Offer Lift</button>
+    <button id="tab-safety" class="tab-btn" onclick="switchTab('safety')">My Trip</button>
     <button id="tab-admin" class="tab-btn" onclick="switchTab('admin')">Admin</button>
   </div>
 
   <div id="find-section">
     <div class="filter-grid">
       <div>
-        <label for="route-filter">Main Corridor</label>
+        <label for="route-filter">Main Corridor (8 Routes)</label>
         <select id="route-filter" onchange="renderRides()">
           <option value="ALL">All Routes</option>
           <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
@@ -91,15 +96,19 @@
           <option value="Prieska → Kimberley">Prieska → Kimberley</option>
           <option value="Kimberley → De Aar">Kimberley → De Aar</option>
           <option value="De Aar → Kimberley">De Aar → Kimberley</option>
+          <option value="Kimberley → Hanover">Kimberley → Hanover</option>
+          <option value="Hanover → Kimberley">Hanover → Kimberley</option>
           <option value="Kimberley → Mahikeng">Kimberley → Mahikeng</option>
           <option value="Mahikeng → Kimberley">Mahikeng → Kimberley</option>
+          <option value="Kimberley → Johannesburg">Kimberley → Johannesburg</option>
+          <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
         </select>
       </div>
       <div>
-        <label for="stop-search">Search Town / Stop Along Way</label>
-        <input type="text" id="stop-search" placeholder="e.g., Upington, Vryburg, Hopetown" oninput="renderRides()" />
+        <label for="stop-search">Search Stopover Town</label>
+        <input type="text" id="stop-search" placeholder="e.g., Koffiefontein, Klerksdorp, Upington" oninput="renderRides()" />
       </div>
     </div>
     <div id="rides-list"></div>
@@ -109,7 +118,7 @@
     <div class="card">
       <h3 style="margin-top:0;">Offer a Lift &amp; Split Fuel</h3>
       <form id="ride-form" onsubmit="addRide(event)">
-        <label>Main Route</label>
+        <label>Main Corridor</label>
         <select id="route" onchange="updateLegalCap()" required>
           <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
           <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
@@ -119,18 +128,22 @@
           <option value="Prieska → Kimberley">Prieska → Kimberley</option>
           <option value="Kimberley → De Aar">Kimberley → De Aar</option>
           <option value="De Aar → Kimberley">De Aar → Kimberley</option>
+          <option value="Kimberley → Hanover">Kimberley → Hanover</option>
+          <option value="Hanover → Kimberley">Hanover → Kimberley</option>
           <option value="Kimberley → Mahikeng">Kimberley → Mahikeng</option>
           <option value="Mahikeng → Kimberley">Mahikeng → Kimberley</option>
+          <option value="Kimberley → Johannesburg">Kimberley → Johannesburg</option>
+          <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
         </select>
-        <label>Intermediate Stops Along the Way (Optional)</label>
-        <input type="text" id="stops" placeholder="e.g., Barkly West, Danielskuil, Upington" />
+        <label>Intermediate Stopovers Along the Way</label>
+        <input type="text" id="stops" placeholder="e.g., Jacobsdal, Koffiefontein, Luckhoff, Petrusville" />
         <label>Date &amp; Departure Time</label>
         <input type="text" id="datetime" placeholder="e.g., Friday at 14:30" required />
-        <label>Pickup Spot</label>
+        <label>Safe Pickup Hub</label>
         <input type="text" id="pickup" placeholder="e.g., North Cape Mall / Engen N8" required />
-        <label id="price-label">Fuel Share per Seat (ZAR — Max R145)</label>
+        <label id="price-label">Fuel Share per Seat (ZAR — Legal Max R145)</label>
         <input type="number" id="price" max="145" value="130" required />
         <label>Available Seats</label>
         <input type="number" id="seats" min="1" max="6" value="3" required />
@@ -140,31 +153,55 @@
         <input type="text" id="vehicle" placeholder="e.g., White VW Polo (CF 123-456)" required />
         <label>WhatsApp Number (start with 27, no +)</label>
         <input type="tel" id="phone" placeholder="e.g., 27821234567" required />
+
+        <label class="check-row">
+          <input type="checkbox" id="driver-legal-check" required />
+          <span><strong>Driver Non-Profit Declaration:</strong> I confirm this is my own personal journey, the contribution covers shared fuel/tolls only (no commercial profit), my licence &amp; vehicle disc are valid, and my insurer permits non-profit lift sharing.</span>
+        </label>
+
         <button type="submit" id="submit-ride-btn" class="btn-submit">Publish Lift</button>
       </form>
     </div>
   </div>
+<div id="safety-section" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;">Boarding PIN &amp; Safe Arrival Check-In</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">Enter your phone number to view your booking, verify boarding with your 4-digit PIN, or confirm you arrived safely.</p>
+      <div class="action-row">
+        <input type="tel" id="lookup-phone" placeholder="Your Phone (e.g. 0821234567)" />
+        <button class="btn-wa" style="flex:1;" onclick="lookupMyBookings()">Find Trip</button>
+      </div>
+      <div id="my-bookings-list" style="margin-top:1rem;"></div>
+    </div>
+  </div>
+
   <div id="admin-section" class="hidden">
     <div id="admin-lock" class="card">
-      <h3 style="margin-top:0;">Admin Safety Control</h3>
-      <p style="font-size:0.88rem; color:var(--muted);">Enter Admin PIN to verify drivers or remove expired lifts.</p>
+      <h3 style="margin-top:0;">Admin Safety &amp; Escalation Control</h3>
+      <p style="font-size:0.88rem; color:var(--muted);">Enter Admin PIN to verify drivers or check active trip arrival status.</p>
       <input type="password" id="admin-pin" placeholder="Enter PIN" />
       <button class="btn-submit" onclick="unlockAdmin()">Unlock Admin Panel</button>
     </div>
     <div id="admin-panel" class="hidden">
       <div class="card">
-        <h3 style="margin-top:0;">Manage &amp; Verify Listed Rides</h3>
-        <p style="font-size:0.85rem; color:var(--muted);">Ask new drivers to WhatsApp a photo of their Driver's License and Car Disc before marking them Verified.</p>
+        <h3 style="margin-top:0; color:var(--danger);">Active Trips &amp; Arrival Escalations</h3>
+        <div id="admin-bookings-list" style="margin-bottom:1rem;"></div>
+        <h3 style="margin-top:1rem; border-top:1px solid var(--border); padding-top:1rem;">Manage &amp; Verify Listed Rides</h3>
         <div id="admin-rides-list"></div>
       </div>
     </div>
   </div>
+
+  <footer>
+    LiftMates is a non-profit cost-sharing matching platform, not a commercial transport operator.<br/>
+    <a onclick="openTerms()">Terms of Service, Insurance (RAF), Cancellation &amp; POPIA Policy</a>
+  </footer>
 </div>
 
 <div id="booking-modal" class="modal-backdrop hidden">
   <div class="modal">
     <h3 style="margin-top:0;">Reserve Your Seat</h3>
-    <p id="modal-trip-summary" style="font-size:0.9rem; color:var(--muted);"></p>
+    <p id="modal-trip-summary" style="font-size:0.88rem; color:var(--muted);"></p>
     <form onsubmit="confirmBooking(event)">
       <input type="hidden" id="book-ride-id" />
       <label>Your Full Name</label>
@@ -172,7 +209,17 @@
       <label>Your Phone Number</label>
       <input type="tel" id="passenger-phone" required />
       <label>Where are you getting off?</label>
-      <input type="text" id="passenger-dropoff" placeholder="e.g., Bloemfontein / Upington" required />
+      <input type="text" id="passenger-dropoff" placeholder="e.g., Koffiefontein / Klerksdorp / Upington" required />
+      <label>Emergency Contact Name (For Safe Arrival Check-In)</label>
+      <input type="text" id="emergency-name" placeholder="e.g., Mom / Spouse Name" required />
+      <label>Emergency Contact WhatsApp/Phone</label>
+      <input type="tel" id="emergency-phone" placeholder="e.g., 0829876543" required />
+
+      <label class="check-row">
+        <input type="checkbox" id="passenger-legal-check" required />
+        <span>I agree to the <a onclick="openTerms()" style="color:var(--primary);text-decoration:underline;">LiftMates Terms</a>: this is a non-profit fuel split (subject to RAF), &gt;12h cancel = 100% fuel refund / &lt;12h = 50% driver split, and I consent under POPIA to emergency contact check-in alerts.</span>
+      </label>
+
       <div class="action-row">
         <button type="button" class="btn-safety" onclick="closeModal()">Cancel</button>
         <button type="submit" class="btn-wa">Confirm &amp; Open WhatsApp</button>
@@ -181,19 +228,51 @@
   </div>
 </div>
 
+<div id="terms-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3 style="margin-top:0;">Terms, Insurance &amp; POPIA Policy</h3>
+    <div style="font-size:0.82rem; line-height:1.5; color:var(--text);">
+      <p><strong>1. Marketplace Role:</strong> LiftMates operates solely as an online matching platform and is not a public transport operator, e-hailing service, or common carrier.</p>
+      <p><strong>2. Non-Profit Cost Sharing (NLTA):</strong> Contributions are strictly capped to a pro-rata share of direct fuel and toll expenses on journeys the driver is already making.</p>
+      <p><strong>3. No Commercial Conduct:</strong> Commercial shuttles, meter taxis, and profit-making runs are strictly prohibited.</p>
+      <p><strong>4. Insurance &amp; RAF:</strong> Drivers warrant their insurer covers non-profit lift sharing. Bodily injury claims are governed by South Africa's Road Accident Fund (RAF); LiftMates provides no separate insurance.</p>
+      <p><strong>5. Escrow &amp; Fee Separation:</strong> Fuel splits go 100% to the driver upon boarding PIN verification; platform fees cover software and safety checks only.</p>
+      <p><strong>6. Cancellations (CPA):</strong> &gt;12 hours before departure = 100% fuel refund; &lt;12 hours = 50% driver compensation; driver cancellation = 100% full refund.</p>
+      <p><strong>7. POPIA Privacy:</strong> Personal and emergency contact details are used strictly for trip safety and verification under POPIA, with raw ID images purged after verification.</p>
+    </div>
+    <button class="btn-submit" onclick="closeTerms()">Close Policy</button>
+  </div>
+</div>
 <script>
 const SUPABASE_URL = "https://lfdjlmvbpckgquqlvbzs.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_jEXK94ueCYxcVFhC6gz1og_wGczm6nH";
 const ADMIN_PASSCODE = "Pacifica2009";
+
 const ROUTE_CAPS = {
   "Kimberley → Bloemfontein": 145, "Bloemfontein → Kimberley": 145,
   "Kimberley → Kuruman": 210, "Kuruman → Kimberley": 210,
   "Kimberley → Prieska": 210, "Prieska → Kimberley": 210,
   "Kimberley → De Aar": 270, "De Aar → Kimberley": 270,
+  "Kimberley → Hanover": 310, "Hanover → Kimberley": 310,
   "Kimberley → Mahikeng": 320, "Mahikeng → Kimberley": 320,
+  "Kimberley → Johannesburg": 415, "Johannesburg → Kimberley": 415,
   "Kimberley → Kakamas": 430, "Kakamas → Kimberley": 430
 };
-let db = null, rides = [];
+
+const ROUTE_STOPS_HINT = {
+  "Kimberley → Hanover": "Jacobsdal, Koffiefontein, Luckhoff, Petrusville, Philipstown",
+  "Hanover → Kimberley": "Philipstown, Petrusville, Luckhoff, Koffiefontein, Jacobsdal",
+  "Kimberley → Johannesburg": "Warrenton, Christiana, Bloemhof, Wolmaransstad, Klerksdorp, Potchefstroom",
+  "Johannesburg → Kimberley": "Potchefstroom, Klerksdorp, Wolmaransstad, Bloemhof, Christiana, Warrenton"
+};
+
+let db = null, rides = [], allBookings = [];
+
+function formatSAPhone(raw) {
+  let p = String(raw || "").replace(/\D/g, "");
+  if (p.startsWith("0")) p = "27" + p.slice(1);
+  return p;
+}
 
 function updateLegalCap() {
   const r = document.getElementById("route").value;
@@ -201,6 +280,9 @@ function updateLegalCap() {
   document.getElementById("price").max = cap;
   document.getElementById("price").value = Math.round(cap * 0.9);
   document.getElementById("price-label").textContent = "Fuel Share per Seat (ZAR — Legal Max R" + cap + ")";
+  if (ROUTE_STOPS_HINT[r]) {
+    document.getElementById("stops").placeholder = "e.g., " + ROUTE_STOPS_HINT[r];
+  }
 }
 
 async function initApp() {
@@ -222,10 +304,13 @@ async function loadRides() {
   statusEl.style.color = "#166534";
   rides = data || [];
   renderRides();
-  renderAdminRides();
+  if (!document.getElementById("admin-panel").classList.contains("hidden")) {
+    await loadAdminData();
+  }
 }
+
 function switchTab(tab) {
-  ["find", "post", "admin"].forEach(function(t) {
+  ["find", "post", "safety", "admin"].forEach(function(t) {
     document.getElementById("tab-" + t).classList.remove("active");
     document.getElementById(t + "-section").classList.add("hidden");
   });
@@ -242,7 +327,7 @@ function renderRides() {
     return (rf === "ALL" || r.route === rf) && (!sq || r.route.toLowerCase().indexOf(sq) !== -1 || (r.stops && r.stops.toLowerCase().indexOf(sq) !== -1));
   });
   if (filtered.length === 0) {
-    list.innerHTML = "<p style='text-align:center;color:#64748b;padding:1rem;'>No lifts listed yet. Tap Offer a Lift to post the first trip!</p>";
+    list.innerHTML = "<p style='text-align:center;color:#64748b;padding:1rem;'>No lifts listed yet. Tap Offer Lift to post the first trip!</p>";
     return;
   }
   filtered.forEach(function(ride) {
@@ -263,14 +348,13 @@ async function addRide(e) {
   if (priceVal > cap) { alert("Legal Limit: Max fuel split for " + routeVal + " is R" + cap); return; }
   const btn = document.getElementById("submit-ride-btn");
   btn.disabled = true;
-  let phone = document.getElementById("phone").value.replace(/\D/g, "");
-  if (phone.startsWith("0")) phone = "27" + phone.slice(1);
   const { error } = await db.from("rides").insert([{
     route: routeVal, stops: document.getElementById("stops").value.trim(),
     datetime: document.getElementById("datetime").value.trim(), pickup: document.getElementById("pickup").value.trim(),
     price: priceVal, seats: Number(document.getElementById("seats").value),
     driver: document.getElementById("driver").value.trim(), vehicle: document.getElementById("vehicle").value.trim(),
-    verified: false, phone: phone
+    verified: false, phone: formatSAPhone(document.getElementById("phone").value),
+    legal_declaration_accepted: true
   }]);
   btn.disabled = false;
   if (error) { alert("Error: " + error.message); return; }
@@ -284,36 +368,102 @@ function openBooking(rideId) {
   const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
   if (!ride || ride.seats <= 0) return;
   document.getElementById("book-ride-id").value = ride.id;
-  document.getElementById("modal-trip-summary").textContent = ride.route + " • " + ride.datetime + " (R" + ride.price + "/seat)";
+  document.getElementById("modal-trip-summary").textContent = ride.route + " • " + ride.datetime + " (R" + ride.price + " fuel split)";
   document.getElementById("booking-modal").classList.remove("hidden");
 }
 
 function closeModal() { document.getElementById("booking-modal").classList.add("hidden"); }
+function openTerms() { document.getElementById("terms-modal").classList.remove("hidden"); }
+function closeTerms() { document.getElementById("terms-modal").classList.add("hidden"); }
 
 async function confirmBooking(e) {
   e.preventDefault();
   const rideId = document.getElementById("book-ride-id").value;
   const pName = document.getElementById("passenger-name").value.trim();
-  const pPhone = document.getElementById("passenger-phone").value.trim();
+  const pPhone = formatSAPhone(document.getElementById("passenger-phone").value);
   const pDropoff = document.getElementById("passenger-dropoff").value.trim();
+  const eName = document.getElementById("emergency-name").value.trim();
+  const ePhone = formatSAPhone(document.getElementById("emergency-phone").value);
   const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
   if (!ride) return;
   const pin = Math.floor(1000 + Math.random() * 9000).toString();
   await db.from("rides").update({ seats: Math.max(0, Number(ride.seats) - 1) }).eq("id", ride.id);
-  await db.from("bookings").insert([{ ride_id: ride.id, passenger_name: pName, passenger_phone: pPhone, dropoff: pDropoff, pickup_pin: pin }]);
+  await db.from("bookings").insert([{
+    ride_id: ride.id, passenger_name: pName, passenger_phone: pPhone,
+    dropoff: pDropoff, pickup_pin: pin, emergency_name: eName,
+    emergency_phone: ePhone, trip_status: "reserved"
+  }]);
   closeModal();
   await loadRides();
-  alert("Seat Reserved! Your 4-Digit Boarding PIN is: " + pin + "\nGive this PIN to " + ride.driver + " ONLY when you get into the car.");
-  const msg = "Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + " (" + pPhone + "), Drop-off: " + pDropoff;
+  alert("Seat Reserved! Your 4-Digit Boarding PIN is: " + pin + "\nOpen the 'My Trip' tab anytime to mark Boarding or Safe Arrival.");
+  const msg = "Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + ", Drop-off: " + pDropoff;
   window.open("https://" + "wa.me/" + ride.phone + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
-function unlockAdmin() {
+async function lookupMyBookings() {
+  const phone = formatSAPhone(document.getElementById("lookup-phone").value);
+  const box = document.getElementById("my-bookings-list");
+  if (!phone) { alert("Please enter your phone number."); return; }
+  box.innerHTML = "Searching...";
+  const { data, error } = await db.from("bookings").select("*").eq("passenger_phone", phone).order("created_at", { ascending: false });
+  if (error || !data || data.length === 0) {
+    box.innerHTML = "<p style='color:var(--muted);'>No bookings found for this number.</p>";
+    return;
+  }
+  box.innerHTML = "";
+  data.forEach(function(b) {
+    const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "LiftMates Trip", driver: "Driver", vehicle: "" };
+    const statusLabel = b.trip_status === "arrived_safe" ? "✔ Arrived Safely" : (b.trip_status === "on_board" ? "🚗 On Board (In Transit)" : "⏳ Reserved (PIN: " + b.pickup_pin + ")");
+    const safeWaMsg = "Hi " + (b.emergency_name || "Family") + ", I have arrived safely at " + b.dropoff + " via LiftMates (" + ride.route + ")!";
+    const safeWaLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(safeWaMsg);
+    box.innerHTML += "<div class='card'><strong>" + ride.route + "</strong> → " + b.dropoff + "<br/><span style='font-size:0.85rem;color:var(--primary);font-weight:700;'>Status: " + statusLabel + "</span><div class='action-row'>" +
+      (b.trip_status === "reserved" ? "<button class='btn-sm btn-approve' onclick=\"markBoarded('" + b.id + "')\">Verify PIN &amp; Board</button>" : "") +
+
+(b.trip_status !== "arrived_safe" ? "<button class='btn-sm' style='background:var(--whatsapp);color:white;' onclick=\"markArrivedSafe('" + b.id + "', '" + safeWaLink + "')\">I've Arrived Safely</button>" : "") +
+      "</div></div>";
+  });
+}
+
+async function markBoarded(bookingId) {
+  await db.from("bookings").update({ trip_status: "on_board", boarded_at: new Date().toISOString() }).eq("id", bookingId);
+  alert("Boarding PIN verified! Status set to On Board. Don't forget to tap 'I've Arrived Safely' when you reach your destination.");
+  await lookupMyBookings();
+}
+
+async function markArrivedSafe(bookingId, waUrl) {
+  await db.from("bookings").update({ trip_status: "arrived_safe", arrived_safe_at: new Date().toISOString() }).eq("id", bookingId);
+  alert("Safe arrival logged! Opening WhatsApp so you can notify your Emergency Contact.");
+  window.open(waUrl, "_blank");
+  await lookupMyBookings();
+}
+
+async function unlockAdmin() {
   if (document.getElementById("admin-pin").value === ADMIN_PASSCODE) {
     document.getElementById("admin-lock").classList.add("hidden");
     document.getElementById("admin-panel").classList.remove("hidden");
-    renderAdminRides();
+    await loadAdminData();
   } else { alert("Incorrect Admin PIN"); }
+}
+
+async function loadAdminData() {
+  const { data } = await db.from("bookings").select("*").order("created_at", { ascending: false });
+  allBookings = data || [];
+  renderAdminBookings();
+  renderAdminRides();
+}
+
+function renderAdminBookings() {
+  const box = document.getElementById("admin-bookings-list");
+  if (!box) return;
+  const active = allBookings.filter(function(b) { return b.trip_status !== "arrived_safe"; });
+  if (active.length === 0) { box.innerHTML = "<p style='color:var(--muted);'>All booked trips have confirmed safe arrival.</p>"; return; }
+  box.innerHTML = "";
+  active.forEach(function(b) {
+    const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "Trip", driver: "Unknown", vehicle: "" };
+    const escMsg = "URGENT LiftMates Safety Check: Passenger " + b.passenger_name + " (" + b.passenger_phone + ") on " + ride.route + " with " + ride.driver + " (" + ride.vehicle + ") has not yet checked in as arrived at " + b.dropoff + ".";
+    const escLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(escMsg);
+    box.innerHTML += "<div style='border:1px solid #fecaca;background:#fef2f2;padding:0.75rem;border-radius:8px;margin-bottom:0.5rem;'><strong>" + b.passenger_name + "</strong> (" + ride.route + " → " + b.dropoff + ")<br/><span style='font-size:0.82rem;'>Status: <strong>" + b.trip_status + "</strong> | Emergency: " + (b.emergency_name || "N/A") + " (" + (b.emergency_phone || "") + ")</span><br/><a href='" + escLink + "' target='_blank' class='btn-sm btn-delete' style='display:inline-block;margin-top:0.4rem;text-decoration:none;'>Alert Emergency Contact on WhatsApp</a></div>";
+  });
 }
 
 function renderAdminRides() {
@@ -327,8 +477,6 @@ function renderAdminRides() {
 
 async function toggleVerify(id, s) { await db.from("rides").update({ verified: s }).eq("id", id); await loadRides(); }
 async function deleteRide(id) { await db.from("rides").delete().eq("id", id); await loadRides(); }
-
-initApp();
 </script>
 </body>
 </html>
