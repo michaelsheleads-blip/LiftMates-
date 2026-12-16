@@ -311,6 +311,12 @@ function updateLegalCap() {
 
 async function initApp() {
   const statusEl = document.getElementById("db-status");
+  const siteUrl = window.location.origin + window.location.pathname;
+  const qrSrc = "https://" + "https://qrserver.com" + encodeURIComponent(siteUrl);
+  const qrImg = document.getElementById("liftmates-qr");
+  const qrBtn = document.getElementById("download-qr-btn");
+  if (qrImg) qrImg.src = qrSrc;
+  if (qrBtn) qrBtn.href = qrSrc;
   try {
     db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     await loadRides();
