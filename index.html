@@ -537,6 +537,87 @@ function renderAdminRides() {
 
 async function toggleVerify(id, s) { await db.from("rides").update({ verified: s }).eq("id", id); await loadRides(); }
 async function deleteRide(id) { await db.from("rides").delete().eq("id", id); await loadRides(); }
+let sosTimer = null;
+let sosCountdown = null;
+let activeBookingForSos = null;
+
+function startSosHold() {
+  const btn = document.getElementById("sos-hold-btn");
+  const status = document.getElementById("sos-status");
+  if (!btn) return;
+  btn.classList.add("holding");
+  let secs = 3;
+  status.textContent = "Keep holding... " + secs + "s";
+
+  sosCountdown = setInterval(function() {
+    secs -= 1;
+    if (secs > 0) status.textContent = "Keep holding... " + secs + "s";
+  }, 1000);
+
+  sosTimer = setTimeout(function() {
+    clearInterval(sosCountdown);
+    btn.classList.remove("holding");
+    triggerEmergencySos();
+  }, 3000);
+}
+
+function cancelSosHold() {
+  const btn = document.getElementById("sos-hold-btn");
+  const status = document.getElementById("sos-status");
+  if (sosTimer) clearTimeout(sosTimer);
+  if (sosCountdown) clearInterval(sosCountdown);
+  if (btn) btn.classList.remove("holding");
+  if (status && status.textContent.indexOf("Keep holding") !== -1) {
+    status.textContent = "SOS cancelled (hold full 3 seconds to trigger).";
+  }
+}
+
+function triggerEmergencySos() {
+  const status = document.getElementById("sos-status");
+  const fallbackBox = document.getElementById("sos-fallback-actions");
+  const smsLink = document.getElementById("sos-sms-link");
+
+  status.textContent = "Capturing GPS location...";
+  fallbackBox.classList.remove("hidden");
+
+  const b = activeBookingForSos || {};
+  const ride = b.ride_id ? (rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || {}) : {};
+  const ePhone = b.emergency_phone ? ("+" + b.emergency_phone) : "";
+
+  function buildSmsAndLog(gpsText) {
+    const smsBody =
+      "URGENT SOS from LiftMates! " +
+      (b.passenger_name ? ("Passenger: " + b.passenger_name + ". ") : "") +
+      (ride.route ? ("Route: " + ride.route + ". ") : "") +
+      (ride.driver ? ("Driver: " + ride.driver + " (" + (ride.vehicle || "") + "). ") : "") +
+      "GPS: " + gpsText;
+
+    smsLink.href = "sms:" + ePhone + "?body=" + encodeURIComponent(smsBody);
+    status.textContent = "SOS Ready! Tap below to send SMS (works offline) or call 10111.";
+
+    if (db && b.id) {
+      db.from("bookings").update({ trip_status: "SOS_ALERT: " + gpsText }).eq("id", b.id);
+    }
+  }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        const lat = pos.coords.latitude.toFixed(5);
+        const lng = pos.coords.longitude.toFixed(5);
+        const mapUrl = "https://" + "https://google.com" + lat + "," + lng;
+        buildSmsAndLog(lat + ", " + lng + " (" + mapUrl + ")");
+      },
+      function() {
+        buildSmsAndLog("GPS unavailable (check cell tower)");
+      },
+      { enableHighAccuracy: true, timeout: 4000 }
+    );
+  } else {
+    buildSmsAndLog("Location not supported");
+  }
+}
+
 </script>
 </body>
 </html>
