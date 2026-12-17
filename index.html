@@ -149,7 +149,18 @@
         <input type="text" id="datetime" placeholder="e.g., Friday at 14:30" required />
         <label>Safe Pickup Hub</label>
         <input type="text" id="pickup" placeholder="e.g., North Cape Mall / Engen N8" required />
-        <label id="price-label">Fuel Share per Seat (ZAR — Legal Max R145)</label>
+                <label>Vehicle Category (Sets Max Seats &amp; Fuel Rate)</label>
+        <select id="vehicle-type" onchange="handleVehicleTypeChange()" required>
+          <option value="sedan" selected>Sedan / Hatchback / Bakkie (Max 4 Passenger Seats)</option>
+          <option value="seven_seater">7-Seater SUV / MPV (Max 6 Passenger Seats)</option>
+        </select>
+
+        <label>Available Passenger Seats</label>
+        <select id="seats" onchange="updateLegalCap()" required></select>
+
+        <label id="price-label">Fixed Non-Profit Fuel Share per Seat (Auto-Calculated)</label>
+        <input type="number" id="price" value="130" readonly style="background:#f1f5f9; font-weight:700; color:#0d6e66;" />
+       <label id="price-label">Fuel Share per Seat (ZAR — Legal Max R145)</label>
         <input type="number" id="price" max="145" value="130" required />
         <label>Available Seats</label>
         <input type="number" id="seats" min="1" max="6" value="3" required />
