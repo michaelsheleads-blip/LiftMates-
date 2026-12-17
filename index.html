@@ -471,7 +471,8 @@ async function lookupMyBookings() {
     return;
   }
   box.innerHTML = "";
-  data.forEach(function(b) {
+  activeBookingForSos = data[0];
+ data.forEach(function(b) {
     const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "LiftMates Trip", driver: "Driver", vehicle: "" };
     const statusLabel = b.trip_status === "arrived_safe" ? "✔ Arrived Safely" : (b.trip_status === "on_board" ? "🚗 On Board (In Transit)" : "⏳ Reserved (PIN: " + b.pickup_pin + ")");
     const safeWaMsg = "Hi " + (b.emergency_name || "Family") + ", I have arrived safely at " + b.dropoff + " via LiftMates (" + ride.route + ")!";
