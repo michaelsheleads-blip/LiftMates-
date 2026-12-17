@@ -178,6 +178,30 @@
         <button class="btn-wa" style="flex:1;" onclick="lookupMyBookings()">Find Trip</button>
       </div>
       <div id="my-bookings-list" style="margin-top:1rem;"></div>
+          <div class="sos-box">
+        <strong style="color:#991b1b; font-size:0.95rem;">Emergency SOS (Works Offline)</strong>
+        <p style="font-size:0.8rem; color:#7f1d1d; margin:0.35rem 0 0.75rem;">
+          Press and hold for <strong>3 seconds</strong> to capture GPS coordinates and alert your Emergency Contact &amp; SAPS.
+        </p>
+        <button
+          id="sos-hold-btn"
+          type="button"
+          class="btn-sos"
+          onmousedown="startSosHold()"
+          onmouseup="cancelSosHold()"
+          onmouseleave="cancelSosHold()"
+          ontouchstart="startSosHold()"
+          ontouchend="cancelSosHold()"
+        >
+          HOLD 3 SECONDS FOR SOS
+        </button>
+        <div id="sos-status" style="font-size:0.82rem; font-weight:700; color:#991b1b; margin-top:0.5rem;"></div>
+        <div id="sos-fallback-actions" class="sos-fallback hidden">
+          <a href="tel:10111" class="btn-call-10111">Call SAPS Emergency (10111)</a>
+          <a id="sos-sms-link" href="sms:?body=SOS" class="btn-sms-sos">Send Offline Emergency SMS + GPS</a>
+        </div>
+      </div>
+
     </div>
   </div>
 
