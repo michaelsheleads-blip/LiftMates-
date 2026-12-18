@@ -467,9 +467,7 @@ async function initApp() {
   handleVehicleTypeChange();
   const statusEl = document.getElementById("db-status");
   const siteUrl = window.location.origin + window.location.pathname;
-  const qrSrc =   const qrSrc = "https://" + "qrserver.com" + encodeURIComponent(siteUrl);
-
-
+  const qrSrc = "https://" + "api." + "qrserver.com" + "/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(siteUrl);
   const qrImg = document.getElementById("liftmates-qr");
   const qrBtn = document.getElementById("download-qr-btn");
   if (qrImg) qrImg.src = qrSrc;
@@ -751,7 +749,7 @@ function triggerEmergencySos() {
       function(pos) {
         const lat = pos.coords.latitude.toFixed(5);
         const lng = pos.coords.longitude.toFixed(5);
-        const mapUrl = "https://" + "google.com" + lat + "," + lng;
+        const mapUrl = "https://" + "www." + "google.com" + "/maps?q=" + lat + "," + lng;
         buildSmsAndLog(lat + ", " + lng + " (" + mapUrl + ")");
       },
       function() {
