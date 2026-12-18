@@ -5,10 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LiftMates | Safe Regional Cost-sharing Travel</title>
   <script>
-    var sb = document.createElement("script");
-    sb.src = "https://" + "cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js";
-    sb.onload = function() { initApp(); };
-    document.head.appendChild(sb);
+    function loadSupabaseScript(src, fallbackSrc) {
+      var sb = document.createElement("script");
+      sb.src = src;
+      sb.onload = function() { initApp(); };
+      sb.onerror = function() {
+        if (fallbackSrc) {
+          loadSupabaseScript(fallbackSrc, null);
+        } else {
+          document.getElementById("db-status").textContent = "Error: Could not load cloud library. Please refresh.";
+        }
+      };
+      document.head.appendChild(sb);
+    }
+    loadSupabaseScript(
+      "https://" + "unpkg.com" + "/@supabase/supabase-js@2.120.0/dist/umd/supabase.js",
+      "https://" + "cdn." + "jsdelivr.net" + "/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"
+    );
   </script>
   <style>
     :root {
@@ -340,8 +353,7 @@
 </div>
 
 <script>
-const SUPABASE_URL =const SUPABASE_URL = "https://" + "lfdjlmvbpckgquqlvbzs" + ".supabase.co";
- ;
+const SUPABASE_URL = "https://" + "lfdjlmvbpckgquqlvbzs" + ".supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_jEXK94ueCYxcVFhC6gz1og_wGczm6nH";
 const ADMIN_PASSCODE = "Pacifica2009";
 
@@ -358,14 +370,6 @@ const CORRIDOR_KM = {
   "Kimberley → Mahikeng": 365, "Mahikeng → Kimberley": 365,
   "Kimberley → Johannesburg": 470, "Johannesburg → Kimberley": 470,
   "Kimberley → Kakamas": 490, "Kakamas → Kimberley": 490
-};
-
-// Short-hop benchmark rates (e.g. Kimberley <-> Barkly West ~35km = R30)
-const SHORT_HOP_RATES = {
-  "barkly west": 30,
-  "ritchie": 30,
-  "warrenton": 45,
-  "jacobsdal": 45
 };
 
 const ROUTE_STOPS_HINT = {
@@ -537,7 +541,7 @@ function renderRides() {
 
 async function addRide(e) {
   e.preventDefault();
-  updateLegalCap(); // Re-enforce locked calculation before submit
+  updateLegalCap();
   const routeVal = document.getElementById("route").value;
   const priceVal = Number(document.getElementById("price").value);
   const btn = document.getElementById("submit-ride-btn");
