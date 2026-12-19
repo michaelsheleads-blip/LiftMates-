@@ -408,3 +408,296 @@ const SUPABASE_URL = "https://" + "lfdjlmvbpckgquqlvbzs" + ".supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_jEXK94ueCYxcVFhC6gz1og_wGczm6nH";
 const LIFTMATES_SUPPORT_WA = "27692700206";
 const PROMO_END_TS = new Date("2027-01-31T23:59:59+02:00").getTime();
+function openBooking(rideId) {
+  const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
+  if (!ride || ride.seats <= 0) return;
+  const fees = calculateFeeBreakdown(Number(ride.price));
+  document.getElementById("book-ride-id").value = ride.id;
+  document.getElementById("modal-trip-summary").innerHTML =
+    "<strong>" + ride.route + "</strong> • " + ride.datetime + "<br/>" +
+    "Fuel Split: <strong>R" + fees.fuelRand + "</strong> + Platform Fee: <strong>R" + fees.activeFee + "</strong>" +
+    (isPromoActive() ? " <em>(R0 Promo until 31 Jan 2027!)</em>" : "");
+  document.getElementById("booking-modal").classList.remove("hidden");
+}
+
+function closeModal() { document.getElementById("booking-modal").classList.add("hidden"); }
+function openTerms() { document.getElementById("terms-modal").classList.remove("hidden"); }
+function closeTerms() { document.getElementById("terms-modal").classList.add("hidden"); }
+
+async function confirmBooking(e) {
+  e.preventDefault();
+  const rideId = document.getElementById("book-ride-id").value;
+  const pName = document.getElementById("passenger-name").value.trim();
+  const pPhone = formatSAPhone(document.getElementById("passenger-phone").value);
+  const pDropoff = document.getElementById("passenger-dropoff").value.trim();
+  const eName = document.getElementById("emergency-name").value.trim();
+  const ePhone = formatSAPhone(document.getElementById("emergency-phone").value);
+  const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
+  if (!ride) return;
+
+  const pin = Math.floor(1000 + Math.random() * 9000).toString();
+  const { error: seatErr } = await db.from("rides").update({ seats: Math.max(0, Number(ride.seats) - 1) }).eq("id", ride.id);
+  if (seatErr) { alert("Could not reserve seat: " + seatErr.message); return; }
+
+  const { error: bookErr } = await db.from("bookings").insert([{
+    ride_id: ride.id, passenger_name: pName, passenger_phone: pPhone,
+    dropoff: pDropoff, pickup_pin: pin, emergency_name: eName,
+    emergency_phone: ePhone, trip_status: "reserved"
+  }]);
+  if (bookErr) { alert("Booking error: " + bookErr.message); return; }
+
+  closeModal();
+  await loadRides();
+  alert("Seat Reserved! Your 4-Digit Boarding PIN is: " + pin + "\nOpen the 'My Trip' tab anytime to mark Boarding or Safe Arrival.");
+  const msg = "Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + "). Passenger: " + pName + ", Drop-off: " + pDropoff;
+  window.open("https://" + "wa.me/" + ride.phone + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+async function lookupMyBookings() {
+  const phone = formatSAPhone(document.getElementById("lookup-phone").value);
+  const box = document.getElementById("my-bookings-list");
+  if (!phone) { alert("Please enter your phone number."); return; }
+  box.innerHTML = "Searching...";
+
+  const { data, error } = await db.rpc("get_my_bookings", { p_phone: phone });
+  if (error || !data || data.length === 0) {
+    box.innerHTML = "<p style='color:var(--muted);'>No bookings found for this number.</p>";
+    return;
+  }
+  box.innerHTML = "";
+  activeBookingForSos = data[0];
+  data.forEach(function(b) {
+    const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "LiftMates Trip", driver: "Driver", vehicle: "" };
+    const statusLabel = b.trip_status === "arrived_safe" ? "✔ Arrived Safely" : (b.trip_status === "on_board" ? "🚗 On Board (In Transit)" : "⏳ Reserved (PIN: " + (b.pickup_pin || "N/A") + ")");
+    const safeWaMsg = "Hi " + (b.emergency_name || "Family") + ", I have arrived safely at " + b.dropoff + " via LiftMates (" + ride.route + ")!";
+    const safeWaLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(safeWaMsg);
+    box.innerHTML += "<div class='card'><strong>" + ride.route + "</strong> → " + b.dropoff + "<br/><span style='font-size:0.85rem;color:var(--primary);font-weight:700;'>Status: " + statusLabel + "</span><div class='action-row'>" +
+      (b.trip_status === "reserved" ? "<button class='btn-sm btn-approve' onclick=\"markBoarded('" + b.id + "', '" + phone + "')\">Verify PIN &amp; Board</button>" : "") +
+      (b.trip_status !== "arrived_safe" ? "<button class='btn-sm' style='background:var(--whatsapp);color:white;' onclick=\"markArrivedSafe('" + b.id + "', '" + phone + "', '" + safeWaLink + "')\">I've Arrived Safely</button>" : "") +
+      "</div></div>";
+  });
+}
+
+async function markBoarded(bookingId, phone) {
+  await db.rpc("update_my_booking_status", { p_booking_id: bookingId, p_phone: phone, p_status: "on_board" });
+  alert("Boarding PIN verified! Status set to On Board. Don't forget to tap 'I've Arrived Safely' when you reach your destination.");
+  await lookupMyBookings();
+}
+
+async function markArrivedSafe(bookingId, phone, waUrl) {
+  await db.rpc("update_my_booking_status", { p_booking_id: bookingId, p_phone: phone, p_status: "arrived_safe" });
+  alert("Safe arrival logged! Opening WhatsApp so you can notify your Emergency Contact.");
+  window.open(waUrl, "_blank");
+  await lookupMyBookings();
+}
+
+async function adminSignIn() {
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-password").value;
+  if (!email || !password) { alert("Enter your Admin email and password."); return; }
+
+  const btn = document.getElementById("admin-login-btn");
+  btn.disabled = true;
+  btn.textContent = "Signing in...";
+
+  const { error } = await db.auth.signInWithPassword({ email: email, password: password });
+  btn.disabled = false;
+  btn.textContent = "Sign In to Admin Dashboard";
+
+  if (error) { alert("Login Failed: " + error.message); return; }
+  document.getElementById("admin-lock").classList.add("hidden");
+  document.getElementById("admin-panel").classList.remove("hidden");
+  await loadRides();
+}
+
+async function adminSignOut() {
+  await db.auth.signOut();
+  document.getElementById("admin-panel").classList.add("hidden");
+  document.getElementById("admin-lock").classList.remove("hidden");
+  switchTab("find");
+}
+
+async function loadAdminData() {
+  const { data } = await db.from("bookings").select("*").order("created_at", { ascending: false });
+  allBookings = data || [];
+  renderAdminPending();
+  renderAdminBookings();
+  renderAdminRides();
+}
+
+function renderAdminPending() {
+  const box = document.getElementById("admin-pending-list");
+  if (!box) return;
+  const pending = rides.filter(function(r) { return r.verified !== true; });
+  if (pending.length === 0) {
+    box.innerHTML = "<p style='color:var(--muted); font-size:0.84rem;'>No pending driver applications awaiting review.</p>";
+    return;
+  }
+  box.innerHTML = "";
+  pending.forEach(function(r) {
+    const waDriver = "https://" + "wa.me/" + r.phone + "?text=" + encodeURIComponent("Hi " + r.driver + ", your LiftMates trip (" + r.route + " on " + r.datetime + ") has been reviewed.");
+    box.innerHTML += "<div style='border:1px solid #fde68a; background:#fffbeb; padding:0.75rem; border-radius:8px; margin-bottom:0.55rem;'>" +
+      "<strong>" + r.driver + "</strong> • " + r.vehicle + "<br/>" +
+      "<span style='font-size:0.83rem;'>" + r.route + " (" + r.datetime + ") • Phone: " + displayLocalSAPhone(r.phone) + "</span>" +
+      (r.rejection_reason ? "<br/><span style='font-size:0.8rem; color:#b91c1c;'>Last Note: " + r.rejection_reason + "</span>" : "") +
+      "<div class='action-row'>" +
+      "<button class='btn-sm btn-approve' onclick=\"approveRide('" + r.id + "')\">Approve &amp; Publish</button>" +
+      "<button class='btn-sm btn-warn' onclick=\"rejectRide('" + r.id + "', '" + r.phone + "', '" + r.driver + "')\">Reject w/ Reason</button>" +
+      "<a href='" + waDriver + "' target='_blank' class='btn-sm btn-safety' style='text-decoration:none;'>WhatsApp Driver</a>" +
+      "</div></div>";
+  });
+}
+
+function renderAdminBookings() {
+  const box = document.getElementById("admin-bookings-list");
+  if (!box) return;
+  const active = allBookings.filter(function(b) { return b.trip_status !== "arrived_safe"; });
+  if (active.length === 0) { box.innerHTML = "<p style='color:var(--muted); font-size:0.84rem;'>All booked trips have confirmed safe arrival.</p>"; return; }
+  box.innerHTML = "";
+  active.forEach(function(b) {
+    const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "Trip", driver: "Unknown", vehicle: "" };
+    const escMsg = "URGENT LiftMates Safety Check: Passenger " + b.passenger_name + " (" + displayLocalSAPhone(b.passenger_phone) + ") on " + ride.route + " with " + ride.driver + " (" + ride.vehicle + ") has not yet checked in as arrived at " + b.dropoff + ".";
+    const escLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(escMsg);
+    box.innerHTML += "<div style='border:1px solid #fecaca;background:#fef2f2;padding:0.75rem;border-radius:8px;margin-bottom:0.5rem;'><strong>" + b.passenger_name + "</strong> (" + ride.route + " → " + b.dropoff + ")<br/><span style='font-size:0.82rem;'>Status: <strong>" + b.trip_status + "</strong> | Emergency: " + (b.emergency_name || "N/A") + " (" + displayLocalSAPhone(b.emergency_phone) + ")</span><br/><a href='" + escLink + "' target='_blank' class='btn-sm btn-delete' style='display:inline-block;margin-top:0.4rem;text-decoration:none;'>Alert Emergency Contact on WhatsApp</a></div>";
+  });
+}
+
+function renderAdminRides() {
+  const c = document.getElementById("admin-rides-list");
+  if (!c) return;
+  const approved = rides.filter(function(r) { return r.verified === true; });
+  c.innerHTML = approved.length === 0 ? "<p style='color:var(--muted); font-size:0.84rem;'>No approved rides live yet.</p>" : "";
+  approved.forEach(function(r) {
+    c.innerHTML += "<div style='border-bottom:1px solid #e2e8f0;padding:0.75rem 0;'><strong>" + r.route + "</strong> (" + r.datetime + ")<br/><span style='font-size:0.84rem;'>" + r.driver + " • " + r.vehicle + " • " + displayLocalSAPhone(r.phone) + "</span><br/><button class='btn-sm btn-warn' onclick=\"revokeRide('" + r.id + "')\">Suspend / Unpublish</button> <button class='btn-sm btn-delete' onclick=\"deleteRide('" + r.id + "')\">Delete</button></div>";
+  });
+}
+
+async function approveRide(id) {
+  await db.from("rides").update({ verified: true, rejection_reason: null }).eq("id", id);
+  await loadRides();
+}
+
+async function rejectRide(id, driverPhone, driverName) {
+  const reason = prompt("Enter reason for rejection (e.g., Vehicle disc blurry or selfie missing):");
+  if (!reason) return;
+  await db.from("rides").update({ verified: false, rejection_reason: reason }).eq("id", id);
+  await loadRides();
+  const msg = "Hi " + driverName + ", your LiftMates verification needs a quick update before we can publish your trip: " + reason + ". Please reply here with a clear photo.";
+  window.open("https://" + "wa.me/" + driverPhone + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+async function revokeRide(id) {
+  await db.from("rides").update({ verified: false }).eq("id", id);
+  await loadRides();
+}
+
+async function deleteRide(id) {
+  if (!confirm("Delete this ride permanently?")) return;
+  await db.from("rides").delete().eq("id", id);
+  await loadRides();
+}
+
+function startSosHold() {
+  const btn = document.getElementById("sos-hold-btn");
+  const status = document.getElementById("sos-status");
+  if (!btn) return;
+  btn.classList.add("holding");
+  let secs = 3;
+  status.textContent = "Keep holding... " + secs + "s";
+
+  sosCountdown = setInterval(function() {
+    secs -= 1;
+    if (secs > 0) status.textContent = "Keep holding... " + secs + "s";
+  }, 1000);
+
+  sosTimer = setTimeout(function() {
+    clearInterval(sosCountdown);
+    btn.classList.remove("holding");
+    triggerEmergencySos();
+  }, 3000);
+}
+
+function cancelSosHold() {
+  const btn = document.getElementById("sos-hold-btn");
+  const status = document.getElementById("sos-status");
+  if (sosTimer) clearTimeout(sosTimer);
+  if (sosCountdown) clearInterval(sosCountdown);
+  if (btn) btn.classList.remove("holding");
+  if (status && status.textContent.indexOf("Keep holding") !== -1) {
+    status.textContent = "SOS cancelled (hold full 3 seconds to trigger).";
+  }
+}
+
+function triggerEmergencySos() {
+  const status = document.getElementById("sos-status");
+  const fallbackBox = document.getElementById("sos-fallback-actions");
+  const smsLink = document.getElementById("sos-sms-link");
+
+  status.textContent = "Capturing GPS location...";
+  fallbackBox.classList.remove("hidden");
+
+  const b = activeBookingForSos || {};
+  const ride = b.ride_id ? (rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || {}) : {};
+  const ePhone = b.emergency_phone ? ("+" + b.emergency_phone) : "";
+
+  function buildSmsAndLog(gpsText) {
+    const smsBody =
+      "URGENT SOS from LiftMates! " +
+      (b.passenger_name ? ("Passenger: " + b.passenger_name + ". ") : "") +
+      (ride.route ? ("Route: " + ride.route + ". ") : "") +
+      (ride.driver ? ("Driver: " + ride.driver + " (" + (ride.vehicle || "") + "). ") : "") +
+      "GPS: " + gpsText;
+
+    smsLink.href = "sms:" + ePhone + "?body=" + encodeURIComponent(smsBody);
+    status.textContent = "SOS Ready! Tap below to send SMS (works offline) or call 10111.";
+
+    if (db && b.id && b.passenger_phone) {
+      db.rpc("update_my_booking_status", {
+        p_booking_id: b.id,
+        p_phone: b.passenger_phone,
+        p_status: "SOS_ALERT: " + gpsText
+      });
+    }
+  }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        const lat = pos.coords.latitude.toFixed(5);
+        const lng = pos.coords.longitude.toFixed(5);
+        const mapUrl = "https://" + "www." + "google.com" + "/maps?q=" + lat + "," + lng;
+        buildSmsAndLog(lat + ", " + lng + " (" + mapUrl + ")");
+      },
+      function() {
+        buildSmsAndLog("GPS unavailable (check cell tower)");
+      },
+      { enableHighAccuracy: true, timeout: 4000 }
+    );
+  } else {
+    buildSmsAndLog("Location not supported");
+  }
+}
+
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const installBtn = document.getElementById("install-app-btn");
+  if (installBtn) installBtn.classList.remove("hidden");
+});
+
+async function promptInstallApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  document.getElementById("install-app-btn").classList.add("hidden");
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+</body>
+</html>
