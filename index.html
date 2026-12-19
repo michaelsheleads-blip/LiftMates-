@@ -54,13 +54,6 @@
     @media (max-width: 500px) { .filter-grid, .two-col { grid-template-columns: 1fr; } }
     select, input[type="text"], input[type="number"], input[type="tel"], input[type="password"], input[type="email"], input[type="date"] { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; margin-top: 0.25rem; background: white; }
     label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-top: 0.75rem; }
-    .live-toggle-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 0.75rem; margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-    .btn-live-pill { background: #f59e0b; color: #ffffff; border: none; padding: 0.45rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-    .btn-live-pill.active { background: #b45309; box-shadow: 0 0 0 3px #fde68a; }
-    .live-badge { display: inline-block; background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; font-weight: 800; font-size: 0.74rem; padding: 0.18rem 0.5rem; border-radius: 5px; margin-left: 0.35rem; }
-    .live-filter-bar { display: flex; gap: 0.45rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
-    .chip-btn { padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); background: white; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: var(--text); }
-    .chip-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
     .calc-box { background: var(--primary-light); border: 1px solid #b7e1d1; border-radius: 8px; padding: 0.75rem; margin-top: 0.65rem; font-size: 0.82rem; color: var(--primary-dark); line-height: 1.45; }
     .verify-box { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 0.85rem; margin-top: 0.95rem; font-size: 0.82rem; color: #14532d; line-height: 1.45; }
     .verify-box ul { margin: 0.45rem 0 0.75rem; padding-left: 1.2rem; }
@@ -68,7 +61,6 @@
     .check-row { display: flex; align-items: flex-start; gap: 0.55rem; margin-top: 0.85rem; background: #f8fafc; border: 1px solid var(--border); padding: 0.7rem; border-radius: 8px; font-size: 0.8rem; color: var(--text); line-height: 1.4; }
     .check-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card.live-card { border-left: 4px solid #f59e0b; background: #fffdf7; }
     .route-badge { display: inline-block; background: var(--primary-light); color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 6px; }
     .price-block { float: right; text-align: right; }
     .price { font-weight: 800; font-size: 1.12rem; color: var(--primary); display: block; }
@@ -78,11 +70,10 @@
     .driver-info { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; }
     .verified { color: #0a6847; font-weight: 700; }
     .unverified { color: #d97706; font-weight: 600; }
-    .action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
     .btn-wa { flex: 2; text-align: center; background: var(--whatsapp); color: white; border: none; padding: 0.65rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-block; }
     .btn-wa:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-safety { flex: 1; text-align: center; background: #f1f5f9; color: var(--text); border: 1px solid var(--border); text-decoration: none; padding: 0.65rem 0.4rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
-    .btn-breakdown { width: 100%; margin-top: 0.65rem; background: #fffbeb; color: #92400e; border: 1.5px solid #f59e0b; padding: 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
     .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-sm { padding: 0.45rem 0.7rem; border-radius: 6px; border: none; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
@@ -119,7 +110,7 @@
     </svg>
     <span class="brand-name">LiftMates</span>
   </div>
-  <p>Safe Regional Cost-sharing Travel • Cashless &amp; Verified</p>
+  <p>Safe Regional Cost-sharing Travel</p>
 </header>
 
 <div class="container">
@@ -130,11 +121,11 @@
 
   <div class="promo-banner">
     <strong>Launch Promo: R0 Service Fees Until 31 January 2027!</strong><br/>
-    100% digital/EFT fuel-split • Drivers keep 100% of their fuel contribution &amp; passengers pay zero booking fees.
+    Drivers keep 100% of their fuel contribution &amp; passengers pay zero booking fees while our regional lift community grows.
   </div>
 
   <div class="notice">
-    <strong>Safety First:</strong> Meet only at well-lit Safe Pickup Hubs, confirm the vehicle number plate before boarding, and tap <em>"I've Arrived Safely"</em> under <strong>My Trip</strong> when you arrive.
+    <strong>Safety First:</strong> Confirm the vehicle number plate before boarding, share your trip on WhatsApp, and tap <em>"I've Arrived Safely"</em> under <strong>My Trip</strong> when you arrive.
   </div>
 
   <div class="tabs">
@@ -144,42 +135,32 @@
   </div>
 
   <div id="find-section">
-    <div class="live-filter-bar">
-      <button type="button" id="chip-all" class="chip-btn active" onclick="setFeedFilter('ALL')">All Verified Lifts</button>
-      <button type="button" id="chip-live" class="chip-btn" onclick="setFeedFilter('LIVE')">⚡ Leaving Soon / Live Roadside</button>
-    </div>
     <div class="filter-grid">
       <div>
-        <label for="route-filter">Main Corridor</label>
+        <label for="route-filter">Main Corridor (8 Routes)</label>
         <select id="route-filter" onchange="renderRides()">
           <option value="ALL">All Routes</option>
           <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
           <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
           <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
           <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
-          <option value="Kimberley → Upington">Kimberley → Upington</option>
-          <option value="Upington → Kimberley">Upington → Kimberley</option>
-          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
-          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
           <option value="Kimberley → Prieska">Kimberley → Prieska</option>
           <option value="Prieska → Kimberley">Prieska → Kimberley</option>
           <option value="Kimberley → De Aar">Kimberley → De Aar</option>
           <option value="De Aar → Kimberley">De Aar → Kimberley</option>
           <option value="Kimberley → Hanover">Kimberley → Hanover</option>
           <option value="Hanover → Kimberley">Hanover → Kimberley</option>
-          <option value="Kimberley → Taung / Vryburg">Kimberley → Taung / Vryburg</option>
-          <option value="Vryburg / Taung → Kimberley">Vryburg / Taung → Kimberley</option>
           <option value="Kimberley → Mahikeng">Kimberley → Mahikeng</option>
           <option value="Mahikeng → Kimberley">Mahikeng → Kimberley</option>
-          <option value="Kimberley → Klerksdorp / Potchefstroom">Kimberley → Klerksdorp / Potchefstroom</option>
-          <option value="Potchefstroom / Klerksdorp → Kimberley">Potchefstroom / Klerksdorp → Kimberley</option>
           <option value="Kimberley → Johannesburg">Kimberley → Johannesburg</option>
           <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
+          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
+          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
         </select>
       </div>
       <div>
-        <label for="stop-search">Search Stopover Town or Hub</label>
-        <input type="text" id="stop-search" placeholder="e.g., Barkly West, Taung, Upington, Galeshewe" oninput="renderRides()" />
+        <label for="stop-search">Search Stopover Town</label>
+        <input type="text" id="stop-search" placeholder="e.g., Barkly West, Koffiefontein, Upington" oninput="renderRides()" />
       </div>
     </div>
     <div id="rides-list"></div>
@@ -187,62 +168,44 @@
 
   <div id="post-section" class="hidden">
     <div class="card">
-      <h3 style="margin-top:0;">Offer a Lift &amp; Split Fuel (Cashless)</h3>
+      <h3 style="margin-top:0;">Offer a Lift &amp; Split Fuel</h3>
       <form id="ride-form" onsubmit="addRide(event)">
         <label for="route">Main Corridor</label>
-        <select id="route" onchange="handleRouteChange()" required>
+        <select id="route" onchange="updateLegalCap()" required>
           <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
           <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
           <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
           <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
-          <option value="Kimberley → Upington">Kimberley → Upington</option>
-          <option value="Upington → Kimberley">Upington → Kimberley</option>
-          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
-          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
           <option value="Kimberley → Prieska">Kimberley → Prieska</option>
           <option value="Prieska → Kimberley">Prieska → Kimberley</option>
           <option value="Kimberley → De Aar">Kimberley → De Aar</option>
           <option value="De Aar → Kimberley">De Aar → Kimberley</option>
           <option value="Kimberley → Hanover">Kimberley → Hanover</option>
           <option value="Hanover → Kimberley">Hanover → Kimberley</option>
-          <option value="Kimberley → Taung / Vryburg">Kimberley → Taung / Vryburg</option>
-          <option value="Vryburg / Taung → Kimberley">Vryburg / Taung → Kimberley</option>
           <option value="Kimberley → Mahikeng">Kimberley → Mahikeng</option>
           <option value="Mahikeng → Kimberley">Mahikeng → Kimberley</option>
-          <option value="Kimberley → Klerksdorp / Potchefstroom">Kimberley → Klerksdorp / Potchefstroom</option>
-          <option value="Potchefstroom / Klerksdorp → Kimberley">Potchefstroom / Klerksdorp → Kimberley</option>
           <option value="Kimberley → Johannesburg">Kimberley → Johannesburg</option>
           <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
+          <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
+          <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
         </select>
 
         <label for="stops">Intermediate Stopovers Along the Way</label>
-        <input type="text" id="stops" placeholder="e.g., Petrusburg, Dealesville" />
-
-        <div class="live-toggle-box">
-          <div style="font-size:0.81rem; color:#92400e;">
-            <strong>Roadside / Same-Day Departure?</strong><br/>
-            Pin your lift at the top for immediate travelers.
-          </div>
-          <button type="button" id="live-now-btn" class="btn-live-pill" onclick="toggleLiveDeparture()">
-            ⚡ Leaving Now / Within 2 Hours
-          </button>
-          <input type="hidden" id="is-live-departure" value="false" />
-        </div>
+        <input type="text" id="stops" placeholder="e.g., Barkly West, Danielskuil, Kuruman" />
 
         <div class="two-col">
           <div>
-            <label for="trip-date">Departure Date (Calendar)</label>
+            <label for="trip-date">Departure Date</label>
             <input type="date" id="trip-date" required />
           </div>
           <div>
-            <label for="trip-time">Departure Time (Dropdown)</label>
+            <label for="trip-time">Departure Time</label>
             <select id="trip-time" required></select>
           </div>
         </div>
 
-        <label for="pickup-select">Safe Pickup Hub (Verified Landmarks &amp; Garages)</label>
-        <select id="pickup-select" onchange="handlePickupSelectChange()" required></select>
-        <input type="text" id="pickup-custom" class="hidden" placeholder="Enter another well-lit public garage or mall name" style="margin-top:0.45rem;" />
+        <label for="pickup">Safe Pickup Hub</label>
+        <input type="text" id="pickup" placeholder="e.g., North Cape Mall / Diamond Pavilion / Engen N8" required />
 
         <label for="vehicle-type">Vehicle Category (Sets Max Seats &amp; Fuel Rate)</label>
         <select id="vehicle-type" onchange="handleVehicleTypeChange()" required>
@@ -269,12 +232,12 @@
 
         <div class="verify-box">
           <strong>Step 1: Mandatory Driver Verification (WhatsApp: 069 270 0206)</strong><br/>
-          First-time drivers go live once Admin verifies your 4 items on WhatsApp (repeat verified drivers auto-publish immediately):
+          For passenger safety, trips only go live after LiftMates Admin verifies your documents. Send clear photos of all <strong>4 required items</strong> on WhatsApp:
           <ul>
-            <li><strong>1. South African ID / Passport:</strong> Clear photo of front &amp; back.</li>
+            <li><strong>1. South African ID / Passport:</strong> Clear photo of front &amp; back (or green ID book photo page).</li>
             <li><strong>2. Valid Driver's Licence:</strong> Clear photo of front &amp; back.</li>
             <li><strong>3. Current Vehicle Licence Disc:</strong> Clear photo showing registration &amp; expiry date.</li>
-            <li><strong>4. Recent Clear Selfie:</strong> Face clearly visible to match your ID.</li>
+            <li><strong>4. Recent Clear Selfie:</strong> Face clearly visible (no sunglasses, hats, or filters) to match your ID.</li>
           </ul>
           <button type="button" class="btn-wa" style="width:100%;" onclick="sendDriverVerificationWa()">
             Send 4 Verification Items on WhatsApp (069 270 0206)
@@ -283,33 +246,27 @@
 
         <label class="check-row">
           <input type="checkbox" id="driver-docs-sent-check" onchange="togglePublishButton()" required />
-          <span><strong>Verification Sent Confirmation:</strong> I confirm I have sent all 4 required items (ID, Driver's Licence, Vehicle Disc &amp; Selfie) to LiftMates on WhatsApp (069 270 0206) or am already a verified LiftMates driver.</span>
+          <span><strong>Verification Sent Confirmation:</strong> I confirm I have sent all 4 required items (ID, Driver's Licence, Vehicle Disc &amp; Selfie) to LiftMates on WhatsApp (069 270 0206), and understand my trip will appear once approved by Admin.</span>
         </label>
 
         <label class="check-row">
           <input type="checkbox" id="driver-legal-check" onchange="togglePublishButton()" required />
-          <span><strong>Driver Non-Profit &amp; Cashless Declaration:</strong> I confirm this is my personal journey, the contribution covers shared fuel/tolls only (cashless EFT/digital split, no commercial profit), my car is roadworthy, and my insurer permits non-profit lift sharing.</span>
+          <span><strong>Driver Non-Profit Declaration:</strong> I confirm this is my own personal journey, the contribution covers shared fuel/tolls only (no commercial profit), my licence &amp; vehicle disc are valid, and my insurer permits non-profit lift sharing.</span>
         </label>
 
-        <button type="submit" id="submit-ride-btn" class="btn-submit" disabled>Step 2: Publish / Submit Lift</button>
+        <button type="submit" id="submit-ride-btn" class="btn-submit" disabled>Step 2: Submit Lift for Admin Approval</button>
       </form>
     </div>
   </div>
-
   <div id="safety-section" class="hidden">
     <div class="card">
       <h3 style="margin-top:0;">Boarding PIN &amp; Safe Arrival Check-In</h3>
-      <p style="font-size:0.85rem; color:var(--muted);">Enter your phone number to view your booking, verify boarding with your 4-digit PIN, report a mechanical breakdown, or confirm safe arrival.</p>
+      <p style="font-size:0.85rem; color:var(--muted);">Enter your phone number to view your booking, verify boarding with your 4-digit PIN, or confirm you arrived safely.</p>
       <div class="action-row">
         <input type="tel" id="lookup-phone" placeholder="Your Phone (e.g. 082 123 4567)" />
         <button class="btn-wa" style="flex:1;" onclick="lookupMyBookings()">Find Trip</button>
       </div>
       <div id="my-bookings-list" style="margin-top:1rem;"></div>
-
-      <button type="button" class="btn-breakdown" onclick="reportRoadsideBreakdown()">
-        🔧 Report Mechanical Breakdown / Delay (Captures GPS &amp; Notifies Admin)
-      </button>
-      <div id="breakdown-status" style="font-size:0.8rem; color:#92400e; margin-top:0.45rem; font-weight:600;"></div>
 
       <div class="sos-box">
         <strong style="color:#991b1b; font-size:0.95rem;">Emergency SOS (Works Offline)</strong>
@@ -340,7 +297,7 @@
   <div id="admin-section" class="hidden">
     <div id="admin-lock" class="card">
       <h3 style="margin-top:0;">LiftMates Admin Sign-In</h3>
-      <p style="font-size:0.86rem; color:var(--muted);">Sign in with your authorized Supabase Admin email and password to review driver documents, approve pending rides, and monitor active trips or breakdowns.</p>
+      <p style="font-size:0.86rem; color:var(--muted);">Sign in with your authorized Supabase Admin email and password to review driver documents, approve pending rides, and monitor active trips.</p>
       <label for="admin-email">Admin Email</label>
       <input type="email" id="admin-email" placeholder="admin@liftmates.co.za" />
       <label for="admin-password">Admin Password</label>
@@ -358,7 +315,7 @@
         <h4 style="margin:0.75rem 0 0.4rem; color:#d97706;">1. Pending Driver Approvals (Hidden From Public Until Approved)</h4>
         <div id="admin-pending-list" style="margin-bottom:1.1rem;"></div>
 
-        <h4 style="margin:0.75rem 0 0.4rem; color:var(--danger); border-top:1px solid var(--border); padding-top:0.85rem;">2. Active Trips, Breakdowns &amp; Arrival Escalations</h4>
+        <h4 style="margin:0.75rem 0 0.4rem; color:var(--danger); border-top:1px solid var(--border); padding-top:0.85rem;">2. Active Trips &amp; Arrival Escalations</h4>
         <div id="admin-bookings-list" style="margin-bottom:1.1rem;"></div>
 
         <h4 style="margin:0.75rem 0 0.4rem; color:var(--primary-dark); border-top:1px solid var(--border); padding-top:0.85rem;">3. Approved &amp; Live Public Rides</h4>
@@ -373,10 +330,20 @@
       Offer a Seat • Find a Lift — <strong>R0 Service Fees Until 31 January 2027!</strong>
     </p>
     <div style="display:inline-block; padding:12px; background:#ffffff; border-radius:14px; box-shadow:0 6px 18px rgba(15,23,42,0.12); border:1px solid var(--border);">
-      <img id="liftmates-qr" alt="Scan LiftMates QR Code" style="width:190px; height:190px; display:block;" />
+      <img
+        id="liftmates-qr"
+        alt="Scan LiftMates QR Code"
+        style="width:190px; height:190px; display:block;"
+      />
     </div>
     <div style="margin-top:0.85rem;">
-      <a id="download-qr-btn" download="LiftMates-QR.png" target="_blank" class="btn-sm btn-approve" style="display:inline-block; text-decoration:none; background:var(--primary);">
+      <a
+        id="download-qr-btn"
+        download="LiftMates-QR.png"
+        target="_blank"
+        class="btn-sm btn-approve"
+        style="display:inline-block; text-decoration:none; background:var(--primary);"
+      >
         Save Bold QR for Posters &amp; WhatsApp
       </a>
     </div>
@@ -385,13 +352,14 @@
   <footer>
     <strong>Need Help or Driver Verification?</strong><br/>
     <a id="footer-wa-link" target="_blank">Chat with LiftMates Support on WhatsApp (069 270 0206)</a><br/><br/>
-    LiftMates is a non-profit cashless cost-sharing matching platform, not a commercial transport operator.<br/>
-    <a onclick="openTerms()">Terms of Service, Breakdown Policy, Insurance (RAF) &amp; POPIA</a>
+    LiftMates is a non-profit cost-sharing matching platform, not a commercial transport operator.<br/>
+    <a onclick="openTerms()">Terms of Service, Insurance (RAF), Cancellation &amp; POPIA Policy</a>
   </footer>
 </div>
+
 <div id="booking-modal" class="modal-backdrop hidden">
   <div class="modal">
-    <h3 style="margin-top:0;">Reserve Your Seat (Cashless Fuel Split)</h3>
+    <h3 style="margin-top:0;">Reserve Your Seat</h3>
     <p id="modal-trip-summary" style="font-size:0.88rem; color:var(--muted);"></p>
     <form onsubmit="confirmBooking(event)">
       <input type="hidden" id="book-ride-id" />
@@ -400,7 +368,7 @@
       <label for="passenger-phone">Your Phone Number (start with 0)</label>
       <input type="tel" id="passenger-phone" placeholder="e.g., 082 123 4567" required />
       <label for="passenger-dropoff">Where are you getting off?</label>
-      <input type="text" id="passenger-dropoff" placeholder="e.g., Barkly West / Taung / Upington" required />
+      <input type="text" id="passenger-dropoff" placeholder="e.g., Barkly West / Koffiefontein / Upington" required />
       <label for="emergency-name">Emergency Contact Name (For Safe Arrival Check-In)</label>
       <input type="text" id="emergency-name" placeholder="e.g., Mom / Spouse Name" required />
       <label for="emergency-phone">Emergency Contact WhatsApp/Phone (start with 0)</label>
@@ -408,7 +376,7 @@
 
       <label class="check-row">
         <input type="checkbox" id="passenger-legal-check" required />
-        <span>I agree to the <a onclick="openTerms()" style="color:var(--primary);text-decoration:underline;">LiftMates Terms</a>: this is a strictly cashless non-profit fuel split (subject to RAF), &gt;12h cancel = 100% fuel refund / &lt;12h = 50% driver split, breakdown refunds require verified GPS &amp; photo proof, and I consent under POPIA to emergency check-ins.</span>
+        <span>I agree to the <a onclick="openTerms()" style="color:var(--primary);text-decoration:underline;">LiftMates Terms</a>: this is a non-profit fuel split (subject to RAF), &gt;12h cancel = 100% fuel refund / &lt;12h = 50% driver split, and I consent under POPIA to emergency contact check-in alerts.</span>
       </label>
 
       <div class="action-row">
@@ -421,16 +389,15 @@
 
 <div id="terms-modal" class="modal-backdrop hidden">
   <div class="modal">
-    <h3 style="margin-top:0;">Terms, Breakdown Policy, Insurance &amp; POPIA</h3>
+    <h3 style="margin-top:0;">Terms, Insurance &amp; POPIA Policy</h3>
     <div style="font-size:0.82rem; line-height:1.5; color:var(--text);">
       <p><strong>1. Marketplace Role:</strong> LiftMates operates solely as an online matching platform and is not a public transport operator, e-hailing service, or common carrier.</p>
       <p><strong>2. Non-Profit Cost Sharing (NLTA):</strong> Contributions are strictly fixed to a pro-rata share of direct fuel and toll expenses on journeys the driver is already making.</p>
-      <p><strong>3. Strictly Cashless &amp; No Commercial Conduct:</strong> All fuel contributions are settled digitally/via EFT (no physical cash onboard). Commercial shuttles, meter taxis, and profit-making runs are strictly prohibited.</p>
+      <p><strong>3. No Commercial Conduct:</strong> Commercial shuttles, meter taxis, and profit-making runs are strictly prohibited.</p>
       <p><strong>4. Insurance &amp; RAF:</strong> Drivers warrant their insurer covers non-profit lift sharing. Bodily injury claims are governed by South Africa's Road Accident Fund (RAF); LiftMates provides no separate insurance.</p>
       <p><strong>5. Escrow &amp; Fee Separation:</strong> Fuel splits go 100% to the driver upon boarding PIN verification; platform fees (waived at R0 until 31 January 2027, thereafter a 12% sliding scale between R5 and R35) cover software and safety checks only.</p>
       <p><strong>6. Cancellations (CPA):</strong> &gt;12 hours before departure = 100% fuel refund; &lt;12 hours = 50% driver compensation; driver cancellation = 100% full refund.</p>
-      <p><strong>7. Roadside Breakdowns &amp; Anti-Fraud Policy:</strong> Drivers must maintain roadworthy vehicles. If an authentic mechanical breakdown halts a trip, passengers receive a pro-rata refund of the untraveled fuel split only (platform fees are non-refundable once boarded). To prevent false claims or collusion, breakdown claims require live GPS coordinates showing an incomplete route, photographic proof of the stationary vehicle/plate, and Admin verification. A vehicle with a reported breakdown is suspended from posting new trips until repair proof is submitted; fraudulent or collusive claims result in permanent bans.</p>
-      <p><strong>8. POPIA Privacy:</strong> Personal and emergency contact details (including driver ID, licence, vehicle disc, and selfie) are used strictly for trip safety and verification under POPIA, with raw ID images purged after verification.</p>
+      <p><strong>7. POPIA Privacy:</strong> Personal and emergency contact details (including driver ID, licence, vehicle disc, and selfie) are used strictly for trip safety and verification under POPIA, with raw ID images purged after verification.</p>
     </div>
     <button class="btn-submit" onclick="closeTerms()">Close Policy</button>
   </div>
@@ -441,801 +408,3 @@ const SUPABASE_URL = "https://" + "lfdjlmvbpckgquqlvbzs" + ".supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_jEXK94ueCYxcVFhC6gz1og_wGczm6nH";
 const LIFTMATES_SUPPORT_WA = "27692700206";
 const PROMO_END_TS = new Date("2027-01-31T23:59:59+02:00").getTime();
-
-const CORRIDOR_KM = {
-  "Kimberley → Bloemfontein": 175, "Bloemfontein → Kimberley": 175,
-  "Kimberley → Kuruman": 240, "Kuruman → Kimberley": 240,
-  "Kimberley → Upington": 405, "Upington → Kimberley": 405,
-  "Kimberley → Kakamas": 490, "Kakamas → Kimberley": 490,
-  "Kimberley → Prieska": 245, "Prieska → Kimberley": 245,
-  "Kimberley → De Aar": 300, "De Aar → Kimberley": 300,
-  "Kimberley → Hanover": 345, "Hanover → Kimberley": 345,
-  "Kimberley → Taung / Vryburg": 205, "Vryburg / Taung → Kimberley": 205,
-  "Kimberley → Mahikeng": 365, "Mahikeng → Kimberley": 365,
-  "Kimberley → Klerksdorp / Potchefstroom": 355, "Potchefstroom / Klerksdorp → Kimberley": 355,
-  "Kimberley → Johannesburg": 470, "Johannesburg → Kimberley": 470
-};
-
-const ROUTE_STOPS_HINT = {
-  "Kimberley → Bloemfontein": "Petrusburg, Dealesville",
-  "Bloemfontein → Kimberley": "Dealesville, Petrusburg",
-  "Kimberley → Kuruman": "Barkly West, Danielskuil, Kathu",
-  "Kuruman → Kimberley": "Kathu, Danielskuil, Barkly West",
-  "Kimberley → Upington": "Campbell, Griekwastad, Groblershoop",
-  "Upington → Kimberley": "Groblershoop, Griekwastad, Campbell",
-  "Kimberley → Kakamas": "Campbell, Griekwastad, Groblershoop, Upington, Keimoes",
-  "Kakamas → Kimberley": "Keimoes, Upington, Groblershoop, Griekwastad, Campbell",
-  "Kimberley → Prieska": "Douglas, Griekwastad",
-  "Prieska → Kimberley": "Griekwastad, Douglas",
-  "Kimberley → De Aar": "Ritchie, Modderrivier, Hopetown, Britstown",
-  "De Aar → Kimberley": "Britstown, Hopetown, Modderrivier, Ritchie",
-  "Kimberley → Hanover": "Jacobsdal, Koffiefontein, Luckhoff, Petrusville, Philipstown",
-  "Hanover → Kimberley": "Philipstown, Petrusville, Luckhoff, Koffiefontein, Jacobsdal",
-  "Kimberley → Taung / Vryburg": "Warrenton, Jan Kempdorp, Hartswater, Taung",
-  "Vryburg / Taung → Kimberley": "Taung, Hartswater, Jan Kempdorp, Warrenton",
-  "Kimberley → Mahikeng": "Warrenton, Taung, Vryburg, Delareyville",
-  "Mahikeng → Kimberley": "Delareyville, Vryburg, Taung, Warrenton",
-  "Kimberley → Klerksdorp / Potchefstroom": "Warrenton, Christiana, Bloemhof, Wolmaransstad",
-  "Potchefstroom / Klerksdorp → Kimberley": "Wolmaransstad, Bloemhof, Christiana, Warrenton",
-  "Kimberley → Johannesburg": "Warrenton, Christiana, Bloemhof, Wolmaransstad, Klerksdorp, Potchefstroom",
-  "Johannesburg → Kimberley": "Potchefstroom, Klerksdorp, Wolmaransstad, Bloemhof, Christiana, Warrenton"
-};
-
-const SAFE_HUBS_BY_ORIGIN = {
-  "Kimberley": [
-    "North Cape Mall (Main Entrance)",
-    "Diamond Pavilion Mall",
-    "Astron Energy Beaconsfield (Cape Town Rd)",
-    "Sasol Garage Homestead (24h)",
-    "Chicken Licken Homestead (Day/Evening)",
-    "Pick n Pay Galeshewe (Inside Parking Lot)",
-    "TotalEnergies Garage (Former Transvaal Rd / Phakamile Mabija St)",
-    "KwikSpar Riviera",
-    "Engen Oliver Road Convenience (24h)",
-    "Engen Awie Botha Convenience Centre (Schmidtsdrift Rd, 24h)",
-    "Shell Greenstreet Motors (24h)"
-  ],
-  "Bloemfontein": [
-    "Lemo Mall (Dr Belcher Rd, Heidedal/Mangaung)",
-    "Twin City Mall (Heidedal)",
-    "Engen Heidedal / Engen Rocklands",
-    "Engen Mangaung 1 Stop (N8, 24h)",
-    "Loch Logan Waterfront",
-    "Engen Fleurdal Mall",
-    "Shell UC Pitstop (Cnr Eufees & Western Rd, 24h)",
-    "Central CBD / Near Hoffman Square (Adjacent Fuel Station)"
-  ],
-  "Kuruman": [
-    "Engen CBK Trek In Convenience Centre (Main St, 24h)",
-    "Kuruman Mall (Livingstone St)",
-    "Mokala Mall",
-    "Astron Energy Leach (N14 Main Rd)",
-    "TotalEnergies Kuruman Garage (Voortrekker St)",
-    "Mothibistad Shopping Complex"
-  ],
-  "Upington": [
-    "Kalahari Mall (Dr Nelson Mandela Dr)",
-    "Engen Upington Convenience Centre (24h)",
-    "TotalEnergies Prestige (Cnr Park & Le Roux St)",
-    "Engen GWK Truckstop (N10 / Olyvenhouts Drift)",
-    "Paballelo / Dakota Way Main Road Fuel Stop (Daytime)"
-  ],
-  "Kakamas": [
-    "Kakamas Main Road Fuel Station (Voortrekker Rd / N14)",
-    "Kalahari Gateway / Spar Centre Kakamas"
-  ],
-  "Prieska": [
-    "Prieska Main Road Fuel Station (Stewart St)",
-    "Shoprite / Pick n Pay Centre Prieska"
-  ],
-  "De Aar": [
-    "De Aar Town Center (Checkers / Main Rd)",
-    "N10 / Friedlander Street Fuel Station"
-  ],
-  "Hanover": [
-    "N1 / N10 Junction Fuel Station (Hanover 1-Stop)"
-  ],
-  "Vryburg / Taung": [
-    "Taung: Engen Nosang Motors (Main St, 24h)",
-    "Taung: Taung Mall / Shopping Centre (Parking Lot)",
-    "Taung: Caltex Rea Aga Service Station",
-    "Vryburg: Shell Oase Motors (Market St, 24h)",
-    "Vryburg: Engen Vryburg Convenience Centre (Market St)",
-    "Vryburg: Huhudi Main Entrance Fuel Station (N18)"
-  ],
-  "Mahikeng": [
-    "Engen Crail Convenience Centre (Nelson Mandela Dr, 24h)",
-    "Sasol Mafikeng (Robinson St & Molopo Rd)",
-    "Shell Mega City Service Station",
-    "Mega City Mall / Mahikeng Mall",
-    "Montshioa / Unit 9 Shopping Centre (Mmabatho)"
-  ],
-  "Potchefstroom / Klerksdorp": [
-    "Potchefstroom: MooiRivier Mall",
-    "Potchefstroom: Shell Potch Garage N12 (24h)",
-    "Potchefstroom: TotalEnergies Madiba Motors / Sarafina Centre (Ikageng)",
-    "Klerksdorp: Matlosana Mall (N12)",
-    "Klerksdorp: Engen Impala Convenience Centre (Wilkoppies, 24h)",
-    "Klerksdorp: Engen Uncle George / Tower Mall (Jouberton)"
-  ],
-  "Johannesburg": [
-    "Shell Park Central Filling Station (Cnr Plein & Twist St, 24h)",
-    "Engen N12 Convenience Centre (24h)",
-    "Southgate Mall (N12 / R82)",
-    "Mall of the South"
-  ]
-};
-
-let db = null, rides = [], allBookings = [], feedFilter = "ALL";
-let sosTimer = null, sosCountdown = null, activeBookingForSos = null;
-let deferredInstallPrompt = null, logoTapCount = 0, logoTapTimer = null;
-
-function isPromoActive() { return Date.now() <= PROMO_END_TS; }
-
-function calculateFeeBreakdown(fuelRand) {
-  const standardFee = Math.min(Math.max(Math.round(fuelRand * 0.12), 5), 35);
-  const activeFee = isPromoActive() ? 0 : standardFee;
-  return { fuelRand: fuelRand, standardFee: standardFee, activeFee: activeFee, totalPassengerPays: fuelRand + activeFee };
-}
-
-function formatSAPhone(raw) {
-  let p = String(raw || "").replace(/\D/g, "");
-  if (p.startsWith("0")) p = "27" + p.slice(1);
-  return p;
-}
-
-function displayLocalSAPhone(raw) {
-  let p = String(raw || "").replace(/\D/g, "");
-  if (p.startsWith("27") && p.length === 11) p = "0" + p.slice(2);
-  if (p.length === 10) return p.slice(0, 3) + " " + p.slice(3, 6) + " " + p.slice(6);
-  return p || "N/A";
-}
-
-function setupDateAndTimeControls() {
-  const dateInput = document.getElementById("trip-date");
-  const timeSelect = document.getElementById("trip-time");
-  if (dateInput) {
-    const today = new Date();
-    const minStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    dateInput.min = minStr;
-    if (!dateInput.value) dateInput.value = minStr;
-  }
-  if (timeSelect && timeSelect.options.length === 0) {
-    for (let h = 5; h <= 21; h++) {
-      for (let m = 0; m < 60; m += 15) {
-        if (h === 21 && m > 0) continue;
-        const val = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
-        const opt = document.createElement("option");
-        opt.value = val;
-        opt.textContent = val;
-        if (val === "07:00") opt.selected = true;
-        timeSelect.appendChild(opt);
-      }
-    }
-  }
-}
-
-function populatePickupHubs() {
-  const route = document.getElementById("route").value;
-  const origin = route.split("→")[0].trim();
-  const select = document.getElementById("pickup-select");
-  const customInput = document.getElementById("pickup-custom");
-  const hubs = SAFE_HUBS_BY_ORIGIN[origin] || ["Main Road 24h Fuel Station / Shopping Centre"];
-
-  select.innerHTML = "";
-  hubs.forEach(function(hub) {
-    const opt = document.createElement("option");
-    opt.value = hub;
-    opt.textContent = hub;
-    select.appendChild(opt);
-  });
-  const otherOpt = document.createElement("option");
-  otherOpt.value = "__CUSTOM__";
-  otherOpt.textContent = "+ Other Well-Lit Public Landmark / Garage...";
-  select.appendChild(otherOpt);
-  customInput.classList.add("hidden");
-  customInput.required = false;
-}
-
-function handlePickupSelectChange() {
-  const val = document.getElementById("pickup-select").value;
-  const customInput = document.getElementById("pickup-custom");
-  if (val === "__CUSTOM__") {
-    customInput.classList.remove("hidden");
-    customInput.required = true;
-    customInput.focus();
-  } else {
-    customInput.classList.add("hidden");
-    customInput.required = false;
-  }
-}
-
-function toggleLiveDeparture() {
-  const hiddenInput = document.getElementById("is-live-departure");
-  const btn = document.getElementById("live-now-btn");
-  const isNow = hiddenInput.value === "true";
-  if (!isNow) {
-    hiddenInput.value = "true";
-    btn.classList.add("active");
-    btn.textContent = "✔ Live Roadside Active (Leaving Soon)";
-    const today = new Date();
-    document.getElementById("trip-date").value = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    const nextHour = Math.min(21, Math.max(5, today.getHours() + 1));
-    document.getElementById("trip-time").value = String(nextHour).padStart(2, "0") + ":00";
-  } else {
-    hiddenInput.value = "false";
-    btn.classList.remove("active");
-    btn.textContent = "⚡ Leaving Now / Within 2 Hours";
-  }
-}
-
-function formatReadableDeparture(dateStr, timeStr, isLive) {
-  let base = timeStr || "07:00";
-  if (dateStr) {
-    const parts = dateStr.split("-");
-    const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    base = d.toLocaleDateString("en-ZA", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + " at " + (timeStr || "07:00");
-  }
-  return isLive ? ("⚡ LEAVING SOON (" + base + ")") : base;
-}
-
-function togglePublishButton() {
-  const docsChecked = document.getElementById("driver-docs-sent-check").checked;
-  const legalChecked = document.getElementById("driver-legal-check").checked;
-  document.getElementById("submit-ride-btn").disabled = !(docsChecked && legalChecked);
-}
-
-function sendDriverVerificationWa() {
-  const dName = document.getElementById("driver").value.trim() || "[My Full Name]";
-  const dVehicle = document.getElementById("vehicle").value.trim() || "[Car Model & Registration]";
-  const dRoute = document.getElementById("route").value;
-  const dPhone = document.getElementById("phone").value.trim() || "[My Number]";
-  const msg = "Hi LiftMates Admin, I am submitting my 4 driver verification items:\n• Name: " + dName + "\n• Mobile: " + dPhone + "\n• Vehicle: " + dVehicle + "\n• Route: " + dRoute + "\n\nAttaching now:\n1. South African ID (front & back)\n2. Valid Driver's Licence (front & back)\n3. Current Vehicle Licence Disc\n4. Recent Clear Selfie";
-  window.open("https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
-function handleLogoTap() {
-  logoTapCount += 1;
-  clearTimeout(logoTapTimer);
-  if (logoTapCount >= 5) { logoTapCount = 0; switchTab("admin"); }
-  else { logoTapTimer = setTimeout(function() { logoTapCount = 0; }, 2000); }
-}
-
-function handleRouteChange() {
-  populatePickupHubs();
-  updateLegalCap();
-}
-
-function handleVehicleTypeChange() {
-  const vType = document.getElementById("vehicle-type").value;
-  const seatsSelect = document.getElementById("seats");
-  const maxSeats = vType === "seven_seater" ? 6 : 4;
-  const prevVal = Number(seatsSelect.value) || 3;
-  seatsSelect.innerHTML = "";
-  for (let i = 1; i <= maxSeats; i++) {
-    const opt = document.createElement("option");
-    opt.value = i;
-    opt.textContent = i + (i === 1 ? " Passenger Seat" : " Passenger Seats");
-    if (i === Math.min(prevVal, maxSeats)) opt.selected = true;
-    seatsSelect.appendChild(opt);
-  }
-  updateLegalCap();
-}
-
-function updateLegalCap() {
-  const r = document.getElementById("route").value;
-  const vType = document.getElementById("vehicle-type").value;
-  const seatsOffered = Number(document.getElementById("seats").value) || 3;
-  const km = CORRIDOR_KM[r] || 200;
-  const litresPer100Km = vType === "seven_seater" ? 10.2 : 8.0;
-  const petrolPerLitre = 22.50;
-  const totalTripFuel = (km / 100) * litresPer100Km * petrolPerLitre;
-  const fixedSeatPrice = Math.max(30, Math.round((totalTripFuel / (seatsOffered + 1)) * 0.90));
-
-  document.getElementById("price").value = fixedSeatPrice;
-  document.getElementById("price-label").textContent = "Fixed Non-Profit Fuel Share per Seat (Locked — " + km + " km Corridor)";
-
-  const fees = calculateFeeBreakdown(fixedSeatPrice);
-  const breakdownBox = document.getElementById("fee-breakdown-box");
-  if (breakdownBox) {
-    breakdownBox.innerHTML =
-      "<strong>Transparent Cost Breakdown (Cashless EFT/Digital):</strong><br/>" +
-      "• Driver receives: <strong>R" + fees.fuelRand + ".00</strong> per seat (100% fuel split)<br/>" +
-      "• LiftMates platform fee: <strong>R" + fees.activeFee + ".00</strong> " +
-      (isPromoActive() ? "(Waived until 31 Jan 2027 • Standard sliding scale: R" + fees.standardFee + ")" : "(12% sliding scale, R5–R35)") + "<br/>" +
-      "• Short stopovers prorate automatically.";
-  }
-  if (ROUTE_STOPS_HINT[r]) document.getElementById("stops").placeholder = "e.g., " + ROUTE_STOPS_HINT[r];
-}
-
-async function initApp() {
-  setupDateAndTimeControls();
-  populatePickupHubs();
-  handleVehicleTypeChange();
-  togglePublishButton();
-
-  const statusEl = document.getElementById("db-status");
-  const siteUrl = window.location.origin + window.location.pathname;
-  const qrSrc = "https://" + "api." + "qrserver.com" + "/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(siteUrl);
-  const qrImg = document.getElementById("liftmates-qr");
-  const qrBtn = document.getElementById("download-qr-btn");
-  if (qrImg) qrImg.src = qrSrc;
-  if (qrBtn) qrBtn.href = qrSrc;
-
-  const footerWa = document.getElementById("footer-wa-link");
-  if (footerWa) footerWa.href = "https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent("Hi LiftMates Support, I need assistance with:");
-
-  try {
-    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    if (window.location.search.indexOf("admin=1") !== -1) switchTab("admin");
-    const { data: sessionData } = await db.auth.getSession();
-    if (sessionData && sessionData.session) {
-      document.getElementById("admin-lock").classList.add("hidden");
-      document.getElementById("admin-panel").classList.remove("hidden");
-    }
-    await loadRides();
-  } catch (err) {
-    statusEl.textContent = "Error: " + err.message;
-  }
-}
-
-async function loadRides() {
-  const statusEl = document.getElementById("db-status");
-  const { data, error } = await db.from("rides").select("*").order("created_at", { ascending: false });
-  if (error) { statusEl.textContent = "DB Error: " + error.message; return; }
-  statusEl.textContent = "Mode: Live Cloud Database Connected";
-  statusEl.style.background = "#dcfce7";
-  statusEl.style.color = "#166534";
-  rides = data || [];
-  renderRides();
-  if (!document.getElementById("admin-panel").classList.contains("hidden")) await loadAdminData();
-}
-
-function switchTab(tab) {
-  ["find", "post", "safety"].forEach(function(t) {
-    document.getElementById("tab-" + t).classList.remove("active");
-    document.getElementById(t + "-section").classList.add("hidden");
-  });
-  document.getElementById("admin-section").classList.add("hidden");
-  if (tab === "admin") document.getElementById("admin-section").classList.remove("hidden");
-  else {
-    document.getElementById("tab-" + tab).classList.add("active");
-    document.getElementById(tab + "-section").classList.remove("hidden");
-  }
-}
-
-function setFeedFilter(mode) {
-  feedFilter = mode;
-  document.getElementById("chip-all").classList.toggle("active", mode === "ALL");
-  document.getElementById("chip-live").classList.toggle("active", mode === "LIVE");
-  renderRides();
-}
-
-function isLiveRide(ride) {
-  return String(ride.datetime || "").indexOf("LEAVING SOON") !== -1;
-}
-
-function renderRides() {
-  const rf = document.getElementById("route-filter").value;
-  const sq = document.getElementById("stop-search").value.trim().toLowerCase();
-  const list = document.getElementById("rides-list");
-  list.innerHTML = "";
-  const approvedRides = rides.filter(function(r) { return r.verified === true; });
-  const filtered = approvedRides.filter(function(r) {
-    if (feedFilter === "LIVE" && !isLiveRide(r)) return false;
-    const matchRoute = (rf === "ALL" || r.route === rf);
-    const matchSearch = !sq || r.route.toLowerCase().indexOf(sq) !== -1 || (r.stops && r.stops.toLowerCase().indexOf(sq) !== -1) || (r.pickup && r.pickup.toLowerCase().indexOf(sq) !== -1);
-    return matchRoute && matchSearch;
-  });
-
-  filtered.sort(function(a, b) {
-    const aLive = isLiveRide(a) ? 1 : 0;
-    const bLive = isLiveRide(b) ? 1 : 0;
-    return bLive - aLive;
-  });
-
-  if (filtered.length === 0) {
-    list.innerHTML = "<p style='text-align:center;color:#64748b;padding:1rem;'>No verified lifts listed matching this filter yet. Tap Offer Lift to post a trip!</p>";
-    return;
-  }
-
-  filtered.forEach(function(ride) {
-    const live = isLiveRide(ride);
-    const liveTag = live ? "<span class='live-badge'>⚡ LEAVING SOON</span>" : "";
-    const badge = "<span class='verified'>✔ ID &amp; Licence Verified</span>";
-    const stopsHtml = ride.stops ? "<div class='stops-tag'><strong>Via:</strong> " + ride.stops + "</div>" : "";
-    const fees = calculateFeeBreakdown(Number(ride.price));
-    const feeLabel = isPromoActive() ? "R0 Launch Fee • Cashless EFT" : "+ R" + fees.activeFee + " service fee • Cashless";
-    const msg = "LiftMates Trip Share:\nRoute: " + ride.route + "\nWhen: " + ride.datetime + "\nPickup Hub: " + ride.pickup + "\nDriver: " + ride.driver + "\nVehicle: " + ride.vehicle;
-    const safetyLink = "https://" + "wa.me/?text=" + encodeURIComponent(msg);
-    const isFull = Number(ride.seats) <= 0;
-    list.innerHTML += "<div class='card" + (live ? " live-card" : "") + "'>" +
-      "<span class='route-badge'>" + ride.route + "</span>" + liveTag +
-      "<div class='price-block'><span class='price'>R" + fees.fuelRand + " / seat</span><span class='fee-tag'>" + feeLabel + "</span></div>" +
-      "<br/>" + stopsHtml +
-      "<div class='details'><strong>When:</strong> " + ride.datetime + "<br/><strong>Safe Hub:</strong> " + ride.pickup + "<br/><strong>Seats left:</strong> " + (isFull ? "FULL" : ride.seats) + "</div>" +
-      "<div class='driver-info'><span><strong>" + ride.driver + "</strong> • " + ride.vehicle + "</span> " + badge + "</div>" +
-      "<div class='action-row'><button class='btn-wa' " + (isFull ? "disabled" : "") + " onclick=\"openBooking('" + ride.id + "')\">" + (isFull ? "Ride Full" : "Book Seat &amp; WhatsApp") + "</button> <a href='" + safetyLink + "' target='_blank' class='btn-safety'>Share Trip</a></div>" +
-      "</div>";
-  });
-}
-
-async function addRide(e) {
-  e.preventDefault();
-  updateLegalCap();
-  const routeVal = document.getElementById("route").value;
-  const priceVal = Number(document.getElementById("price").value);
-  const dateVal = document.getElementById("trip-date").value;
-  const timeVal = document.getElementById("trip-time").value;
-  const isLive = document.getElementById("is-live-departure").value === "true";
-  const formattedWhen = formatReadableDeparture(dateVal, timeVal, isLive);
-
-  const hubChoice = document.getElementById("pickup-select").value;
-  const pickupVal = hubChoice === "__CUSTOM__" ? document.getElementById("pickup-custom").value.trim() : hubChoice;
-  const driverPhone = formatSAPhone(document.getElementById("phone").value);
-
-  const hasPreviousApprovedTrip = rides.some(function(r) {
-    return r.verified === true && formatSAPhone(r.phone) === driverPhone;
-  });
-
-  const btn = document.getElementById("submit-ride-btn");
-  btn.disabled = true;
-
-  const { error } = await db.from("rides").insert([{
-    route: routeVal,
-    stops: document.getElementById("stops").value.trim(),
-    datetime: formattedWhen,
-    pickup: pickupVal,
-    price: priceVal,
-    seats: Number(document.getElementById("seats").value),
-    driver: document.getElementById("driver").value.trim(),
-    vehicle: document.getElementById("vehicle").value.trim(),
-    verified: hasPreviousApprovedTrip,
-    phone: driverPhone,
-    legal_declaration_accepted: true
-  }]);
-
-  if (error) { btn.disabled = false; alert("Error: " + error.message); return; }
-
-  if (hasPreviousApprovedTrip) {
-    alert("Verified Driver Recognized! Your lift has been published live immediately.");
-  } else {
-    alert("Trip Submitted for Admin Approval! Once LiftMates verifies your 4 WhatsApp documents (069 270 0206), your ride will go live—and future trips will auto-publish.");
-  }
-
-  document.getElementById("ride-form").reset();
-  document.getElementById("is-live-departure").value = "false";
-  document.getElementById("live-now-btn").classList.remove("active");
-  document.getElementById("live-now-btn").textContent = "⚡ Leaving Now / Within 2 Hours";
-  setupDateAndTimeControls();
-  populatePickupHubs();
-  handleVehicleTypeChange();
-  togglePublishButton();
-  await loadRides();
-  switchTab("find");
-}
-
-function openBooking(rideId) {
-  const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
-  if (!ride || ride.seats <= 0) return;
-  const fees = calculateFeeBreakdown(Number(ride.price));
-  document.getElementById("book-ride-id").value = ride.id;
-  document.getElementById("modal-trip-summary").innerHTML =
-    "<strong>" + ride.route + "</strong> • " + ride.datetime + "<br/>" +
-    "Safe Pickup Hub: <strong>" + ride.pickup + "</strong><br/>" +
-    "Fuel Split: <strong>R" + fees.fuelRand + "</strong> + Platform Fee: <strong>R" + fees.activeFee + "</strong>" +
-    (isPromoActive() ? " <em>(R0 Promo • Cashless EFT Only)</em>" : "");
-  document.getElementById("booking-modal").classList.remove("hidden");
-}
-
-function closeModal() { document.getElementById("booking-modal").classList.add("hidden"); }
-function openTerms() { document.getElementById("terms-modal").classList.remove("hidden"); }
-function closeTerms() { document.getElementById("terms-modal").classList.add("hidden"); }
-
-async function confirmBooking(e) {
-  e.preventDefault();
-  const rideId = document.getElementById("book-ride-id").value;
-  const pName = document.getElementById("passenger-name").value.trim();
-  const pPhone = formatSAPhone(document.getElementById("passenger-phone").value);
-  const pDropoff = document.getElementById("passenger-dropoff").value.trim();
-  const eName = document.getElementById("emergency-name").value.trim();
-  const ePhone = formatSAPhone(document.getElementById("emergency-phone").value);
-  const ride = rides.find(function(r) { return String(r.id) === String(rideId); });
-  if (!ride) return;
-
-  const pin = Math.floor(1000 + Math.random() * 9000).toString();
-  const { error: seatErr } = await db.from("rides").update({ seats: Math.max(0, Number(ride.seats) - 1) }).eq("id", ride.id);
-  if (seatErr) { alert("Could not reserve seat: " + seatErr.message); return; }
-
-  const { error: bookErr } = await db.from("bookings").insert([{
-    ride_id: ride.id, passenger_name: pName, passenger_phone: pPhone,
-    dropoff: pDropoff, pickup_pin: pin, emergency_name: eName,
-    emergency_phone: ePhone, trip_status: "reserved"
-  }]);
-  if (bookErr) { alert("Booking error: " + bookErr.message); return; }
-
-  closeModal();
-  await loadRides();
-  alert("Seat Reserved! Your 4-Digit Boarding PIN is: " + pin + "\nOpen the 'My Trip' tab anytime to mark Boarding, Report Breakdown, or Confirm Safe Arrival.");
-  const msg = "Hi " + ride.driver + ", I reserved 1 seat on LiftMates for " + ride.route + " (" + ride.datetime + ") at Safe Hub: " + ride.pickup + ". Passenger: " + pName + ", Drop-off: " + pDropoff + ". Ready to arrange cashless EFT fuel split.";
-  window.open("https://" + "wa.me/" + ride.phone + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
-async function lookupMyBookings() {
-  const phone = formatSAPhone(document.getElementById("lookup-phone").value);
-  const box = document.getElementById("my-bookings-list");
-  if (!phone) { alert("Please enter your phone number."); return; }
-  box.innerHTML = "Searching...";
-
-  const { data, error } = await db.rpc("get_my_bookings", { p_phone: phone });
-  if (error || !data || data.length === 0) {
-    box.innerHTML = "<p style='color:var(--muted);'>No bookings found for this number.</p>";
-    return;
-  }
-  box.innerHTML = "";
-  activeBookingForSos = data[0];
-  data.forEach(function(b) {
-    const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "LiftMates Trip", driver: "Driver", vehicle: "" };
-    const statusLabel = b.trip_status === "arrived_safe" ? "✔ Arrived Safely" : (b.trip_status === "on_board" ? "🚗 On Board (In Transit)" : (String(b.trip_status).indexOf("BREAKDOWN") !== -1 ? "🔧 Breakdown / Delay Logged" : "⏳ Reserved (PIN: " + (b.pickup_pin || "N/A") + ")"));
-    const safeWaMsg = "Hi " + (b.emergency_name || "Family") + ", I have arrived safely at " + b.dropoff + " via LiftMates (" + ride.route + ")!";
-    const safeWaLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(safeWaMsg);
-    box.innerHTML += "<div class='card'><strong>" + ride.route + "</strong> → " + b.dropoff + "<br/><span style='font-size:0.85rem;color:var(--primary);font-weight:700;'>Status: " + statusLabel + "</span><div class='action-row'>" +
-      (b.trip_status === "reserved" ? "<button class='btn-sm btn-approve' onclick=\"markBoarded('" + b.id + "', '" + phone + "')\">Verify PIN &amp; Board</button>" : "") +
-      (b.trip_status !== "arrived_safe" ? "<button class='btn-sm' style='background:var(--whatsapp);color:white;' onclick=\"markArrivedSafe('" + b.id + "', '" + phone + "', '" + safeWaLink + "')\">I've Arrived Safely</button>" : "") +
-      "</div></div>";
-  });
-}
-
-async function markBoarded(bookingId, phone) {
-  await db.rpc("update_my_booking_status", { p_booking_id: bookingId, p_phone: phone, p_status: "on_board" });
-  alert("Boarding PIN verified! Status set to On Board.");
-  await lookupMyBookings();
-}
-
-async function markArrivedSafe(bookingId, phone, waUrl) {
-  await db.rpc("update_my_booking_status", { p_booking_id: bookingId, p_phone: phone, p_status: "arrived_safe" });
-  alert("Safe arrival logged! Opening WhatsApp so you can notify your Emergency Contact.");
-  window.open(waUrl, "_blank");
-  await lookupMyBookings();
-}
-
-function reportRoadsideBreakdown() {
-  const statusEl = document.getElementById("breakdown-status");
-  const b = activeBookingForSos;
-  if (!b) {
-    alert("First enter your phone number above and tap 'Find Trip' so we can attach your active booking details.");
-    return;
-  }
-  const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "LiftMates Trip", driver: "Driver", vehicle: "" };
-  statusEl.textContent = "Capturing GPS location for breakdown verification...";
-
-  function sendBreakdownAlert(gpsText) {
-    if (db && b.id && b.passenger_phone) {
-      db.rpc("update_my_booking_status", {
-        p_booking_id: b.id,
-        p_phone: b.passenger_phone,
-        p_status: "BREAKDOWN_DELAY: " + gpsText
-      });
-    }
-    statusEl.textContent = "Breakdown logged! Opening WhatsApp to send GPS + mandatory vehicle photo to Admin.";
-    const msg =
-      "🔧 LiftMates Roadside Breakdown / Delay Report:\n" +
-      "• Passenger: " + (b.passenger_name || "") + "\n" +
-      "• Route: " + ride.route + " (Drop-off: " + (b.dropoff || "") + ")\n" +
-      "• Driver & Vehicle: " + ride.driver + " (" + ride.vehicle + ")\n" +
-      "• Current GPS: " + gpsText + "\n\n" +
-      "Attaching now: Clear live photo of the stationary vehicle & registration plate for pro-rata refund verification.";
-    window.open("https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(msg), "_blank");
-  }
-
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      function(pos) {
-        const lat = pos.coords.latitude.toFixed(5);
-        const lng = pos.coords.longitude.toFixed(5);
-        sendBreakdownAlert(lat + ", " + lng + " (https://google.com" + lat + "," + lng + ")");
-      },
-      function() { sendBreakdownAlert("GPS unavailable (check cell tower)"); },
-      { enableHighAccuracy: true, timeout: 4000 }
-    );
-  } else {
-    sendBreakdownAlert("Location not supported");
-  }
-}
-
-async function adminSignIn() {
-  const email = document.getElementById("admin-email").value.trim();
-  const password = document.getElementById("admin-password").value;
-  if (!email || !password) { alert("Enter your Admin email and password."); return; }
-  const btn = document.getElementById("admin-login-btn");
-  btn.disabled = true; btn.textContent = "Signing in...";
-  const { error } = await db.auth.signInWithPassword({ email: email, password: password });
-  btn.disabled = false; btn.textContent = "Sign In to Admin Dashboard";
-  if (error) { alert("Login Failed: " + error.message); return; }
-  document.getElementById("admin-lock").classList.add("hidden");
-  document.getElementById("admin-panel").classList.remove("hidden");
-  await loadRides();
-}
-
-async function adminSignOut() {
-  await db.auth.signOut();
-  document.getElementById("admin-panel").classList.add("hidden");
-  document.getElementById("admin-lock").classList.remove("hidden");
-  switchTab("find");
-}
-
-async function loadAdminData() {
-  const { data } = await db.from("bookings").select("*").order("created_at", { ascending: false });
-  allBookings = data || [];
-  renderAdminPending();
-  renderAdminBookings();
-  renderAdminRides();
-}
-
-function renderAdminPending() {
-  const box = document.getElementById("admin-pending-list");
-  if (!box) return;
-  const pending = rides.filter(function(r) { return r.verified !== true; });
-  if (pending.length === 0) { box.innerHTML = "<p style='color:var(--muted); font-size:0.84rem;'>No pending driver applications awaiting review.</p>"; return; }
-  box.innerHTML = "";
-  pending.forEach(function(r) {
-    const waDriver = "https://" + "wa.me/" + r.phone + "?text=" + encodeURIComponent("Hi " + r.driver + ", your LiftMates trip (" + r.route + " on " + r.datetime + ") has been reviewed.");
-    box.innerHTML += "<div style='border:1px solid #fde68a; background:#fffbeb; padding:0.75rem; border-radius:8px; margin-bottom:0.55rem;'>" +
-      "<strong>" + r.driver + "</strong> • " + r.vehicle + "<br/>" +
-      "<span style='font-size:0.83rem;'>" + r.route + " (" + r.datetime + ") • Hub: " + r.pickup + " • Phone: " + displayLocalSAPhone(r.phone) + "</span>" +
-      (r.rejection_reason ? "<br/><span style='font-size:0.8rem; color:#b91c1c;'>Last Note: " + r.rejection_reason + "</span>" : "") +
-      "<div class='action-row'>" +
-      "<button class='btn-sm btn-approve' onclick=\"approveRide('" + r.id + "')\">Approve &amp; Publish</button>" +
-      "<button class='btn-sm btn-warn' onclick=\"rejectRide('" + r.id + "', '" + r.phone + "', '" + r.driver + "')\">Reject w/ Reason</button>" +
-      "<a href='" + waDriver + "' target='_blank' class='btn-sm btn-safety' style='text-decoration:none;'>WhatsApp Driver</a>" +
-      "</div></div>";
-  });
-}
-
-function renderAdminBookings() {
-  const box = document.getElementById("admin-bookings-list");
-  if (!box) return;
-  const active = allBookings.filter(function(b) { return b.trip_status !== "arrived_safe"; });
-  if (active.length === 0) { box.innerHTML = "<p style='color:var(--muted); font-size:0.84rem;'>All booked trips have confirmed safe arrival.</p>"; return; }
-  box.innerHTML = "";
-  active.forEach(function(b) {
-    const ride = rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || { route: "Trip", driver: "Unknown", vehicle: "" };
-    const escMsg = "URGENT LiftMates Safety Check: Passenger " + b.passenger_name + " (" + displayLocalSAPhone(b.passenger_phone) + ") on " + ride.route + " with " + ride.driver + " (" + ride.vehicle + ") has status [" + b.trip_status + "] near " + b.dropoff + ".";
-    const escLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(escMsg);
-    box.innerHTML += "<div style='border:1px solid #fecaca;background:#fef2f2;padding:0.75rem;border-radius:8px;margin-bottom:0.5rem;'><strong>" + b.passenger_name + "</strong> (" + ride.route + " → " + b.dropoff + ")<br/><span style='font-size:0.82rem;'>Status: <strong>" + b.trip_status + "</strong> | Emergency: " + (b.emergency_name || "N/A") + " (" + displayLocalSAPhone(b.emergency_phone) + ")</span><br/><a href='" + escLink + "' target='_blank' class='btn-sm btn-delete' style='display:inline-block;margin-top:0.4rem;text-decoration:none;'>Alert Emergency Contact on WhatsApp</a></div>";
-  });
-}
-
-function renderAdminRides() {
-  const c = document.getElementById("admin-rides-list");
-  if (!c) return;
-  const approved = rides.filter(function(r) { return r.verified === true; });
-  c.innerHTML = approved.length === 0 ? "<p style='color:var(--muted); font-size:0.84rem;'>No approved rides live yet.</p>" : "";
-  approved.forEach(function(r) {
-    c.innerHTML += "<div style='border-bottom:1px solid #e2e8f0;padding:0.75rem 0;'><strong>" + r.route + "</strong> (" + r.datetime + ")<br/><span style='font-size:0.84rem;'>" + r.driver + " • " + r.vehicle + " • Hub: " + r.pickup + " • " + displayLocalSAPhone(r.phone) + "</span><br/><button class='btn-sm btn-warn' onclick=\"revokeRide('" + r.id + "')\">Suspend / Unpublish</button> <button class='btn-sm btn-delete' onclick=\"deleteRide('" + r.id + "')\">Delete</button></div>";
-  });
-}
-
-async function approveRide(id) {
-  await db.from("rides").update({ verified: true, rejection_reason: null }).eq("id", id);
-  await loadRides();
-}
-
-async function rejectRide(id, driverPhone, driverName) {
-  const reason = prompt("Enter reason for rejection (e.g., Vehicle disc blurry or repair proof needed):");
-  if (!reason) return;
-  await db.from("rides").update({ verified: false, rejection_reason: reason }).eq("id", id);
-  await loadRides();
-  const msg = "Hi " + driverName + ", your LiftMates verification needs a quick update before we can publish your trip: " + reason + ". Please reply here with a clear photo.";
-  window.open("https://" + "wa.me/" + driverPhone + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
-async function revokeRide(id) {
-  await db.from("rides").update({ verified: false }).eq("id", id);
-  await loadRides();
-}
-
-async function deleteRide(id) {
-  if (!confirm("Delete this ride permanently?")) return;
-  await db.from("rides").delete().eq("id", id);
-  await loadRides();
-}
-
-function startSosHold() {
-  const btn = document.getElementById("sos-hold-btn");
-  const status = document.getElementById("sos-status");
-  if (!btn) return;
-  btn.classList.add("holding");
-  let secs = 3;
-  status.textContent = "Keep holding... " + secs + "s";
-  sosCountdown = setInterval(function() {
-    secs -= 1;
-    if (secs > 0) status.textContent = "Keep holding... " + secs + "s";
-  }, 1000);
-  sosTimer = setTimeout(function() {
-    clearInterval(sosCountdown);
-    btn.classList.remove("holding");
-    triggerEmergencySos();
-  }, 3000);
-}
-
-function cancelSosHold() {
-  const btn = document.getElementById("sos-hold-btn");
-  const status = document.getElementById("sos-status");
-  if (sosTimer) clearTimeout(sosTimer);
-  if (sosCountdown) clearInterval(sosCountdown);
-  if (btn) btn.classList.remove("holding");
-  if (status && status.textContent.indexOf("Keep holding") !== -1) {
-    status.textContent = "SOS cancelled (hold full 3 seconds to trigger).";
-  }
-}
-
-function triggerEmergencySos() {
-  const status = document.getElementById("sos-status");
-  const fallbackBox = document.getElementById("sos-fallback-actions");
-  const smsLink = document.getElementById("sos-sms-link");
-  status.textContent = "Capturing GPS location...";
-  fallbackBox.classList.remove("hidden");
-
-  const b = activeBookingForSos || {};
-  const ride = b.ride_id ? (rides.find(function(r) { return String(r.id) === String(b.ride_id); }) || {}) : {};
-  const ePhone = b.emergency_phone ? ("+" + b.emergency_phone) : "";
-
-  function buildSmsAndLog(gpsText) {
-    const smsBody =
-      "URGENT SOS from LiftMates! " +
-      (b.passenger_name ? ("Passenger: " + b.passenger_name + ". ") : "") +
-      (ride.route ? ("Route: " + ride.route + ". ") : "") +
-      (ride.driver ? ("Driver: " + ride.driver + " (" + (ride.vehicle || "") + "). ") : "") +
-      "GPS: " + gpsText;
-
-    smsLink.href = "sms:" + ePhone + "?body=" + encodeURIComponent(smsBody);
-    status.textContent = "SOS Ready! Tap below to send SMS (works offline) or call 10111.";
-
-    if (db && b.id && b.passenger_phone) {
-      db.rpc("update_my_booking_status", {
-        p_booking_id: b.id,
-        p_phone: b.passenger_phone,
-        p_status: "SOS_ALERT: " + gpsText
-      });
-    }
-  }
-
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      function(pos) {
-        const lat = pos.coords.latitude.toFixed(5);
-        const lng = pos.coords.longitude.toFixed(5);
-        buildSmsAndLog(lat + ", " + lng + " (https://google.com" + lat + "," + lng + ")");
-      },
-      function() { buildSmsAndLog("GPS unavailable (check cell tower)"); },
-      { enableHighAccuracy: true, timeout: 4000 }
-    );
-  } else {
-    buildSmsAndLog("Location not supported");
-  }
-}
-
-window.addEventListener("beforeinstallprompt", function(e) {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const installBtn = document.getElementById("install-app-btn");
-  if (installBtn) installBtn.classList.remove("hidden");
-});
-
-async function promptInstallApp() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt = null;
-  document.getElementById("install-app-btn").classList.add("hidden");
-}
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
-</script>
-</body>
-</html>
