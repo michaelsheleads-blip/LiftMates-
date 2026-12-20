@@ -147,7 +147,7 @@
     </div>
     <div class="filter-grid">
       <div>
-        <label for="route-filter">Main Corridor (9 Routes)</label>
+        <label for="route-filter">Main Corridor (13 Routes)</label>
         <select id="route-filter" onchange="renderRides()">
           <option value="ALL">All Routes</option>
           <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
@@ -156,6 +156,10 @@
           <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
           <option value="Kimberley → Vryburg / Taung">Kimberley → Vryburg / Taung</option>
           <option value="Vryburg / Taung → Kimberley">Vryburg / Taung → Kimberley</option>
+          <option value="Vryburg → Kuruman">Vryburg → Kuruman</option>
+          <option value="Kuruman → Vryburg">Kuruman → Vryburg</option>
+          <option value="Kuruman → Upington">Kuruman → Upington</option>
+          <option value="Upington → Kuruman">Upington → Kuruman</option>
           <option value="Kimberley → Prieska">Kimberley → Prieska</option>
           <option value="Prieska → Kimberley">Prieska → Kimberley</option>
           <option value="Kimberley → De Aar">Kimberley → De Aar</option>
@@ -168,11 +172,15 @@
           <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
+          <option value="Kimberley → Springbok">Kimberley → Springbok</option>
+          <option value="Springbok → Kimberley">Springbok → Kimberley</option>
+          <option value="Kimberley → Calvinia">Kimberley → Calvinia</option>
+          <option value="Calvinia → Kimberley">Calvinia → Kimberley</option>
         </select>
       </div>
       <div>
         <label for="stop-search">Search Stopover Town</label>
-        <input type="text" id="stop-search" placeholder="e.g., Barkly West, Taung, Upington" oninput="renderRides()" />
+        <input type="text" id="stop-search" placeholder="e.g., Kathu, Upington, Carnarvon, Taung" oninput="renderRides()" />
       </div>
     </div>
     <div id="rides-list"></div>
@@ -190,6 +198,10 @@
           <option value="Kuruman → Kimberley">Kuruman → Kimberley</option>
           <option value="Kimberley → Vryburg / Taung">Kimberley → Vryburg / Taung</option>
           <option value="Vryburg / Taung → Kimberley">Vryburg / Taung → Kimberley</option>
+          <option value="Vryburg → Kuruman">Vryburg → Kuruman</option>
+          <option value="Kuruman → Vryburg">Kuruman → Vryburg</option>
+          <option value="Kuruman → Upington">Kuruman → Upington</option>
+          <option value="Upington → Kuruman">Upington → Kuruman</option>
           <option value="Kimberley → Prieska">Kimberley → Prieska</option>
           <option value="Prieska → Kimberley">Prieska → Kimberley</option>
           <option value="Kimberley → De Aar">Kimberley → De Aar</option>
@@ -202,6 +214,10 @@
           <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
+          <option value="Kimberley → Springbok">Kimberley → Springbok</option>
+          <option value="Springbok → Kimberley">Springbok → Kimberley</option>
+          <option value="Kimberley → Calvinia">Kimberley → Calvinia</option>
+          <option value="Calvinia → Kimberley">Calvinia → Kimberley</option>
         </select>
 
         <label for="stops">Intermediate Stopovers Along the Way</label>
@@ -251,21 +267,20 @@
 
         <div class="verify-box">
           <strong>Step 1: Mandatory Driver Verification (WhatsApp: 069 270 0206)</strong><br/>
-          For passenger safety, trips only go live after LiftMates Admin verifies your documents. Send clear photos of all <strong>4 required items</strong> on WhatsApp:
+          For passenger safety, trips only go live after LiftMates Admin verifies your documents. Send clear photos of all <strong>3 required items</strong> on WhatsApp:
           <ul>
-            <li><strong>1. South African ID / Passport:</strong> Clear photo of front &amp; back (or green ID book photo page).</li>
-            <li><strong>2. Valid Driver's Licence:</strong> Clear photo of front &amp; back.</li>
-            <li><strong>3. Current Vehicle Licence Disc:</strong> Clear photo showing registration &amp; expiry date.</li>
-            <li><strong>4. Recent Clear Selfie:</strong> Face clearly visible (no sunglasses, hats, or filters) to match your ID.</li>
+            <li><strong>1. Valid Driver's Licence:</strong> Clear photo of front &amp; back (shows photo &amp; SA ID number; include SA ID/Passport only if using a temporary paper licence).</li>
+            <li><strong>2. Current Vehicle Licence Disc:</strong> Clear photo showing registration &amp; expiry date.</li>
+            <li><strong>3. Recent Clear Selfie:</strong> Face clearly visible (no sunglasses, hats, or filters) to match your licence photo.</li>
           </ul>
           <button type="button" class="btn-wa" style="width:100%;" onclick="sendDriverVerificationWa()">
-            Send 4 Verification Items on WhatsApp (069 270 0206)
+            Send 3 Verification Items on WhatsApp (069 270 0206)
           </button>
         </div>
 
         <label class="check-row">
           <input type="checkbox" id="driver-docs-sent-check" onchange="togglePublishButton()" required />
-          <span><strong>Verification Sent Confirmation:</strong> I confirm I have sent all 4 required items (ID, Driver's Licence, Vehicle Disc &amp; Selfie) to LiftMates on WhatsApp (069 270 0206), and understand my trip will appear once approved by Admin.</span>
+          <span><strong>Verification Sent Confirmation:</strong> I confirm I have sent all 3 required items (Driver's Licence, Vehicle Disc &amp; Selfie) to LiftMates on WhatsApp (069 270 0206), and understand my trip will appear once approved by Admin.</span>
         </label>
 
         <label class="check-row">
@@ -400,7 +415,7 @@
       <label for="passenger-phone">Your Phone Number (start with 0)</label>
       <input type="tel" id="passenger-phone" placeholder="e.g., 082 123 4567" required />
       <label for="passenger-dropoff">Where are you getting off?</label>
-      <input type="text" id="passenger-dropoff" placeholder="e.g., Barkly West / Taung / Upington" required />
+      <input type="text" id="passenger-dropoff" placeholder="e.g., Kathu / Upington / Carnarvon / Taung" required />
       <label for="emergency-name">Emergency Contact Name (For Safe Arrival Check-In)</label>
       <input type="text" id="emergency-name" placeholder="e.g., Mom / Spouse Name" required />
       <label for="emergency-phone">Emergency Contact WhatsApp/Phone (start with 0)</label>
@@ -442,7 +457,7 @@
       <p><strong>5. Fee Separation:</strong> Fuel splits go 100% to the driver via direct digital/EFT arrangement; platform fees (waived at R0 until 31 January 2027, thereafter a 12% sliding scale between R5 and R35) cover software and safety checks only.</p>
       <p><strong>6. Breakdowns &amp; Anti-Fraud Protocol:</strong> If a mechanical breakdown prevents completing a trip, passengers receive a pro-rata refund of their untraveled fuel contribution only after Admin verifies live GPS coordinates showing an incomplete route, live photo proof of the stationary vehicle/plate via WhatsApp (069 270 0206), and driver confirmation. Vehicles reported broken down are suspended until proof of repair is submitted; fraudulent or collusive claims result in permanent account suspension.</p>
       <p><strong>7. Cancellations (CPA):</strong> &gt;12 hours before departure = 100% fuel refund; &lt;12 hours = 50% driver compensation; driver cancellation = 100% full refund.</p>
-      <p><strong>8. POPIA Privacy:</strong> Personal and emergency contact details (including driver ID, licence, vehicle disc, and selfie) are used strictly for trip safety and verification under POPIA, with raw ID images purged after verification.</p>
+      <p><strong>8. POPIA Privacy:</strong> Personal and emergency contact details (including driver's licence, vehicle disc, and selfie) are used strictly for trip safety and verification under POPIA, with raw verification images purged after review.</p>
     </div>
     <button class="btn-submit" onclick="closeTerms()">Close Policy</button>
   </div>
@@ -466,12 +481,16 @@ const CORRIDOR_KM = {
   "Kimberley → Bloemfontein": 175, "Bloemfontein → Kimberley": 175,
   "Kimberley → Kuruman": 240, "Kuruman → Kimberley": 240,
   "Kimberley → Vryburg / Taung": 205, "Vryburg / Taung → Kimberley": 205,
+  "Vryburg → Kuruman": 150, "Kuruman → Vryburg": 150,
+  "Kuruman → Upington": 260, "Upington → Kuruman": 260,
   "Kimberley → Prieska": 245, "Prieska → Kimberley": 245,
   "Kimberley → De Aar": 300, "De Aar → Kimberley": 300,
   "Kimberley → Hanover": 345, "Hanover → Kimberley": 345,
   "Kimberley → Mahikeng": 365, "Mahikeng → Kimberley": 365,
   "Kimberley → Johannesburg": 470, "Johannesburg → Kimberley": 470,
-  "Kimberley → Kakamas": 490, "Kakamas → Kimberley": 490
+  "Kimberley → Kakamas": 490, "Kakamas → Kimberley": 490,
+  "Kimberley → Springbok": 775, "Springbok → Kimberley": 775,
+  "Kimberley → Calvinia": 620, "Calvinia → Kimberley": 620
 };
 
 const ROUTE_STOPS_HINT = {
@@ -481,6 +500,10 @@ const ROUTE_STOPS_HINT = {
   "Kuruman → Kimberley": "Kathu, Danielskuil, Barkly West",
   "Kimberley → Vryburg / Taung": "Warrenton, Hartswater, Taung, Pudimoe",
   "Vryburg / Taung → Kimberley": "Pudimoe, Taung, Hartswater, Warrenton",
+  "Vryburg → Kuruman": "Stella, Reivilo, Hotazel, Mothibistad",
+  "Kuruman → Vryburg": "Mothibistad, Hotazel, Reivilo, Stella",
+  "Kuruman → Upington": "Kathu, Dibeng, Olifantshoek, Groblershoop",
+  "Upington → Kuruman": "Groblershoop, Olifantshoek, Dibeng, Kathu",
   "Kimberley → Prieska": "Douglas, Griekwastad",
   "Prieska → Kimberley": "Griekwastad, Douglas",
   "Kimberley → De Aar": "Ritchie, Modderrivier, Hopetown, Britstown",
@@ -492,7 +515,11 @@ const ROUTE_STOPS_HINT = {
   "Kimberley → Johannesburg": "Warrenton, Christiana, Bloemhof, Wolmaransstad, Klerksdorp, Potchefstroom",
   "Johannesburg → Kimberley": "Potchefstroom, Klerksdorp, Wolmaransstad, Bloemhof, Christiana, Warrenton",
   "Kimberley → Kakamas": "Campbell, Griekwastad, Groblershoop, Upington, Keimoes",
-  "Kakamas → Kimberley": "Keimoes, Upington, Groblershoop, Griekwastad, Campbell"
+  "Kakamas → Kimberley": "Keimoes, Upington, Groblershoop, Griekwastad, Campbell",
+  "Kimberley → Springbok": "Griekwastad, Groblershoop, Upington, Keimoes, Kakamas, Pofadder, Aggeneys",
+  "Springbok → Kimberley": "Aggeneys, Pofadder, Kakamas, Keimoes, Upington, Groblershoop, Griekwastad",
+  "Kimberley → Calvinia": "Hopetown, Britstown, Vosburg, Carnarvon, Williston, Brandvlei",
+  "Calvinia → Kimberley": "Brandvlei, Williston, Carnarvon, Vosburg, Britstown, Hopetown"
 };
 
 const SAFE_HUBS_BY_TOWN = {
@@ -526,6 +553,12 @@ const SAFE_HUBS_BY_TOWN = {
     "TotalEnergies Kuruman Garage (Voortrekker St)",
     "Mothibistad Shopping Complex"
   ],
+  "Vryburg": [
+    "Shell Oase Motors Vryburg (22 Market St, 24h)",
+    "Engen Vryburg Convenience Centre (Market St)",
+    "TotalEnergies Vryburg (Market St)",
+    "Huhudi Main Entrance Fuel Station (N18 / Stella Rd)"
+  ],
   "Vryburg / Taung": [
     "Shell Oase Motors Vryburg (22 Market St, 24h)",
     "Engen Vryburg Convenience Centre (Market St)",
@@ -535,6 +568,22 @@ const SAFE_HUBS_BY_TOWN = {
     "Engen Highway Motors Taung (N18)",
     "Caltex Rea Aga Service Station Taung (Bonesetsa St)",
     "Taung Mall / Taung Shopping Centre (Parking Lot)"
+  ],
+  "Upington": [
+    "Kalahari Mall Upington (Dr Nelson Mandela Dr)",
+    "Engen Upington Convenience Centre (24h)",
+    "TotalEnergies Prestige Upington (Cnr Park & Le Roux St)",
+    "Engen GWK Truckstop Upington (N10 / Olyvenhouts Drift)"
+  ],
+  "Springbok": [
+    "Springbok Plaza / Checkers Centre (Voortrekker St)",
+    "Engen Springbok N7 Convenience (Voortrekker St)",
+    "Shell Springbok Motors (N7 / Voortrekker St, 24h)"
+  ],
+  "Calvinia": [
+    "Calvinia SUPERSPAR / Town Centre (Hoop St)",
+    "Engen Calvinia Convenience (R27 / Stigling St)",
+    "TotalEnergies Calvinia (Hoop St)"
   ],
   "Prieska": [
     "Engen Prieska Convenience (Stewart St)",
@@ -570,8 +619,7 @@ const SAFE_HUBS_BY_TOWN = {
     "Engen Kakamas Voortrekker Rd",
     "Kalahari Mall Upington (Dr Nelson Mandela Dr)",
     "Engen Upington Convenience Centre (24h)",
-    "TotalEnergies Prestige Upington (Cnr Park & Le Roux St)",
-    "Engen GWK Truckstop Upington (N10 / Olyvenhouts Drift)"
+    "TotalEnergies Prestige Upington (Cnr Park & Le Roux St)"
   ]
 };
 
@@ -724,16 +772,15 @@ function sendDriverVerificationWa() {
   const dPhone = document.getElementById("phone").value.trim() || "[My Number]";
 
   const msg =
-    "Hi LiftMates Admin, I am submitting my 4 driver verification items:\n" +
+    "Hi LiftMates Admin, I am submitting my 3 driver verification items:\n" +
     "• Name: " + dName + "\n" +
     "• Mobile: " + dPhone + "\n" +
     "• Vehicle: " + dVehicle + "\n" +
     "• Route: " + dRoute + "\n\n" +
     "Attaching now:\n" +
-    "1. South African ID (front & back)\n" +
-    "2. Valid Driver's Licence (front & back)\n" +
-    "3. Current Vehicle Licence Disc\n" +
-    "4. Recent Clear Selfie";
+    "1. Valid Driver's Licence (front & back)\n" +
+    "2. Current Vehicle Licence Disc\n" +
+    "3. Recent Clear Selfie";
 
   window.open("https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(msg), "_blank");
 }
@@ -948,7 +995,7 @@ async function addRide(e) {
   document.getElementById("live-quick-btn").classList.remove("active");
   document.getElementById("live-quick-btn").textContent = "⚡ Leaving Now / Within 2 Hours (Pin to Top as Live Roadside)";
 
-  alert("Trip Submitted for Admin Approval! Once LiftMates verifies your 4 WhatsApp documents (069 270 0206), your verified ride will appear live to passengers.");
+  alert("Trip Submitted for Admin Approval! Once LiftMates verifies your 3 WhatsApp documents (069 270 0206), your verified ride will appear live to passengers.");
   document.getElementById("ride-form").reset();
   setupDateAndTimeControls();
   handleVehicleTypeChange();
