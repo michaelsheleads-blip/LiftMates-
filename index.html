@@ -277,10 +277,10 @@
       </form>
     </div>
   </div>
-    <div id="safety-section" class="hidden">
+  <div id="safety-section" class="hidden">
     <div class="card">
       <h3 style="margin-top:0;">Boarding PIN &amp; Safe Arrival Check-In</h3>
-      <p style="font-size:0.85rem; color:var(--muted);">Enter your phone number <strong>and</strong> your 6-character Booking Code (e.g., <code>LM-A1B2C</code>) to view your trip, validate your 4-digit Boarding PIN, or confirm safe arrival.</p>
+      <p style="font-size:0.85rem; color:var(--muted);">Enter your phone number <strong>and</strong> your 6-character Booking Code (e.g., <code>LM-A1B2C</code>) to view your trip, validate your 4-digit Boarding PIN, share live moving map tracking, or confirm safe arrival.</p>
       <div class="two-col">
         <div>
           <label for="lookup-phone" style="margin-top:0;">Your Phone Number</label>
@@ -1064,6 +1064,14 @@ async function lookupMyBookings() {
           ? "🔧 Breakdown / Delay Logged"
           : "⏳ Reserved • Ref: " + escapeHtml(b.booking_ref) + " • Your PIN: " + escapeHtml(b.pickup_pin || "N/A")));
 
+    const liveTrackMsg =
+      "📍 LiftMates Live Trip Tracking (" + b.booking_ref + ")\n" +
+      "I am on board my verified lift!\n" +
+      "• Route: " + ride.route + " → " + b.dropoff + "\n" +
+      "• Driver: " + ride.driver + " (" + ride.vehicle + ")\n" +
+      "Sharing my live moving map location below for the next 8 hours:";
+    const liveTrackWaLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(liveTrackMsg);
+
     const safeWaMsg = "Hi " + (b.emergency_name || "Family") + ", I have arrived safely at " + b.dropoff + " via LiftMates (" + ride.route + ")!";
     const safeWaLink = "https://" + "wa.me/" + (b.emergency_phone || "") + "?text=" + encodeURIComponent(safeWaMsg);
     const safeId = escapeHtml(b.id);
@@ -1073,7 +1081,12 @@ async function lookupMyBookings() {
       "<div class='card'><strong>" + escapeHtml(ride.route) + "</strong> → " + escapeHtml(b.dropoff) +
       "<br/><span style='font-size:0.85rem;color:var(--primary);font-weight:700;'>Status: " + statusLabel + "</span>" +
       (b.trip_status === "reserved"
-        ? "<div style='margin-top:0.65rem;'><label style='margin-top:0;font-size:0.78rem;'>Enter 4-Digit Boarding PIN to Confirm Departure:</label><div class='action-row' style='margin-top:0.25rem;'><input type='text' id='pin-input-" + safeId + "' maxlength='4' placeholder='4-digit PIN' style='flex:1;margin-top:0;' /><button class='btn-sm btn-approve' style='flex:1;' onclick=\"markBoarded('" + safeId + "', '" + phone + "', '" + safeRef + "')\">Validate PIN &amp; Board</button></div></div>"
+        ? "<div style='margin-top:0.65rem;'><label style='margin-top:0;font-size:0.78rem;'>Enter 4-Digit Boarding PIN to Confirm Departure:</label><div class='action-row' style='margin-top:0.25rem;'><input type='text' id='pin-input-" + safeId + "' maxlength='4' placeholder='4-digit PIN' style='flex:1;margin-top:0;' /><button class='btn-sm btn-approve' style='flex:1;' onclick=\"markBoarded('" + safeId + "', '" + phone + "', '" + safeRef + "', '" + liveTrackWaLink + "')\">Validate PIN &amp; Board</button></div></div>"
+        : "") +
+      (b.trip_status === "on_board"
+        ? "<div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:0.65rem;margin-top:0.65rem;font-size:0.8rem;color:#1e3a8a;'>" +
+          "<strong>📍 Live Family Map Tracking:</strong> Tap below to open your Emergency Contact's WhatsApp chat, then tap <strong>📎 (Paperclip) → Location → Share live location (8 hours)</strong> so they can watch your car move live on a map." +
+          "<div class='action-row' style='margin-top:0.45rem;'><a href='" + liveTrackWaLink + "' target='_blank' class='btn-sm' style='background:#0284c7;color:white;text-decoration:none;width:100%;text-align:center;'>📍 Share Live Moving Location on WhatsApp</a></div></div>"
         : "") +
       "<div class='action-row'>" +
       (b.trip_status !== "arrived_safe"
@@ -1083,7 +1096,7 @@ async function lookupMyBookings() {
   });
 }
 
-async function markBoarded(bookingId, phone, bookingRef) {
+async function markBoarded(bookingId, phone, bookingRef, liveTrackWaUrl) {
   const pinInput = document.getElementById("pin-input-" + bookingId);
   const enteredPin = pinInput ? pinInput.value.trim() : "";
   if (!enteredPin || enteredPin.length !== 4) {
@@ -1104,7 +1117,8 @@ async function markBoarded(bookingId, phone, bookingRef) {
     return;
   }
 
-  alert("Boarding PIN validated on server! Status set to On Board. Don't forget to tap 'I've Arrived Safely' when you reach your destination.");
+  alert("Boarding PIN validated! Opening WhatsApp to your Emergency Contact.\n\nTIP: Inside WhatsApp, tap 📎 (Paperclip) → Location → Share live location (8 hours) so your family can watch your car move live on a map!");
+  if (liveTrackWaUrl) window.open(liveTrackWaUrl, "_blank");
   await lookupMyBookings();
 }
 
