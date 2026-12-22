@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftMates — Printable A4 & WhatsApp Launch Poster</title>
+  <style>
+    :root {
+      --primary: #0a6847;
+      --primary-dark: #074f35;
+      --primary-light: #e6f4ef;
+      --gold: #f59e0b;
+      --gold-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #e2e8f0;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+    .toolbar {
+      max-width: 794px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-print {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(10, 104, 71, 0.25);
+    }
+    .btn-back {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    /* A4 Poster Canvas */
+    .poster {
+      width: 100%;
+      max-width: 794px;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16);
+      border: 3px solid var(--primary);
+    }
+    .poster-header {
+      background: linear-gradient(135deg, #074f35, #0a6847);
+      color: #ffffff;
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .logo-pill span {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .poster-header h1 {
+      margin: 6px 0 4px;
+      font-size: 1.65rem;
+      letter-spacing: -0.01em;
+    }
+    .poster-header p {
+      margin: 0;
+      font-size: 1rem;
+      color: #d1fae5;
+      font-weight: 600;
+    }
+
+    .promo-strip {
+      background: #f59e0b;
+      color: #1e293b;
+      text-align: center;
+      padding: 11px 16px;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .poster-body {
+      padding: 24px;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 640px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 4px;
+    }
+    .corridor-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      font-size: 0.9rem;
+    }
+    .corridor-list li {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .corridor-list li span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hub-highlight {
+      background: var(--primary-light);
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      line-height: 1.45;
+    }
+
+    .qr-panel {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .qr-panel h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+    .qr-panel p {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .qr-frame {
+      display: inline-block;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .qr-frame img {
+      width: 195px;
+      height: 195px;
+      display: block;
+    }
+    .url-caption {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      word-break: break-all;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    @media (max-width: 600px) {
+      .steps-row { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: var(--gold-bg);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #78350f;
+    }
+    .step-card strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+      color: #92400e;
+    }
+
+    .poster-footer {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .wa-pill {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    /* Clean A4 Print Styling */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .poster {
+        max-width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        border: 2px solid var(--primary);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <a href="./index.html" class="btn-back">← Back to LiftMates App</a>
+    <button class="btn-print" onclick="window.print()">🖨️ Print A4 Poster / Save as PDF</button>
+  </div>
+
+  <div class="poster">
+    <div class="poster-header">
+      <div class="logo-pill">
+        <svg width="36" height="38" viewBox="0 0 100 112" fill="none" aria-hidden="true">
+          <path d="M50 4C26.8 4 8 22.8 8 46C8 74.5 50 108 50 108C50 108 92 74.5 92 46C92 22.8 73.2 4 50 4Z" fill="#0a6847"/>
+          <circle cx="50" cy="45" r="29" fill="#ffffff"/>
+          <path d="M33 43L37.5 32.5C38.4 30.5 40.3 29.2 42.5 29.2H57.5C59.7 29.2 61.6 30.5 62.5 32.5L67 43H33Z" fill="#0a6847"/>
+          <path d="M37.5 41L40.5 33.5H59.5L62.5 41H37.5Z" fill="#ffffff"/>
+          <rect x="30" y="42" width="40" height="12" rx="4" fill="#0a6847"/>
+          <circle cx="37.5" cy="48" r="2.6" fill="#ffffff"/>
+          <circle cx="62.5" cy="48" r="2.6" fill="#ffffff"/>
+          <rect x="44" y="46.5" width="12" height="3" rx="1.5" fill="#ffffff"/>
+          <rect x="32" y="53" width="6.5" height="5.5" rx="2" fill="#0a6847"/>
+          <rect x="61.5" y="53" width="6.5" height="5.5" rx="2" fill="#0a6847"/>
+        </svg>
+        <span>LiftMates</span>
+      </div>
+      <h1>Same Road. Shared Fuel. Verified Rides.</h1>
+      <p>Northern Cape, North West, Free State &amp; West Coast Community Carpooling</p>
+    </div>
+
+    <div class="promo-strip">
+      🎉 LAUNCH SPECIAL: R0 BOOKING &amp; SERVICE FEES UNTIL 31 JANUARY 2027!
+    </div>
+
+    <div class="poster-body">
+      <div class="grid-main">
+        <div>
+          <h3 class="section-title">17 Active Corridors &amp; Connecting Hubs</h3>
+          <ul class="corridor-list">
+            <li>Kimberley ↔ Upington ↔ Springbok <span>Via Groblershoop, KLK Gordonia Motors, Kakamas, Pofadder &amp; Aggeneys</span></li>
+            <li>Britstown ↔ Upington &amp; Keimoes ↔ Calvinia <span>Via Prieska, Marydale, Kenhardt &amp; Brandvlei</span></li>
+            <li>Kimberley ↔ Vanrhynsdorp ↔ Vioolsdrift <span>Via Carnarvon, Calvinia, Bitterfontein, Garies &amp; Springbok</span></li>
+            <li>Kimberley ↔ Kuruman ↔ Upington <span>Via Barkly West, Danielskuil, Kathu &amp; Olifantshoek</span></li>
+            <li>Kimberley ↔ Vryburg ↔ Mahikeng <span>Via Warrenton, Hartswater, Taung &amp; Stella</span></li>
+            <li>Kimberley ↔ Bloemfontein / De Aar / Prieska / JHB <span>Daily inter-town fuel-sharing lifts with mid-route stopovers</span></li>
+          </ul>
+
+          <div class="hub-highlight">
+            <strong>🔄 Smooth 2-Leg Hub Connections:</strong><br/>
+            Traveling long distance (e.g., <strong>Kimberley → Springbok</strong>)? LiftMates automatically connects two verified drivers at well-lit Safe Hubs like <strong>KLK Gordonia Motors (Scott St, Upington)</strong> &amp; <strong>North Cape Mall (Kimberley)</strong>.
+          </div>
+        </div>
+
+        <div class="qr-panel">
+          <h2>Scan to Find or Offer a Lift</h2>
+          <p>No app store download needed — works on any phone browser</p>
+          <div class="qr-frame">
+            <img id="poster-qr" alt="Scan LiftMates QR Code" />
+          </div>
+          <div class="url-caption" id="poster-url-text"></div>
+        </div>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card">
+          <strong>1. Verified Drivers Only</strong>
+          Every driver submits their Driver's Licence, Vehicle Licence Disc &amp; Live Selfie before going live.
+        </div>
+        <div class="step-card">
+          <strong>2. Fair NLTA Fuel Split</strong>
+          100% cashless/EFT non-profit fuel sharing. Drivers keep 100% of their fuel contribution.
+        </div>
+        <div class="step-card">
+          <strong>3. Built-In Trip Safety</strong>
+          4-digit Boarding PIN, Safe Arrival check-in, and 3-second offline Emergency SOS.
+        </div>
+      </div>
+    </div>
+
+    <div class="poster-footer">
+      <div>
+        <strong>Driver Verification &amp; Support (07:00 – 21:00 Daily):</strong><br/>
+        Strictly cashless non-profit cost-sharing platform
+      </div>
+      <div class="wa-pill">💬 WhatsApp: 069 270 0206</div>
+    </div>
+  </div>
+
+  <script>
+    const appMainUrl = window.location.href.replace(/poster\.html.*$/i, "index.html");
+    const qrApi = "https://" + "api.qrserver.com" + "/v1/create-qr-code/?size=320x320&margin=10&color=0a6847&data=" + encodeURIComponent(appMainUrl);
+    document.getElementById("poster-qr").src = qrApi;
+    document.getElementById("poster-url-text").textContent = appMainUrl;
+  </script>
+</body>
+</html>
