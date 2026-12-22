@@ -674,7 +674,7 @@ function initApp() {
   const qrImg = document.getElementById("liftmates-qr");
   const qrDl = document.getElementById("download-qr-btn");
   const appUrl = encodeURIComponent(window.location.origin + window.location.pathname);
-  const qrSrc = "https://" + "qrserver.com" + "/v1/create-qr-code/?size=300x300&margin=10&color=0a6847&data=" + appUrl;
+  const qrSrc = "https://" + "api.qrserver.com" + "/v1/create-qr-code/?size=300x300&margin=10&color=0a6847&data=" + appUrl;
   if (qrImg) qrImg.src = qrSrc;
   if (qrDl) qrDl.href = qrSrc;
 
