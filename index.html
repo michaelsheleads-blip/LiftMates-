@@ -148,9 +148,25 @@
     </div>
     <div class="filter-grid">
       <div>
-        <label for="route-filter">Main Corridor (16 Routes)</label>
+        <label for="route-filter">Main Corridor (17 Direct + 7 Connecting Routes)</label>
         <select id="route-filter" onchange="renderRides()">
           <option value="ALL">All Routes</option>
+          <!-- Virtual Multi-Leg Corridors (Auto-Connects via Safe Hubs) -->
+          <option value="Kimberley → Springbok">Kimberley → Springbok (via Upington Hub)</option>
+          <option value="Springbok → Kimberley">Springbok → Kimberley (via Upington Hub)</option>
+          <option value="Britstown → Springbok">Britstown → Springbok (via Upington Hub)</option>
+          <option value="Springbok → Britstown">Springbok → Britstown (via Upington Hub)</option>
+          <option value="Kuruman → Springbok">Kuruman → Springbok (via Upington Hub)</option>
+          <option value="Springbok → Kuruman">Springbok → Kuruman (via Upington Hub)</option>
+          <option value="Kimberley → Vioolsdrift">Kimberley → Vioolsdrift (via Vanrhynsdorp Hub)</option>
+          <option value="Vioolsdrift → Kimberley">Vioolsdrift → Kimberley (via Vanrhynsdorp Hub)</option>
+          <option value="Upington → Vioolsdrift">Upington → Vioolsdrift (via Springbok Hub)</option>
+          <option value="Vioolsdrift → Upington">Vioolsdrift → Upington (via Springbok Hub)</option>
+          <option value="Bloemfontein → Upington">Bloemfontein → Upington (via Kimberley Hub)</option>
+          <option value="Upington → Bloemfontein">Upington → Bloemfontein (via Kimberley Hub)</option>
+          <option value="Vryburg → Upington">Vryburg → Upington (via Kuruman Hub)</option>
+          <option value="Upington → Vryburg">Upington → Vryburg (via Kuruman Hub)</option>
+          <!-- Direct Corridors -->
           <option value="Kimberley → Bloemfontein">Kimberley → Bloemfontein</option>
           <option value="Bloemfontein → Kimberley">Bloemfontein → Kimberley</option>
           <option value="Kimberley → Kuruman">Kimberley → Kuruman</option>
@@ -159,6 +175,8 @@
           <option value="Vryburg / Taung → Kimberley">Vryburg / Taung → Kimberley</option>
           <option value="Vryburg → Kuruman">Vryburg → Kuruman</option>
           <option value="Kuruman → Vryburg">Kuruman → Vryburg</option>
+          <option value="Vryburg → Mahikeng">Vryburg → Mahikeng</option>
+          <option value="Mahikeng → Vryburg">Mahikeng → Vryburg</option>
           <option value="Kuruman → Upington">Kuruman → Upington</option>
           <option value="Upington → Kuruman">Upington → Kuruman</option>
           <option value="Britstown → Upington">Britstown → Upington</option>
@@ -183,8 +201,6 @@
           <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
-          <option value="Kimberley → Springbok">Kimberley → Springbok</option>
-          <option value="Springbok → Kimberley">Springbok → Kimberley</option>
         </select>
       </div>
       <div>
@@ -213,6 +229,8 @@
           <option value="Vryburg / Taung → Kimberley">Vryburg / Taung → Kimberley</option>
           <option value="Vryburg → Kuruman">Vryburg → Kuruman</option>
           <option value="Kuruman → Vryburg">Kuruman → Vryburg</option>
+          <option value="Vryburg → Mahikeng">Vryburg → Mahikeng</option>
+          <option value="Mahikeng → Vryburg">Mahikeng → Vryburg</option>
           <option value="Kuruman → Upington">Kuruman → Upington</option>
           <option value="Upington → Kuruman">Upington → Kuruman</option>
           <option value="Britstown → Upington">Britstown → Upington</option>
@@ -237,12 +255,13 @@
           <option value="Johannesburg → Kimberley">Johannesburg → Kimberley</option>
           <option value="Kimberley → Kakamas">Kimberley → Kakamas</option>
           <option value="Kakamas → Kimberley">Kakamas → Kimberley</option>
-          <option value="Kimberley → Springbok">Kimberley → Springbok</option>
-          <option value="Springbok → Kimberley">Springbok → Kimberley</option>
         </select>
 
+        <label for="actual-origin">Starting Mid-Route? Actual Departure Town (Optional)</label>
+        <input type="text" id="actual-origin" placeholder="Leave blank if starting at main corridor town (e.g., Kathu, Kakamas, Groblershoop)" oninput="updateLegalCap()" />
+
         <label for="stops">Intermediate Stopovers Along the Way</label>
-        <input type="text" id="stops" placeholder="e.g., Barkly West, Danielskuil, Kuruman" />
+        <input type="text" id="stops" placeholder="e.g., Barkly West, Danielskuil, Kuruman" oninput="this.dataset.userEdited='1'" />
 
         <button type="button" id="live-quick-btn" class="btn-live-quick" onclick="toggleLeavingNowMode()">
           ⚡ Leaving Now / Within 2 Hours (Pin to Top as Live Roadside)
@@ -504,6 +523,7 @@ const CORRIDOR_KM = {
   "Kimberley → Kuruman": 240, "Kuruman → Kimberley": 240,
   "Kimberley → Vryburg / Taung": 205, "Vryburg / Taung → Kimberley": 205,
   "Vryburg → Kuruman": 160, "Kuruman → Vryburg": 160,
+  "Vryburg → Mahikeng": 160, "Mahikeng → Vryburg": 160,
   "Kuruman → Upington": 265, "Upington → Kuruman": 265,
   "Britstown → Upington": 385, "Upington → Britstown": 385,
   "Upington → Springbok": 395, "Springbok → Upington": 395,
@@ -519,6 +539,19 @@ const CORRIDOR_KM = {
   "Kimberley → Springbok": 800, "Springbok → Kimberley": 800
 };
 
+// Sub-leg distances for drivers joining mid-corridor
+const SUB_LEG_KM = {
+  "kathu → upington": 215, "upington → kathu": 215,
+  "kathu → kimberley": 290, "kimberley → kathu": 290,
+  "kakamas → springbok": 315, "springbok → kakamas": 315,
+  "pofadder → springbok": 175, "springbok → pofadder": 175,
+  "groblershoop → upington": 115, "upington → groblershoop": 115,
+  "prieska → upington": 245, "upington → prieska": 245,
+  "carnarvon → vanrhynsdorp": 370, "vanrhynsdorp → carnarvon": 370,
+  "calvinia → vanrhynsdorp": 120, "vanrhynsdorp → calvinia": 120,
+  "springbok → vioolsdrift": 120, "vioolsdrift → springbok": 120
+};
+
 const ROUTE_STOPS_HINT = {
   "Kimberley → Bloemfontein": "Petrusburg, Dealesville",
   "Bloemfontein → Kimberley": "Dealesville, Petrusburg",
@@ -528,6 +561,8 @@ const ROUTE_STOPS_HINT = {
   "Vryburg / Taung → Kimberley": "Taung, Hartswater, Warrenton",
   "Vryburg → Kuruman": "Mothibistad",
   "Kuruman → Vryburg": "Mothibistad",
+  "Vryburg → Mahikeng": "Stella",
+  "Mahikeng → Vryburg": "Stella",
   "Kuruman → Upington": "Olifantshoek, Kathu",
   "Upington → Kuruman": "Kathu, Olifantshoek",
   "Britstown → Upington": "Prieska, Marydale, Groblershoop",
@@ -573,9 +608,9 @@ const SAFE_HUBS = {
   "Hanover": "Hanover N1 Ultracity / Engen",
   "Mahikeng": "Mahikeng Mall / Engen",
   "Johannesburg": "Mall of Africa / Midrand Gautrain Hub",
-  "Kakamas": "Kakamas Engen / Main Rd"
+  "Kakamas": "Kakamas Engen / Main Rd",
+  "Kathu": "Kathu Village Mall / Engen N14"
 };
-
 let supabaseClient = null;
 let rides = [];
 let leavingNowActive = false;
@@ -602,7 +637,6 @@ function initApp() {
     statusEl.textContent = "Offline / Local Mode";
   }
 
-  // Populate departure times
   const timeSel = document.getElementById("trip-time");
   if (timeSel) {
     for (let h = 4; h <= 21; h++) {
@@ -615,13 +649,12 @@ function initApp() {
     }
   }
 
-  // Populate Safe Pickup Hubs (includes KLK Gordonia Motors in Upington)
   const hubSel = document.getElementById("pickup-select");
   if (hubSel) {
     Object.entries(SAFE_HUBS).forEach(([town, hub]) => {
       const opt = document.createElement("option");
-      opt.value = `${hub} (${town})`;
-      opt.textContent = `${town} — ${hub}`;
+      opt.value = hub + " (" + town + ")";
+      opt.textContent = town + " — " + hub;
       hubSel.appendChild(opt);
     });
     const otherOpt = document.createElement("option");
@@ -630,24 +663,21 @@ function initApp() {
     hubSel.appendChild(otherOpt);
   }
 
-  // Set default date & vehicle seats
   const dateInput = document.getElementById("trip-date");
   if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
   handleVehicleTypeChange();
 
-  // Support WhatsApp & Bold QR Setup
   const footerWa = document.getElementById("footer-wa-link");
   if (footerWa) {
-    footerWa.href = "https://wa.me" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent("Hi LiftMates Support, I need assistance.");
+    footerWa.href = "https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent("Hi LiftMates Support, I need assistance.");
   }
   const qrImg = document.getElementById("liftmates-qr");
   const qrDl = document.getElementById("download-qr-btn");
   const appUrl = encodeURIComponent(window.location.origin + window.location.pathname);
-  const qrSrc = "https://" + "api.qrserver.com" + "/v1/create-qr-code/?size=300x300&color=0a6847&data=" + appUrl;
+  const qrSrc = "https://" + "qrserver.com" + "/v1/create-qr-code/?size=300x300&margin=10&color=0a6847&data=" + appUrl;
   if (qrImg) qrImg.src = qrSrc;
   if (qrDl) qrDl.href = qrSrc;
 
-  // PWA Install Prompt
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
@@ -691,9 +721,6 @@ function resetFilters() {
   renderRides();
 }
 
-// =========================================================
-// NLTA LOCKED NON-PROFIT FUEL RATE & VEHICLE SEAT LOGIC
-// =========================================================
 function handleVehicleTypeChange() {
   const type = document.getElementById("vehicle-type").value;
   const maxSeats = type === "seven_seater" ? 6 : 4;
@@ -733,16 +760,32 @@ function toggleLeavingNowMode() {
 function updateLegalCap() {
   const route = document.getElementById("route").value;
   const vType = document.getElementById("vehicle-type").value;
-  const km = CORRIDOR_KM[route] || 200;
+  const actualOriginRaw = (document.getElementById("actual-origin")?.value || "").trim();
+  const baseKm = CORRIDOR_KM[route] || 200;
+  const destTown = (route.split("→")[1] || "").trim().split("/")[0].trim();
+
+  let km = baseKm;
+  if (actualOriginRaw) {
+    const subKey = (actualOriginRaw + " → " + destTown).toLowerCase();
+    if (SUB_LEG_KM[subKey]) {
+      km = SUB_LEG_KM[subKey];
+    } else {
+      km = Math.max(90, Math.round(baseKm * 0.65));
+    }
+  }
 
   const stopsInput = document.getElementById("stops");
   if (!stopsInput.dataset.userEdited) {
     stopsInput.value = ROUTE_STOPS_HINT[route] || "";
   }
-  const originTown = route.split("→")[0].trim().split("/")[0].trim();
+
+  const lookupTown = actualOriginRaw
+    ? actualOriginRaw.charAt(0).toUpperCase() + actualOriginRaw.slice(1).toLowerCase()
+    : route.split("→")[0].trim().split("/")[0].trim();
+
   const hubSel = document.getElementById("pickup-select");
-  if (SAFE_HUBS[originTown]) {
-    const targetVal = SAFE_HUBS[originTown] + " (" + originTown + ")";
+  if (SAFE_HUBS[lookupTown]) {
+    const targetVal = SAFE_HUBS[lookupTown] + " (" + lookupTown + ")";
     for (let i = 0; i < hubSel.options.length; i++) {
       if (hubSel.options[i].value === targetVal) {
         hubSel.selectedIndex = i;
@@ -753,13 +796,14 @@ function updateLegalCap() {
   }
 
   const ratePerKm = vType === "seven_seater" ? 0.62 : 0.72;
-  const lockedSeatPrice = Math.max(80, Math.round((km * ratePerKm) / 5) * 5);
+  const lockedSeatPrice = Math.max(70, Math.round((km * ratePerKm) / 5) * 5);
   document.getElementById("price").value = lockedSeatPrice;
 
   const isPromo = Date.now() <= PROMO_END_TS;
   const serviceFee = isPromo ? 0 : Math.min(35, Math.max(5, Math.round(lockedSeatPrice * 0.12)));
+  const legLabel = actualOriginRaw ? ("Mid-Route Leg from " + actualOriginRaw + " (~" + km + " km)") : (km + " km");
   document.getElementById("fee-breakdown-box").innerHTML =
-    "<strong>NLTA Non-Profit Fuel Split (" + km + " km):</strong><br/>" +
+    "<strong>NLTA Non-Profit Fuel Split (" + escapeHtml(legLabel) + "):</strong><br/>" +
     "• Driver Fuel Contribution: <strong>R" + lockedSeatPrice + " / seat</strong> (100% paid directly to driver via EFT/cashless)<br/>" +
     "• LiftMates Platform Fee: <strong>R" + serviceFee + "</strong> " + (isPromo ? "(Waived — Launch Promo!)" : "(12% sliding scale)");
 }
@@ -775,12 +819,9 @@ function sendDriverVerificationWa() {
   const vehicle = document.getElementById("vehicle").value.trim() || "Vehicle";
   const route = document.getElementById("route").value;
   const msg = "Hi LiftMates Admin! I am registering as a verified driver.\nName: " + driver + "\nVehicle: " + vehicle + "\nRoute: " + route + "\n\nAttaching my 3 verification items:\n1. Driver's Licence\n2. Vehicle Licence Disc\n3. Clear Selfie";
-  window.open("https://wa.me" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(msg), "_blank");
+  window.open("https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
-// =========================================================
-// FETCH RIDES & 2-LEG CONNECTING HUB MATCHER
-// =========================================================
 async function fetchRides() {
   if (!supabaseClient) return;
   const { data, error } = await supabaseClient
@@ -800,6 +841,17 @@ function getTripMs(dateStr, timeStr) {
   return new Date(dateStr + "T" + cleanT + ":00").getTime();
 }
 
+function getEffectiveOrigin(ride) {
+  const stopsStr = ride.stops || "";
+  const match = stopsStr.match(/\[Starts:\s*([^\]]+)\]/i);
+  if (match && match[1]) return match[1].trim();
+  return (ride.route || "").split("→")[0].trim().split("/")[0].trim();
+}
+
+function getEffectiveDest(ride) {
+  return ((ride.route || "").split("→")[1] || "").trim().split("/")[0].trim();
+}
+
 function findConnectingTrips(origin, destination, approvedList) {
   const matches = [];
   const oLow = origin.trim().toLowerCase();
@@ -807,19 +859,18 @@ function findConnectingTrips(origin, destination, approvedList) {
 
   const leg1Pool = approvedList.filter(r => {
     if ((Number(r.seats) || 0) < 1) return false;
-    const start = (r.route || "").split("→")[0].trim().toLowerCase();
-    return start === oLow;
+    return getEffectiveOrigin(r).toLowerCase() === oLow;
   });
 
   const leg2Pool = approvedList.filter(r => {
     if ((Number(r.seats) || 0) < 1) return false;
-    const end = ((r.route || "").split("→")[1] || "").trim().toLowerCase();
+    const effEnd = getEffectiveDest(r).toLowerCase();
     const stops = (r.stops || ROUTE_STOPS_HINT[r.route] || "").toLowerCase();
-    return end === dLow || stops.includes(dLow);
+    return effEnd === dLow || stops.includes(dLow);
   });
 
   for (const leg1 of leg1Pool) {
-    const leg1End = ((leg1.route || "").split("→")[1] || "").trim();
+    const leg1End = getEffectiveDest(leg1);
     const leg1Km = CORRIDOR_KM[leg1.route] || 385;
     const leg1Start = getTripMs(leg1.date, leg1.time);
     if (!leg1Start) continue;
@@ -827,8 +878,12 @@ function findConnectingTrips(origin, destination, approvedList) {
 
     for (const leg2 of leg2Pool) {
       if (leg1.id === leg2.id) continue;
-      const leg2StartTown = (leg2.route || "").split("→")[0].trim();
-      if (leg1End.toLowerCase() !== leg2StartTown.toLowerCase()) continue;
+      const leg2StartTown = getEffectiveOrigin(leg2);
+      const leg2Stops = (leg2.stops || ROUTE_STOPS_HINT[leg2.route] || "").toLowerCase();
+
+      const hubMatchesStart = leg1End.toLowerCase() === leg2StartTown.toLowerCase();
+      const hubMatchesStop = leg2Stops.includes(leg1End.toLowerCase());
+      if (!hubMatchesStart && !hubMatchesStop) continue;
 
       const leg2Start = getTripMs(leg2.date, leg2.time);
       if (!leg2Start) continue;
@@ -847,7 +902,6 @@ function findConnectingTrips(origin, destination, approvedList) {
   }
   return matches;
 }
-
 function renderRides() {
   const rf = document.getElementById("route-filter").value;
   const stopQuery = document.getElementById("stop-search").value.trim().toLowerCase();
@@ -875,7 +929,6 @@ function renderRides() {
     return true;
   });
 
-  // Automatic 2-Leg Connecting Journey Matcher (e.g., Kimberley → Upington → Springbok via KLK Gordonia Motors)
   if (filtered.length === 0 && rf !== "ALL" && rf.includes("→")) {
     const parts = rf.split("→").map(s => s.trim());
     const origin = parts[0];
@@ -886,10 +939,12 @@ function renderRides() {
       listEl.innerHTML = connections.map(c => {
         const hubLabel = SAFE_HUBS[c.hub] || (c.hub + " Safe Hub");
         const hrs = (c.bufferMins / 60).toFixed(1);
-        const wa1 = "https://wa.me" + formatZaPhone(c.leg1.phone) + "?text=" + encodeURIComponent(
-          "Hi " + c.leg1.driver + ", I'd like to book Leg 1 (" + c.leg1.route + " on " + c.leg1.date + ") on LiftMates. Please drop me at the " + c.hub + " Safe Hub: " + hubLabel + " to connect onward to " + dest + "."
+        const leg1Origin = getEffectiveOrigin(c.leg1);
+        const leg2Origin = getEffectiveOrigin(c.leg2);
+        const wa1 = "https://" + "wa.me/" + formatZaPhone(c.leg1.phone) + "?text=" + encodeURIComponent(
+          "Hi " + c.leg1.driver + ", I'd like to book Leg 1 (" + leg1Origin + " → " + c.hub + " on " + c.leg1.date + ") on LiftMates. Please drop me at the " + c.hub + " Safe Hub: " + hubLabel + " to connect onward to " + dest + "."
         );
-        const wa2 = "https://wa.me" + formatZaPhone(c.leg2.phone) + "?text=" + encodeURIComponent(
+        const wa2 = "https://" + "wa.me/" + formatZaPhone(c.leg2.phone) + "?text=" + encodeURIComponent(
           "Hi " + c.leg2.driver + ", I'd like to book Leg 2 (" + c.leg2.route + " on " + c.leg2.date + ") on LiftMates. I'm arriving on an inbound LiftMates trip from " + origin + " and will meet you at " + hubLabel + "."
         );
 
@@ -899,7 +954,7 @@ function renderRides() {
           '<div class="details">' +
             'No single direct lift found, but you can connect smoothly at <strong>' + escapeHtml(hubLabel) + '</strong> (~' + hrs + ' hr safe transfer buffer).' +
             '<div class="leg-box">' +
-              '<strong>Leg 1: ' + escapeHtml(c.leg1.route) + '</strong> • ' + escapeHtml(c.leg1.date) + ' at ' + escapeHtml(c.leg1.time) + '<br/>' +
+              '<strong>Leg 1: ' + escapeHtml(leg1Origin) + ' → ' + escapeHtml(c.hub) + '</strong> • ' + escapeHtml(c.leg1.date) + ' at ' + escapeHtml(c.leg1.time) + '<br/>' +
               'Driver: ' + escapeHtml(c.leg1.driver) + ' (' + escapeHtml(c.leg1.vehicle) + ') • <strong>R' + c.leg1.price + '</strong><br/>' +
               '<div class="action-row">' +
                 '<button class="btn-wa" onclick="openBookingModal(\'' + c.leg1.id + '\')">1. Reserve Leg 1</button>' +
@@ -907,7 +962,7 @@ function renderRides() {
               '</div>' +
             '</div>' +
             '<div class="leg-box">' +
-              '<strong>Leg 2: ' + escapeHtml(c.leg2.route) + '</strong> • ' + escapeHtml(c.leg2.date) + ' at ' + escapeHtml(c.leg2.time) + '<br/>' +
+              '<strong>Leg 2: ' + escapeHtml(leg2Origin) + ' → ' + escapeHtml(dest) + '</strong> • ' + escapeHtml(c.leg2.date) + ' at ' + escapeHtml(c.leg2.time) + '<br/>' +
               'Driver: ' + escapeHtml(c.leg2.driver) + ' (' + escapeHtml(c.leg2.vehicle) + ') • <strong>R' + c.leg2.price + '</strong><br/>' +
               '<div class="action-row">' +
                 '<button class="btn-wa" onclick="openBookingModal(\'' + c.leg2.id + '\')">2. Reserve Leg 2</button>' +
@@ -928,15 +983,21 @@ function renderRides() {
 
   listEl.innerHTML = filtered.map(r => {
     const isLive = Boolean(r.is_live);
-    const reportWa = "https://wa.me" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent("REPORT TRIP (" + r.id + "): " + r.route + " by " + r.driver);
+    const effOrigin = getEffectiveOrigin(r);
+    const effDest = getEffectiveDest(r);
+    const isMidRoute = effOrigin.toLowerCase() !== (r.route || "").split("→")[0].trim().split("/")[0].trim().toLowerCase();
+    const displayTitle = isMidRoute ? (effOrigin + " → " + effDest + " (" + r.route + " Corridor)") : r.route;
+    const cleanStops = (r.stops || "").replace(/\[Starts:\s*[^\]]+\]\s*/i, "").trim();
+    const reportWa = "https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent("REPORT TRIP (" + r.id + "): " + displayTitle + " by " + r.driver);
+
     return '<div class="card ' + (isLive ? 'live-highlight' : '') + '">' +
       '<div class="price-block">' +
         '<span class="price">R' + escapeHtml(r.price) + '</span>' +
         '<span class="fee-tag">R0 Service Fee</span>' +
       '</div>' +
-      '<span class="route-badge">' + escapeHtml(r.route) + '</span>' +
+      '<span class="route-badge">' + escapeHtml(displayTitle) + '</span>' +
       (isLive ? '<span class="live-badge">⚡ LEAVING SOON</span>' : '') +
-      (r.stops ? '<div><span class="stops-tag">Via: ' + escapeHtml(r.stops) + '</span></div>' : '') +
+      (cleanStops ? '<div><span class="stops-tag">Via: ' + escapeHtml(cleanStops) + '</span></div>' : '') +
       '<div class="details">' +
         '📅 <strong>' + escapeHtml(r.date) + '</strong> at <strong>' + escapeHtml(r.time) + '</strong> • 💺 <strong>' + escapeHtml(r.seats) + '</strong> seat(s) left<br/>' +
         '📍 Safe Hub: <strong>' + escapeHtml(r.pickup) + '</strong>' +
@@ -953,9 +1014,6 @@ function renderRides() {
   }).join("");
 }
 
-// =========================================================
-// SUBMIT NEW RIDE
-// =========================================================
 async function addRide(e) {
   e.preventDefault();
   if (!supabaseClient) return alert("Cloud database not connected yet.");
@@ -966,10 +1024,13 @@ async function addRide(e) {
 
   const phoneFormatted = formatZaPhone(document.getElementById("phone").value);
   const isRepeatVerified = rides.some(r => formatZaPhone(r.phone) === phoneFormatted && r.approved === true);
+  const actualOrigin = (document.getElementById("actual-origin")?.value || "").trim();
+  const rawStops = document.getElementById("stops").value.trim();
+  const taggedStops = actualOrigin ? ("[Starts: " + actualOrigin + "] " + rawStops).trim() : rawStops;
 
   const payload = {
     route: document.getElementById("route").value,
-    stops: document.getElementById("stops").value.trim(),
+    stops: taggedStops,
     date: document.getElementById("trip-date").value,
     time: document.getElementById("trip-time").value,
     pickup: document.getElementById("pickup").value.trim(),
@@ -1002,9 +1063,6 @@ async function addRide(e) {
   switchTab("find");
 }
 
-// =========================================================
-// BOOKING MODAL, RECEIPT & BOARDING PIN
-// =========================================================
 function openBookingModal(rideId) {
   const ride = rides.find(r => String(r.id) === String(rideId));
   if (!ride) return;
@@ -1066,14 +1124,11 @@ async function confirmBooking(e) {
     "<strong>Route:</strong> " + escapeHtml(ride.route) + " (" + escapeHtml(ride.date) + ")<br/>" +
     "<strong>Safe Pickup Hub:</strong> " + escapeHtml(ride.pickup) + "<br/>" +
     "<strong>Fuel Contribution:</strong> R" + escapeHtml(ride.price) + " (Cashless/EFT)";
-  document.getElementById("receipt-wa-btn").href = "https://wa.me" + formatZaPhone(ride.phone) + "?text=" + encodeURIComponent(waMsg);
+  document.getElementById("receipt-wa-btn").href = "https://" + "wa.me/" + formatZaPhone(ride.phone) + "?text=" + encodeURIComponent(waMsg);
   document.getElementById("receipt-modal").classList.remove("hidden");
   await fetchRides();
 }
 
-// =========================================================
-// MY TRIP: LOOKUP, SAFE ARRIVAL, BREAKDOWN & OFFLINE SOS
-// =========================================================
 async function lookupMyBookings() {
   if (!supabaseClient) return;
   const phone = formatZaPhone(document.getElementById("lookup-phone").value);
@@ -1108,7 +1163,7 @@ async function markArrivedSafely(bookingId, emergencyPhone, passengerName) {
     await supabaseClient.from("bookings").update({ status: "arrived_safely" }).eq("id", bookingId);
   }
   const msg = "LiftMates Safe Arrival Check-In: " + passengerName + " has arrived safely at their destination!";
-  window.open("https://wa.me" + formatZaPhone(emergencyPhone) + "?text=" + encodeURIComponent(msg), "_blank");
+  window.open("https://" + "wa.me/" + formatZaPhone(emergencyPhone) + "?text=" + encodeURIComponent(msg), "_blank");
   lookupMyBookings();
 }
 
@@ -1119,7 +1174,7 @@ function reportMechanicalBreakdown() {
     const ref = document.getElementById("lookup-ref").value.trim().toUpperCase() || "N/A";
     const msg = "🔧 MECHANICAL BREAKDOWN / DELAY ALERT\nBooking Code: " + ref + "\nLocation: " + coordsText + "\nPlease send live photo of stationary vehicle/plate for pro-rata untraveled fuel refund verification.";
     statusEl.textContent = "Opening LiftMates Admin WhatsApp with GPS location...";
-    window.open("https://wa.me" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(msg), "_blank");
+    window.open("https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(msg), "_blank");
   };
 
   if (navigator.geolocation) {
@@ -1158,7 +1213,7 @@ function triggerEmergencySos() {
     const sosBody = "EMERGENCY SOS from LiftMates Trip (" + ref + ")! Need urgent help. GPS: " + loc;
     statusEl.textContent = "🚨 SOS TRIGGERED! GPS: " + loc;
     smsLink.href = "sms:?body=" + encodeURIComponent(sosBody);
-    window.open("https://wa.me" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(sosBody), "_blank");
+    window.open("https://" + "wa.me/" + LIFTMATES_SUPPORT_WA + "?text=" + encodeURIComponent(sosBody), "_blank");
   };
 
   if (navigator.geolocation) {
@@ -1171,9 +1226,6 @@ function triggerEmergencySos() {
   }
 }
 
-// =========================================================
-// ADMIN CONTROL CENTER & TERMS MODAL
-// =========================================================
 async function adminSignIn() {
   if (!supabaseClient) return;
   const email = document.getElementById("admin-email").value.trim();
@@ -1261,6 +1313,3 @@ function closeTerms() {
 </script>
 </body>
 </html>
-
-
-
